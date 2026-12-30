@@ -53,6 +53,21 @@ class TestValidacionDetectaErrores(unittest.TestCase):
         e["lat"], e["lon"] = 40.4168, -3.7038  # Madrid
         self.assertTrue(any("fuera de la comarca" in f for f in validar_empresa(e)))
 
+    def test_sin_decir_como_se_ha_situado(self):
+        e = self._base()
+        e["ubicacion_como"] = " "
+        self.assertTrue(any("ubicacion_como" in f for f in validar_empresa(e)))
+
+    def test_centro_fuera_de_la_comarca(self):
+        e = self._base()
+        e["centros"] = [{"nombre": "Noblejas", "municipio": "Noblejas", "lat": 39.98, "lon": -3.44, "precision": "calle"}]
+        self.assertTrue(any("centro fuera" in f for f in validar_empresa(e)))
+
+    def test_producto_sin_dibujo(self):
+        e = self._base()
+        e["en_breve"] = "submarinos"
+        self.assertTrue(any("falta el dibujo" in f for f in validar_empresa(e)))
+
     def test_empleo_negativo(self):
         e = self._base()
         e["empleo"] = -3

@@ -5,7 +5,7 @@ import unittest
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
-from que_se_fabrica.capa_osm import es_suelo_o_servicio, preparar, sector_inferido  # noqa: E402
+from que_se_fabrica.capa_osm import DESCARTADAS, es_suelo_o_servicio, preparar, sector_inferido  # noqa: E402
 from que_se_fabrica.esquema import cargar  # noqa: E402
 
 OSM = cargar(RAIZ / "datos" / "osm_industrial.json")["elementos"]
@@ -16,7 +16,10 @@ class TestClasificacion(unittest.TestCase):
     def test_ceramica(self):
         self.assertEqual(sector_inferido("Fábrica de Cerámica Artística Moderna"), "ceramica")
         self.assertEqual(sector_inferido("Azulejos Indigar"), "ceramica")
-        self.assertEqual(sector_inferido("Mármoles y Granitos Alfredo Herrero"), "ceramica")
+
+    def test_construccion(self):
+        self.assertEqual(sector_inferido("Mármoles y Granitos Alfredo Herrero"), "construccion")
+        self.assertEqual(sector_inferido("Áridos del Alberche"), "construccion")
 
     def test_alimentacion(self):
         self.assertEqual(sector_inferido("Comagra de Congelación"), "alimentacion")
@@ -38,13 +41,14 @@ class TestClasificacion(unittest.TestCase):
 
     def test_producto_de_osm_manda(self):
         self.assertEqual(sector_inferido("Pistake", {"product": "pistachio"}), "agroindustria")
-        self.assertEqual(sector_inferido("Reymat", {"product": "bricks"}), "ceramica")
+        self.assertEqual(sector_inferido("Sin nombre claro", {"product": "bricks"}), "construccion")
 
     def test_sin_pistas(self):
         self.assertEqual(sector_inferido("Ampuero Grupo Industrial 10"), "otros")
 
     def test_suelo_y_servicios(self):
         self.assertTrue(es_suelo_o_servicio("Polígono Industrial Torrehierro"))
+        self.assertTrue(es_suelo_o_servicio("Área Industrial Mercado Nacional de Ganado"))
         self.assertTrue(es_suelo_o_servicio("Sector 6 - P.I. Soto de Cazalegas"))
         self.assertFalse(es_suelo_o_servicio("Schreiber Foods"))
 
@@ -65,6 +69,15 @@ class TestCapa(unittest.TestCase):
         ids = {o["osm_id"] for o in self.capa}
         for osm_id in self.emparejados.values():
             self.assertNotIn(osm_id, ids)
+
+    def test_los_otros_centros_no_salen_dos_veces(self):
+        ids = {o["osm_id"] for o in self.capa}
+        for e in EMPRESAS:
+            for sitio in [e] + e["centros"]:
+                self.assertNotIn(sitio["osm_id"], ids, e["id"])
+
+    def test_no_sale_lo_que_la_foto_desmiente(self):
+        self.assertFalse(set(DESCARTADAS) & {o["osm_id"] for o in self.capa})
 
     def test_empareja_las_conocidas(self):
         self.assertIn("schutz-cazalegas", self.emparejados)

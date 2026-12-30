@@ -81,16 +81,26 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .producto svg { width: 66px; height: 66px; transition: transform .15s; }
 .producto:hover svg { transform: scale(1.1); }
 .producto:focus-visible { outline-offset: -4px; }
-.azulejo__nombre { align-self: start; padding: 0 9px; font-size: 15px; font-weight: 600; line-height: 1.12; text-align: center; }
+.azulejo__nombre { align-self: start; padding: 0 3px; font-size: 15px; font-weight: 600; line-height: 1.12; text-align: center; }
 .producto[aria-current] { background: var(--amarillo); }
+/* Sombra en el borde por el que quedan azulejos. */
+.mural::before, .mural::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 56px; z-index: 1;
+  opacity: 0; transition: opacity .2s; pointer-events: none;
+}
+.mural::before { left: 0; background: linear-gradient(to left, transparent, rgba(23, 64, 139, .75)); }
+.mural::after { right: 0; background: linear-gradient(to right, transparent, rgba(23, 64, 139, .75)); }
+.mural--antes::before, .mural--despues::after { opacity: 1; }
 .mural__paso {
-  position: absolute; top: 50%; left: 8px; transform: translateY(-50%);
-  display: none; place-items: center; width: 44px; height: 44px; padding: 0;
+  position: absolute; top: 50%; left: 8px; transform: translateY(-50%); z-index: 2;
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
   border: 2px solid var(--blanco); border-radius: 50%; background: var(--cobalto); color: var(--blanco);
 }
 .mural__paso--sigue { left: auto; right: 8px; }
 .mural__paso svg { width: 22px; height: 22px; stroke-width: 2.5; }
-@media (hover: hover) { .mural__paso { display: grid; } }
+/* Con el dedo se vuelve deslizando: la flecha de atrás solo taparía el primer azulejo. */
+@media (hover: none) { #mural-atras { display: none; } }
+@media (hover: hover) { .mural::before, .mural::after { width: 76px; } }
 
 /* ---------- disposición en el móvil: buscador, sectores, mapa y lista ---------- */
 .disposicion { display: flex; flex-direction: column; }

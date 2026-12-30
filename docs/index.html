@@ -3,31 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Qué se fabrica cerca de ti · Mapa industrial de la comarca de Talavera de la Reina</title>
+<title>Qué se fabrica cerca de ti: mapa industrial de la comarca de Talavera de la Reina</title>
 <meta name="description" content="Mapa interactivo de las industrias de la comarca de Talavera de la Reina: qué produce cada fábrica, cuánto emplea, dónde está y de qué fuente sale cada dato.">
 <meta name="author" content="Javier González Martínez">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="estilos.css">
+<meta name="theme-color" content="#17408b">
+<link rel="canonical" href="https://javiergonzalezmartinez.github.io/que-se-fabrica/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Qué se fabrica cerca de ti">
+<meta property="og:description" content="Yogur, helados, cerámica, vino, aluminio… El mapa de lo que se produce en la comarca de Talavera de la Reina, con la fuente de cada dato.">
+<meta property="og:url" content="https://javiergonzalezmartinez.github.io/que-se-fabrica/">
+<meta property="og:image" content="https://javiergonzalezmartinez.github.io/que-se-fabrica/portada.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="icono.svg">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="lib/MarkerCluster.css">
+<link rel="stylesheet" href="estilos.css?v=a55fedc6">
 </head>
 <body>
 <header class="cabecera">
-  <div class="cabecera__texto">
-    <p class="etiqueta">Comarca de Talavera de la Reina · Toledo</p>
-    <h1>Qué se fabrica cerca de ti</h1>
-    <p class="entradilla">Un mapa de lo que se produce en la comarca: fábricas, talleres y centros de datos, con su producto, su empleo declarado y la fuente de cada dato. Sin inventar: lo que no está contrastado va marcado como tal.</p>
-  </div>
-  <dl class="cifras" id="cifras"></dl>
+  <h1>Qué se fabrica cerca de ti</h1>
+  <p class="frase">En la comarca de Talavera de la Reina se fabrica <span id="productos">de todo, con nombre y con fuente.</span></p>
+  <noscript><p>El mapa necesita JavaScript. Los datos están en <a href="https://github.com/javiergonzalezmartinez/que-se-fabrica/blob/main/datos/empresas.json">GitHub</a>.</p></noscript>
 </header>
+<div class="cenefa" aria-hidden="true"></div>
 
 <main class="disposicion">
-  <section class="panel" aria-label="Buscador, filtros y listado">
-    <div class="panel__arriba">
-      <label class="buscador">
-        <span class="visualmente-oculto">Buscar por empresa, producto o municipio</span>
-        <input id="busqueda" type="search" placeholder="Buscar: yogur, cerámica, Cazalegas…" autocomplete="off">
-      </label>
+  <div class="panel">
+    <div class="barra" role="search">
+      <label class="visualmente-oculto" for="busqueda">Buscar por empresa, producto o municipio</label>
+      <input id="busqueda" type="search" placeholder="Empresa, producto o pueblo" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="boton" id="abrir-filtros" aria-expanded="false" aria-controls="filtros">Filtros</button>
+    </div>
 
-      <div class="filtros" id="filtros">
+    <div class="controles">
+      <div class="sectores" id="sectores" role="group" aria-label="Filtrar por sector"></div>
+      <div class="filtros" id="filtros" hidden>
         <div class="filtro">
           <label for="municipio">Municipio</label>
           <select id="municipio"></select>
@@ -42,32 +55,49 @@
         </label>
         <label class="interruptor">
           <input type="checkbox" id="ver-osm">
-          <span>Ver instalaciones sin contrastar (OpenStreetMap)</span>
+          <span>Añadir instalaciones de OpenStreetMap, sin contrastar</span>
         </label>
       </div>
-
-      <div class="sectores" id="sectores" role="group" aria-label="Filtrar por sector"></div>
-      <p class="resultado" id="resultado" aria-live="polite"></p>
     </div>
-    <ul class="lista" id="lista"></ul>
-  </section>
 
-  <section class="mapa-caja" aria-label="Mapa de la comarca">
+    <section class="resultados" aria-label="Listado de fábricas">
+      <div class="resumen">
+        <p id="resultado" aria-live="polite"></p>
+        <button type="button" class="enlace" id="quitar-filtros" hidden>Quitar filtros</button>
+        <label class="orden" for="orden">Ordenar por
+          <select id="orden">
+            <option value="empleo">empleo</option>
+            <option value="nombre">nombre</option>
+            <option value="cerca">cercanía a mí</option>
+          </select>
+        </label>
+      </div>
+      <p class="aviso" id="aviso" role="status" hidden></p>
+      <ul class="lista" id="lista"></ul>
+    </section>
+  </div>
+
+  <section class="mapa-caja" id="mapa-caja" aria-label="Mapa de la comarca">
     <div id="mapa"></div>
-    <div class="leyenda" id="leyenda"></div>
-    <button class="cerrar-ficha" id="cerrar-ficha" type="button" hidden>Cerrar ficha</button>
-    <aside class="ficha" id="ficha" hidden></aside>
+    <button type="button" class="boton boton--mapa" id="cerca-de-mi">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 2v5M12 17v5M2 12h5M17 12h5"/></svg>
+      Cerca de mí
+    </button>
+    <p class="aviso aviso--mapa" id="aviso-mapa" role="status" hidden></p>
+    <div class="velo" id="velo" hidden></div>
+    <aside class="ficha" id="ficha" role="dialog" aria-labelledby="ficha-nombre" tabindex="-1" hidden></aside>
   </section>
 </main>
 
 <footer class="pie">
-  <p><strong>Cómo se hizo:</strong> fichas propias contrastadas con prensa y webs de empresa, más una capa de instalaciones tomada de OpenStreetMap (ODbL). El ámbito es la comarca de Talavera y su entorno industrial de hasta 30 km. Los datos de empleo son los publicados: no son un censo.</p>
-  <p><a href="METODOLOGIA.md">Metodología y fuentes</a> · <a href="https://github.com/javiergonzalezmartinez/que-se-fabrica">Código en GitHub</a> · Datos actualizados el <span id="fecha-datos">—</span> · MIT</p>
+  <p>Cada ficha se contrasta con la web de la empresa, la prensa o un organismo público. No es un censo: faltan empresas, y el empleo es el que cada una ha publicado. Datos revisados el <span id="fecha-datos">—</span>.</p>
+  <p><a href="METODOLOGIA.html">Metodología y fuentes</a> <a href="https://github.com/javiergonzalezmartinez/que-se-fabrica/issues/new?title=Falta%20una%20f%C3%A1brica&amp;body=Nombre%3A%0AMunicipio%3A%0AQu%C3%A9%20fabrica%3A%0AEnlace%20que%20lo%20confirme%3A">Falta una fábrica</a> <a href="https://github.com/javiergonzalezmartinez/que-se-fabrica">Código en GitHub</a></p>
 </footer>
 
-<script src="datos.js"></script>
-<script src="filtros.js"></script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="app.js"></script>
+<script src="datos.js?v=47bc9c83"></script>
+<script src="filtros.js?v=9b33f5b1"></script>
+<script src="lib/leaflet.js"></script>
+<script src="lib/leaflet.markercluster.js"></script>
+<script src="app.js?v=76ecb786"></script>
 </body>
 </html>

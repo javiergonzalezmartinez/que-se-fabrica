@@ -9,18 +9,14 @@
   var SECTORES = D.sectores;
   var EMPRESAS = D.empresas;
   var OSM = D.osm || [];
+  var EN_MARCHA = "en funcionamiento";
+  var REPO = "https://github.com/javiergonzalezmartinez/que-se-fabrica";
 
-  var estado = {
-    q: "",
-    sectores: [],
-    municipio: "",
-    estado: "",
-    soloConEmpleo: false,
-    verOsm: false
-  };
-
-  var mapa, capaVerificadas, capaOsm, marcadores = {}, marcadoresOsm = {};
-  var fichaActual = null;
+  var vista = F.leerVista("");
+  var posicion = null;
+  var mapa = null, grupo = null, capaOsm = null, puntoYo = null;
+  var marcadores = {}, marcadoresOsm = {};
+  var volverFoco = null;
 
   function $(id) { return document.getElementById(id); }
   function esc(t) {
@@ -29,317 +25,479 @@
     });
   }
   function sectorDe(id) {
-    for (var i = 0; i < SECTORES.length; i++) if (SECTORES[i].id === id) return SECTORES[i];
-    return { id: id, nombre: id, color: "#6b7280", descripcion: "" };
+    return SECTORES.filter(function (s) { return s.id === id; })[0] ||
+      { id: id, nombre: id, color: "#6b7280", descripcion: "", icono: "" };
+  }
+  function empresaDe(id) { return EMPRESAS.filter(function (e) { return e.id === id; })[0]; }
+  function icono(s) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + esc(s.icono) + '"/></svg>'; }
+  function mayuscula(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function enMovil() { return !window.matchMedia("(min-width: 900px) and (min-height: 600px)").matches; }
+  function sinMovimiento() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+  function opciones() { return Object.assign({ sectoresCatalogo: SECTORES }, vista); }
+  function hayFiltros() {
+    return !!(vista.q || vista.hace || vista.sectores.length || vista.municipio || vista.estado || vista.soloConEmpleo);
   }
 
-  /* ---------- cabecera ---------- */
-  function pintarCifras() {
-    var r = D.resumen;
-    var cifras = [
-      [r.fichas, "fichas contrastadas"],
-      [F.formateaNumero(r.empleo_comparable), "empleos publicados"],
-      [r.municipios, "municipios"],
-      [OSM.length, "instalaciones OSM"]
-    ];
-    $("cifras").innerHTML = cifras
-      .map(function (c) {
-        return '<div class="cifra"><dt>' + esc(c[0]) + "</dt><dd>" + esc(c[1]) + "</dd></div>";
-      })
-      .join("");
-    $("fecha-datos").textContent = D.meta.actualizado;
+  /* ---------- portada ---------- */
+  function pintarPortada() {
+    var lista = F.productos(EMPRESAS);
+    $("productos").innerHTML = lista.map(function (p, i) {
+      var union = i === 0 ? "" : i === lista.length - 1 ? " y " : ", ";
+      return union + '<a class="producto" href="' + esc(F.escribirVista(Object.assign(F.leerVista(""), { hace: p.hace }))) +
+        '" data-hace="' + esc(p.hace) + '" style="--color:' + esc(sectorDe(p.sector).color) + '">' + esc(p.hace) + "</a>";
+    }).join("") + ".";
+    $("productos").addEventListener("click", function (ev) {
+      var a = ev.target.closest(".producto");
+      if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+      ev.preventDefault();
+      var hace = vista.hace === a.dataset.hace ? "" : a.dataset.hace;
+      vista = Object.assign(F.leerVista(""), { verOsm: vista.verOsm, orden: vista.orden, hace: hace });
+      aplicar(true);
+      if (!hace) return;
+      var quien = F.filtrar(EMPRESAS, opciones());
+      if (quien.length === 1) abrir(quien[0], a);
+      else if (enMovil()) $("mapa-caja").scrollIntoView({ behavior: sinMovimiento() ? "auto" : "smooth", block: "center" });
+    });
+    $("fecha-datos").textContent = F.formateaFecha(D.meta.actualizado);
   }
 
-  /* ---------- filtros ---------- */
+  /* ---------- controles ---------- */
   function pintarSectores() {
     var cuenta = {};
-    EMPRESAS.forEach(function (e) { cuenta[e.sector] = (cuenta[e.sector] || 0) + 1; });
-    $("sectores").innerHTML = SECTORES.filter(function (s) { return cuenta[s.id]; })
+    EMPRESAS.concat(vista.verOsm ? OSM : []).forEach(function (e) { cuenta[e.sector] = (cuenta[e.sector] || 0) + 1; });
+    $("sectores").innerHTML = SECTORES.filter(function (s) { return cuenta[s.id] || vista.sectores.indexOf(s.id) !== -1; })
       .map(function (s) {
-        return (
-          '<button type="button" class="chip" data-sector="' + esc(s.id) + '" aria-pressed="false" ' +
-          'style="--color:' + esc(s.color) + '" title="' + esc(s.descripcion) + '">' +
-          '<span class="chip__punto"></span>' + esc(s.nombre) +
-          '<span class="chip__cuenta">' + cuenta[s.id] + "</span></button>"
-        );
-      })
-      .join("");
-    Array.prototype.forEach.call($("sectores").querySelectorAll(".chip"), function (b) {
-      b.addEventListener("click", function () {
-        var id = b.dataset.sector;
-        var i = estado.sectores.indexOf(id);
-        if (i === -1) estado.sectores.push(id); else estado.sectores.splice(i, 1);
-        b.setAttribute("aria-pressed", i === -1 ? "true" : "false");
-        aplicar();
-      });
+        return '<button type="button" class="chip" data-sector="' + esc(s.id) + '" aria-pressed="' +
+          (vista.sectores.indexOf(s.id) !== -1) + '" style="--color:' + esc(s.color) + '" title="' + esc(s.descripcion) + '">' +
+          '<span class="simbolo">' + icono(s) + "</span>" + esc(s.nombre) +
+          ' <span class="chip__cuenta">' + (cuenta[s.id] || 0) + "</span></button>";
+      }).join("");
+  }
+
+  function pintarDesplegable(id, valores, todos, elegido) {
+    if (elegido && valores.indexOf(elegido) === -1) valores.push(elegido);
+    $(id).innerHTML = '<option value="">' + todos + "</option>" + valores.map(function (v) {
+      return '<option value="' + esc(v) + '">' + esc(mayuscula(v)) + "</option>";
+    }).join("");
+    $(id).value = elegido;
+  }
+
+  function pintarControles() {
+    var pueblos = F.agruparPorMunicipio(EMPRESAS.concat(vista.verOsm ? OSM : []))
+      .map(function (m) { return m.municipio; })
+      .sort(function (a, b) { return a.localeCompare(b, "es"); });
+    var situaciones = Object.keys(D.resumen.por_estado).sort();
+    pintarDesplegable("municipio", pueblos, "Todos", vista.municipio);
+    pintarDesplegable("estado", situaciones, "Todas", vista.estado);
+    if ($("busqueda").value !== vista.q) $("busqueda").value = vista.q;
+    $("solo-empleo").checked = vista.soloConEmpleo;
+    $("ver-osm").checked = vista.verOsm;
+    $("orden").value = vista.orden;
+    pintarSectores();
+    var n = (vista.municipio ? 1 : 0) + (vista.estado ? 1 : 0) + (vista.soloConEmpleo ? 1 : 0) + (vista.verOsm ? 1 : 0);
+    $("abrir-filtros").textContent = n ? "Filtros (" + n + ")" : "Filtros";
+    Array.prototype.forEach.call(document.querySelectorAll(".producto"), function (a) {
+      if (a.dataset.hace === vista.hace) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
     });
   }
 
-  function pintarMunicipios() {
-    var municipios = {};
-    EMPRESAS.forEach(function (e) { municipios[e.municipio] = true; });
-    var lista = Object.keys(municipios).sort(function (a, b) { return a.localeCompare(b, "es"); });
-    $("municipio").innerHTML =
-      '<option value="">Todos</option>' +
-      lista.map(function (m) { return '<option value="' + esc(m) + '">' + esc(m) + "</option>"; }).join("");
-  }
-
-  function pintarEstados() {
-    var estados = {};
-    EMPRESAS.forEach(function (e) { estados[e.estado] = (estados[e.estado] || 0) + 1; });
-    var lista = Object.keys(estados).sort();
-    $("estado").innerHTML =
-      '<option value="">Todas</option>' +
-      lista.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + "</option>"; }).join("");
-  }
-
   /* ---------- mapa ---------- */
-  function pintarMapa() {
-    mapa = L.map("mapa", { zoomControl: true, scrollWheelZoom: true }).setView([D.meta.centro[0], D.meta.centro[1]], 11);
+  function crearMapa() {
+    if (!window.L) {
+      $("mapa").innerHTML = '<p class="mapa-roto">El mapa no se ha podido cargar. El listado funciona igual.</p>';
+      $("cerca-de-mi").hidden = true;
+      return;
+    }
+    var quieto = sinMovimiento();
+    mapa = L.map("mapa", {
+      zoomAnimation: !quieto, fadeAnimation: !quieto, markerZoomAnimation: !quieto, maxZoom: 18
+    }).setView(D.meta.centro, 11);
+    mapa.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
-      attribution: 'Datos del mapa © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      attribution: '© colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(mapa);
 
-    capaVerificadas = L.layerGroup().addTo(mapa);
+    grupo = L.markerClusterGroup({
+      maxClusterRadius: 34,
+      showCoverageOnHover: false,
+      animate: !quieto,
+      spiderLegPolylineOptions: { weight: 1.5, color: "#17408b", opacity: 0.6 },
+      iconCreateFunction: function (c) {
+        var n = c.getChildCount();
+        return L.divIcon({ className: "", iconSize: [40, 40], html: '<span class="racimo" title="' + n + ' fábricas juntas">' + n + "</span>" });
+      }
+    }).addTo(mapa);
     capaOsm = L.layerGroup();
 
     EMPRESAS.forEach(function (e) {
       var s = sectorDe(e.sector);
-      var m = L.circleMarker([e.lat, e.lon], {
-        radius: e.empleo && e.empleo >= 250 ? 12 : e.empleo && e.empleo >= 50 ? 10 : 8,
-        color: "#ffffff",
-        weight: 2,
-        fillColor: s.color,
-        fillOpacity: 0.95
+      var lado = e.empleo >= 250 ? 38 : e.empleo >= 50 ? 33 : 28;
+      var m = L.marker([e.lat, e.lon], {
+        alt: e.nombre,
+        icon: L.divIcon({
+          className: "", iconSize: [lado, lado],
+          html: '<span class="pin' + (e.estado === EN_MARCHA ? "" : " pin--futuro") + '" style="--color:' + esc(s.color) + '">' + icono(s) + "</span>"
+        })
       });
-      m.bindTooltip(esc(e.nombre), { direction: "top", offset: [0, -6] });
-      m.on("click", function () { abrirFicha(e); });
+      m.bindTooltip(esc(e.nombre), { direction: "top", offset: [0, -lado / 2] });
+      m.on("click", function () { abrir(e, null, true); });
       marcadores[e.id] = m;
-      m.addTo(capaVerificadas);
     });
 
     OSM.forEach(function (o) {
       var s = sectorDe(o.sector);
-      var m = L.circleMarker([o.lat, o.lon], {
-        radius: 5,
-        color: s.color,
-        weight: 2,
-        fillColor: s.color,
-        fillOpacity: 0.12,
-        dashArray: "2 2"
+      var m = L.marker([o.lat, o.lon], {
+        alt: o.nombre + " (sin contrastar)",
+        icon: L.divIcon({
+          className: "", iconSize: [22, 22],
+          html: '<span class="pin pin--osm" style="--color:' + esc(s.color) + '">' + icono(s) + "</span>"
+        })
       });
       m.bindPopup(
-        "<strong>" + esc(o.nombre) + "</strong><br>" +
-        esc(o.municipio || "") + " · " + esc(s.nombre) +
-        (o.superficie_m2 ? "<br>" + F.formateaNumero(Math.round(o.superficie_m2)) + " m² de parcela (OSM)" : "") +
-        '<br><span class="popup-aviso">Instalación tomada de OpenStreetMap; actividad sin contrastar.</span><br>' +
+        "<strong>" + esc(o.nombre) + "</strong><br>" + esc(o.municipio || "") + ", " + esc(s.nombre.toLowerCase()) +
+        (o.superficie_m2 ? "<br>" + F.formateaNumero(o.superficie_m2) + " m² de parcela" : "") +
+        '<br><span class="popup-aviso">Sin contrastar: la actividad se deduce del nombre.</span><br>' +
         '<a href="' + esc(o.url) + '" target="_blank" rel="noopener">Ver en OpenStreetMap</a>'
       );
       marcadoresOsm[o.osm_id] = m;
-      m.addTo(capaOsm);
     });
-
-    var limites = L.latLngBounds(EMPRESAS.map(function (e) { return [e.lat, e.lon]; }));
-    if (limites.isValid()) mapa.fitBounds(limites.pad(0.35));
   }
 
-  function pintarLeyenda() {
-    var usados = {};
-    EMPRESAS.forEach(function (e) { usados[e.sector] = true; });
-    $("leyenda").innerHTML =
-      '<p class="leyenda__titulo">Sectores</p>' +
-      SECTORES.filter(function (s) { return usados[s.id]; })
-        .map(function (s) {
-          return '<span class="leyenda__item"><span class="leyenda__punto" style="background:' + esc(s.color) + '"></span>' + esc(s.nombre) + "</span>";
-        })
-        .join("") +
-      '<p class="leyenda__nota"><span class="leyenda__punto leyenda__punto--hueco"></span> Instalación de OSM sin contrastar</p>';
+  function pintarMarcadores(lista, listaOsm, encuadrar) {
+    if (!mapa) return;
+    grupo.clearLayers();
+    grupo.addLayers(lista.map(function (e) { return marcadores[e.id]; }));
+    capaOsm.clearLayers();
+    listaOsm.forEach(function (o) { capaOsm.addLayer(marcadoresOsm[o.osm_id]); });
+    if (!mapa.hasLayer(capaOsm)) capaOsm.addTo(mapa);
+    var puntos = lista.concat(listaOsm).map(function (e) { return [e.lat, e.lon]; });
+    if (encuadrar && puntos.length) mapa.fitBounds(L.latLngBounds(puntos), { padding: [36, 36], maxZoom: 14 });
+  }
+
+  /* Centra la fábrica en el hueco que deja libre la ficha y la saca del racimo si está dentro. */
+  function enfocar(e) {
+    if (!mapa) return;
+    var zoom = Math.max(mapa.getZoom(), 15);
+    var centro = mapa.project([e.lat, e.lon], zoom);
+    if (!enMovil()) centro = centro.add([Math.min(200, mapa.getSize().x / 4), 0]);
+    mapa.once("moveend", function () {
+      setTimeout(function () {
+        var padre = grupo.getVisibleParent(marcadores[e.id]);
+        if (padre && padre !== marcadores[e.id] && padre.spiderfy) padre.spiderfy();
+        marcarPin(e.id);
+      }, sinMovimiento() ? 0 : 320);
+    });
+    mapa.setView(mapa.unproject(centro, zoom), zoom);
+  }
+
+  function marcarPin(id) {
+    Array.prototype.forEach.call(document.querySelectorAll(".pin--activo"), function (p) { p.classList.remove("pin--activo"); });
+    var el = id && marcadores[id] && marcadores[id].getElement && marcadores[id].getElement();
+    if (el && el.firstChild) el.firstChild.classList.add("pin--activo");
   }
 
   /* ---------- listado ---------- */
-  function pintarLista(lista) {
-    if (!lista.length) {
-      $("lista").innerHTML = '<li class="vacio">Ninguna ficha con estos filtros. Prueba a quitar alguno.</li>';
-      return;
-    }
-    $("lista").innerHTML = lista
-      .map(function (e) {
-        var s = sectorDe(e.sector);
-        return (
-          '<li><button type="button" class="tarjeta" data-id="' + esc(e.id) + '">' +
-          '<span class="tarjeta__punto" style="background:' + esc(s.color) + '"></span>' +
-          '<span class="tarjeta__cuerpo">' +
-          '<span class="tarjeta__nombre">' + esc(e.nombre) + "</span>" +
-          '<span class="tarjeta__linea">' + esc(s.nombre) + " · " + esc(e.municipio) + "</span>" +
-          '<span class="tarjeta__producto">' + esc(e.producto) + "</span>" +
-          "</span>" +
-          (e.empleo ? '<span class="tarjeta__empleo">' + F.formateaNumero(e.empleo) + "<small>empl.</small></span>" : "") +
-          "</button></li>"
-        );
-      })
-      .join("");
-    Array.prototype.forEach.call($("lista").querySelectorAll(".tarjeta"), function (b) {
-      b.addEventListener("click", function () {
-        var e = EMPRESAS.filter(function (x) { return x.id === b.dataset.id; })[0];
-        if (e) seleccionar(e);
-      });
-    });
+  function textoEmpleo(e) {
+    if (!e.empleo) return "";
+    var que = e.empleo_alcance === "grupo" ? "en todo el grupo" : e.estado !== EN_MARCHA ? "previstos" : "empleos";
+    return '<span class="tarjeta__empleo">' + F.formateaNumero(e.empleo) + "<small>" + que + "</small></span>";
   }
 
-  function actualizarResultado(lista) {
+  function tarjeta(e, esOsm) {
+    var s = sectorDe(e.sector);
+    var lugar = esc(e.municipio || "") + (posicion ? ", a " + F.formateaKm(F.distanciaKm(posicion, e)) : "");
+    return '<li><button type="button" class="tarjeta' + (esOsm ? " tarjeta--osm" : "") + '" ' +
+      (esOsm ? 'data-osm="' + esc(e.osm_id) : 'data-id="' + esc(e.id)) + '" style="--color:' + esc(s.color) + '">' +
+      '<span class="simbolo">' + icono(s) + "</span>" +
+      '<span class="tarjeta__cuerpo"><span class="tarjeta__nombre">' + esc(e.nombre) + "</span>" +
+      '<span class="tarjeta__producto">' + esc(esOsm ? s.nombre + ", sin contrastar" : e.producto) + "</span>" +
+      '<span class="tarjeta__lugar">' + lugar +
+      (!esOsm && e.estado !== EN_MARCHA ? ' <span class="etiqueta">' + esc(mayuscula(e.estado)) + "</span>" : "") + "</span></span>" +
+      (esOsm ? "" : textoEmpleo(e)) + "</button></li>";
+  }
+
+  function plural(n, uno, varios) { return F.formateaNumero(n) + " " + (n === 1 ? uno : varios); }
+
+  function pintarLista(lista, listaOsm) {
+    var html = lista.map(function (e) { return tarjeta(e, false); }).join("");
+    if (listaOsm.length) {
+      html += '<li class="separador">' + plural(listaOsm.length, "instalación", "instalaciones") +
+        " de OpenStreetMap, sin contrastar</li>" + listaOsm.map(function (o) { return tarjeta(o, true); }).join("");
+    }
+    if (!lista.length && !listaOsm.length) html = '<li class="vacio">Ninguna ficha coincide con lo que buscas.</li>';
+    var ocultas = vista.verOsm || !hayFiltros() ? 0 : F.filtrarOsm(OSM, opciones()).length;
+    if (ocultas) {
+      html += '<li class="vacio">' + (lista.length ? "Además, " : "") + "OpenStreetMap recoge " +
+        plural(ocultas, "instalación que coincide", "instalaciones que coinciden") +
+        ', sin contrastar. <button type="button" class="enlace" data-accion="ver-osm">' + (ocultas === 1 ? "Mostrarla" : "Mostrarlas") + "</button></li>";
+    }
+    $("lista").innerHTML = html;
+  }
+
+  function pintarResumen(lista) {
     var empleo = F.contarEmpleo(lista);
-    var municipios = F.agruparPorMunicipio(lista).length;
-    var texto = lista.length + (lista.length === 1 ? " ficha" : " fichas");
-    if (empleo) texto += " · " + F.formateaNumero(empleo) + " empleos publicados";
-    texto += " · " + municipios + (municipios === 1 ? " municipio" : " municipios");
+    var pueblos = F.agruparPorMunicipio(lista).length;
+    var texto = plural(lista.length, "ficha", "fichas");
+    if (vista.hace) texto += " de " + vista.hace;
+    if (lista.length) texto += " en " + plural(pueblos, "municipio", "municipios");
+    if (empleo) texto += ", con " + plural(empleo, "empleo publicado", "empleos publicados");
     $("resultado").textContent = texto;
+    $("quitar-filtros").hidden = !hayFiltros();
+  }
+
+  /* El aviso sale donde se ha pulsado: sobre el mapa o encima de la lista. */
+  function avisar(texto, enMapa) {
+    [["aviso", !enMapa], ["aviso-mapa", enMapa]].forEach(function (par) {
+      $(par[0]).textContent = par[1] && texto || "";
+      $(par[0]).hidden = !(par[1] && texto);
+    });
   }
 
   /* ---------- ficha ---------- */
-  function abrirFicha(e) {
-    fichaActual = e;
+  function pintarFicha(e) {
     var s = sectorDe(e.sector);
-    var filas = [];
+    var filas = "";
     function fila(k, v) {
-      if (v === null || v === undefined || v === "") return;
-      filas.push('<div class="dato"><dt>' + esc(k) + "</dt><dd>" + v + "</dd></div>");
+      if (v) filas += "<div><dt>" + esc(k) + "</dt><dd>" + v + "</dd></div>";
     }
-    fila("Municipio", esc(e.municipio));
-    fila("Ubicación", e.poligono ? esc(e.poligono) : null);
-    if (e.empleo) {
-      fila("Empleo", F.formateaNumero(e.empleo) + (e.empleo_anio ? " (" + e.empleo_anio + ")" : ""));
-    }
-    if (e.superficie_m2) fila("Superficie", F.formateaNumero(e.superficie_m2) + " m²");
-    if (e.desde) fila("En marcha desde", esc(e.desde));
-    fila("Situación", esc(e.estado));
-    fila("Ubicación en el mapa", { exacta: "exacta", calle: "a nivel de calle", poligono: "dentro del polígono", aproximada: "aproximada" }[e.precision] || esc(e.precision));
-    fila("Confianza del dato", esc(e.confianza));
+    var alcance = e.empleo_alcance === "grupo" ? " en todo el grupo" : e.estado !== EN_MARCHA ? " previstos" : "";
+    fila("Dónde", esc(e.municipio) + (e.poligono ? "<br>" + esc(e.poligono) : ""));
+    fila("Empleo", e.empleo ? F.formateaNumero(e.empleo) + alcance + (e.empleo_anio ? " (" + esc(e.empleo_anio) + ")" : "") : "");
+    fila("Superficie", e.superficie_m2 ? F.formateaNumero(e.superficie_m2) + " m²" : "");
+    fila("Desde", esc(e.desde || ""));
+    fila("Situación", e.estado === EN_MARCHA ? "" : esc(mayuscula(e.estado)));
+    fila("Distancia", posicion ? F.formateaKm(F.distanciaKm(posicion, e)) + " en línea recta" : "");
+    fila("Confianza", { alta: "Alta: dato de la empresa o de un organismo público", media: "Media: prensa o directorio, sin confirmar con la empresa", baja: "Baja: dato de directorio" }[e.confianza]);
 
     var avisos = [];
     if (e.empleo_nota) avisos.push(esc(e.empleo_nota));
-    if (e.precision === "aproximada" || e.precision === "poligono") {
-      avisos.push("El marcador señala el entorno industrial, no la puerta exacta de la planta.");
+    if (e.precision !== "exacta") {
+      avisos.push({
+        calle: "El marcador está en la calle publicada, no en el número exacto.",
+        poligono: "El marcador señala el polígono, no la puerta de la fábrica.",
+        aproximada: "El marcador es aproximado: señala la zona, no la puerta de la fábrica."
+      }[e.precision] || "");
     }
+    var ruta = "https://www.google.com/maps/dir/?api=1&destination=" + e.lat + "," + e.lon;
+    var error = REPO + "/issues/new?title=" + encodeURIComponent("Corregir: " + e.nombre) +
+      "&body=" + encodeURIComponent("Qué está mal:\nQué debería poner:\nEnlace que lo confirme:");
 
+    $("ficha").style.setProperty("--color", s.color);
     $("ficha").innerHTML =
-      '<button type="button" class="ficha__cerrar" id="ficha-cerrar" aria-label="Cerrar">×</button>' +
-      '<p class="ficha__sector" style="color:' + esc(s.color) + '">' + esc(s.nombre) + "</p>" +
-      "<h2>" + esc(e.nombre) + "</h2>" +
+      '<button type="button" class="ficha__cerrar" data-accion="cerrar" aria-label="Cerrar la ficha">×</button>' +
+      '<p class="ficha__sector"><span class="simbolo">' + icono(s) + "</span>" + esc(s.nombre) + "</p>" +
+      '<h2 id="ficha-nombre">' + esc(e.nombre) + "</h2>" +
       '<p class="ficha__producto">' + esc(e.producto) + "</p>" +
-      '<dl class="ficha__datos">' + filas.join("") + "</dl>" +
-      (e.notas ? '<p class="ficha__notas">' + esc(e.notas) + "</p>" : "") +
-      (avisos.length ? '<p class="ficha__aviso">' + avisos.join("<br>") + "</p>" : "") +
-      '<div class="ficha__fuentes"><p>Fuentes</p><ul>' +
-      e.fuentes.map(function (f) {
+      '<div class="acciones">' +
+      (e.precision === "exacta" || e.precision === "calle" ? '<a class="boton" href="' + ruta + '" target="_blank" rel="noopener">Cómo llegar</a>' : "") +
+      '<button type="button" class="boton" data-accion="compartir">Compartir</button>' +
+      '<button type="button" class="boton solo-movil" data-accion="ver-mapa">Ver en el mapa</button></div>' +
+      '<dl class="datos">' + filas + "</dl>" +
+      (e.notas ? "<p>" + esc(e.notas) + "</p>" : "") +
+      (avisos.length ? '<div class="matiz">' + avisos.map(function (a) { return "<p>" + a + "</p>"; }).join("") + "</div>" : "") +
+      "<h3>Fuentes</h3><ul class=\"fuentes\">" + e.fuentes.map(function (f) {
         return '<li><a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.titulo) + "</a>" +
-          (f.fecha ? ' <span class="fecha">' + esc(f.fecha) + "</span>" : "") + "</li>";
+          (f.fecha ? ' <span class="fecha">' + esc(F.formateaFecha(f.fecha)) + "</span>" : "") + "</li>";
       }).join("") +
-      "</ul>" +
-      (e.osm_id ? '<p class="ficha__osm"><a href="https://www.openstreetmap.org/' + (String(e.osm_id).length > 9 ? "relation" : "node") + "/" + esc(e.osm_id) + '" target="_blank" rel="noopener">Ver la instalación en OpenStreetMap</a></p>' : "") +
-      "</div>";
-    $("ficha").hidden = false;
-    $("cerrar-ficha").hidden = false;
-    $("ficha-cerrar").addEventListener("click", cerrarFicha);
+      (e.osm_url ? '<li><a href="' + esc(e.osm_url) + '" target="_blank" rel="noopener">La instalación en OpenStreetMap</a></li>' : "") +
+      '</ul><p class="ficha__error"><a href="' + esc(error) + '" target="_blank" rel="noopener">Avisar de un error en esta ficha</a></p>';
   }
 
-  function cerrarFicha() {
-    fichaActual = null;
-    $("ficha").hidden = true;
-    $("cerrar-ficha").hidden = true;
+  function mostrarFicha(e) {
+    var cambia = !e || $("ficha").hidden || $("ficha").dataset.id !== e.id;
+    if (e && cambia) { pintarFicha(e); $("ficha").dataset.id = e.id; $("ficha").scrollTop = 0; }
+    $("ficha").hidden = !e;
+    $("velo").hidden = !e;
+    document.documentElement.classList.toggle("con-ficha", !!e);
+    marcarPin(e ? e.id : "");
+    if (e && cambia) $("ficha").focus({ preventScroll: true });
+    if (!e && volverFoco && document.contains(volverFoco)) volverFoco.focus({ preventScroll: true });
+    if (!e) volverFoco = null;
   }
 
-  function seleccionar(e) {
-    var m = marcadores[e.id];
-    if (m) {
-      mapa.setView([e.lat, e.lon], Math.max(mapa.getZoom(), 14));
-      m.openTooltip();
+  /* Abrir una ficha añade un paso al historial: el botón Atrás del móvil la cierra. */
+  function abrir(e, origen, desdeMapa) {
+    var yaHabia = !!vista.ficha;
+    volverFoco = origen || volverFoco;
+    vista.ficha = e.id;
+    var url = F.escribirVista(vista);
+    if (yaHabia) history.replaceState({ ficha: true }, "", url);
+    else history.pushState({ ficha: true }, "", url);
+    mostrarFicha(e);
+    if (desdeMapa) return;
+    if (!enMovil()) enfocar(e);
+  }
+
+  function cerrar() {
+    if (!vista.ficha) return;
+    if (history.state && history.state.ficha) { history.back(); return; }
+    vista.ficha = "";
+    guardarVista();
+    mostrarFicha(null);
+  }
+
+  function compartir(boton) {
+    var e = empresaDe(vista.ficha);
+    var url = location.href.split("#")[0] + F.escribirVista(Object.assign(F.leerVista(""), { ficha: vista.ficha }));
+    if (navigator.share) {
+      navigator.share({ title: e.nombre, text: e.nombre + ": " + e.producto, url: url }).catch(function () {});
+      return;
     }
-    abrirFicha(e);
+    function dicho(t) { boton.textContent = t; setTimeout(function () { boton.textContent = "Compartir"; }, 2500); }
+    if (!navigator.clipboard) { dicho("Copia la dirección de la página"); return; }
+    navigator.clipboard.writeText(url).then(function () { dicho("Enlace copiado"); }, function () { dicho("No se ha podido copiar"); });
+  }
+
+  /* ---------- cerca de mí ---------- */
+  function buscarCerca(enMapa) {
+    function falla(texto) {
+      avisar(texto, enMapa);
+      vista.orden = vista.orden === "cerca" ? "empleo" : vista.orden;
+      $("orden").value = vista.orden;
+      $("cerca-de-mi").disabled = false;
+    }
+    if (!navigator.geolocation) { falla("Este navegador no da la ubicación. Elige tu municipio en Filtros."); return; }
+    $("cerca-de-mi").disabled = true;
+    avisar("Buscando tu ubicación…", enMapa);
+    navigator.geolocation.getCurrentPosition(function (p) {
+      $("cerca-de-mi").disabled = false;
+      posicion = { lat: p.coords.latitude, lon: p.coords.longitude };
+      vista.orden = "cerca";
+      aplicar(false);
+      var cercanas = F.ordenar(F.filtrar(EMPRESAS, opciones()), "cerca", posicion);
+      if (!cercanas.length) { avisar("Ninguna ficha coincide con los filtros. Quítalos para ver las más cercanas.", enMapa); return; }
+      var km = F.distanciaKm(posicion, cercanas[0]);
+      if (mapa) {
+        if (puntoYo) puntoYo.remove();
+        puntoYo = L.marker([posicion.lat, posicion.lon], {
+          alt: "Tu ubicación", zIndexOffset: 1000,
+          icon: L.divIcon({ className: "", iconSize: [18, 18], html: '<span class="yo"></span>' })
+        }).bindTooltip("Estás aquí").addTo(mapa);
+        if (km <= 40) {
+          mapa.fitBounds(L.latLngBounds(cercanas.slice(0, 5).map(function (e) { return [e.lat, e.lon]; })
+            .concat([[posicion.lat, posicion.lon]])), { padding: [36, 36], maxZoom: 15 });
+        }
+      }
+      avisar(km > 40
+        ? "Estás fuera de la zona del mapa: la fábrica más cercana queda a " + F.formateaKm(km) + "."
+        : "La más cercana es " + cercanas[0].nombre + ", a " + F.formateaKm(km) + " en línea recta.", enMapa);
+    }, function (err) {
+      falla(err.code === 1
+        ? "Has bloqueado la ubicación. Actívala en el navegador o elige tu municipio en Filtros."
+        : "No se ha podido obtener tu ubicación. Inténtalo otra vez o elige tu municipio en Filtros.");
+    }, { timeout: 12000, maximumAge: 300000 });
   }
 
   /* ---------- ciclo ---------- */
-  function aplicar() {
-    var lista = F.filtrar(EMPRESAS, {
-      q: estado.q,
-      sectores: estado.sectores,
-      sectoresCatalogo: SECTORES,
-      municipio: estado.municipio,
-      estado: estado.estado,
-      soloConEmpleo: estado.soloConEmpleo
-    });
-    pintarLista(lista);
-    actualizarResultado(lista);
-
-    var visibles = {};
-    lista.forEach(function (e) { visibles[e.id] = true; });
-    Object.keys(marcadores).forEach(function (id) {
-      var m = marcadores[id];
-      if (visibles[id]) { if (!capaVerificadas.hasLayer(m)) capaVerificadas.addLayer(m); }
-      else if (capaVerificadas.hasLayer(m)) capaVerificadas.removeLayer(m);
-    });
-
-    if (estado.verOsm) { if (!mapa.hasLayer(capaOsm)) capaOsm.addTo(mapa); }
-    else if (mapa.hasLayer(capaOsm)) mapa.removeLayer(capaOsm);
-
-    if (fichaActual && !visibles[fichaActual.id]) cerrarFicha();
-    guardarEstadoEnUrl();
+  function guardarVista() {
+    history.replaceState(history.state, "", F.escribirVista(vista) || location.pathname + location.search);
   }
 
-  function guardarEstadoEnUrl() {
-    var p = [];
-    if (estado.q) p.push("q=" + encodeURIComponent(estado.q));
-    if (estado.sectores.length) p.push("sec=" + estado.sectores.join(","));
-    if (estado.municipio) p.push("mun=" + encodeURIComponent(estado.municipio));
-    if (estado.estado) p.push("est=" + encodeURIComponent(estado.estado));
-    if (estado.soloConEmpleo) p.push("empleo=1");
-    if (estado.verOsm) p.push("osm=1");
-    var url = p.length ? "#" + p.join("&") : location.pathname + location.search;
-    if (p.length) history.replaceState(null, "", url);
-    else history.replaceState(null, "", url);
+  function aplicar(encuadrar) {
+    var lista = F.ordenar(F.filtrar(EMPRESAS, opciones()), vista.orden, posicion);
+    var listaOsm = vista.verOsm ? F.ordenar(F.filtrarOsm(OSM, opciones()), posicion && vista.orden === "cerca" ? "cerca" : "nombre", posicion) : [];
+    pintarControles();
+    pintarLista(lista, listaOsm);
+    pintarResumen(lista);
+    pintarMarcadores(lista, listaOsm, encuadrar);
+    guardarVista();
   }
 
-  function leerEstadoDeUrl() {
-    if (!location.hash) return;
-    location.hash.slice(1).split("&").forEach(function (par) {
-      var kv = par.split("=");
-      var k = kv[0], v = decodeURIComponent(kv[1] || "");
-      if (k === "q") { estado.q = v; $("busqueda").value = v; }
-      if (k === "sec") estado.sectores = v ? v.split(",") : [];
-      if (k === "mun") { estado.municipio = v; $("municipio").value = v; }
-      if (k === "est") { estado.estado = v; $("estado").value = v; }
-      if (k === "empleo") { estado.soloConEmpleo = v === "1"; $("solo-empleo").checked = estado.soloConEmpleo; }
-      if (k === "osm") { estado.verOsm = v === "1"; $("ver-osm").checked = estado.verOsm; }
+  function cambiar(cambios) {
+    Object.assign(vista, cambios);
+    // Una ficha abierta que ya no cumple los filtros se cierra.
+    if (vista.ficha && !F.filtrar(EMPRESAS, opciones()).some(function (e) { return e.id === vista.ficha; })) {
+      vista.ficha = "";
+      history.replaceState(null, "", location.href);
+      mostrarFicha(null);
+    }
+    aplicar(true);
+  }
+
+  function leerDireccion(alArrancar) {
+    var antes = F.escribirVista(Object.assign({}, vista, { ficha: "" }));
+    var orden = vista.orden;
+    vista = F.leerVista(location.hash);
+    if (orden === "cerca" && posicion) vista.orden = "cerca";
+    if (vista.ficha && !empresaDe(vista.ficha)) vista.ficha = "";
+    if (alArrancar || F.escribirVista(Object.assign({}, vista, { ficha: "" })) !== antes) aplicar(true);
+    mostrarFicha(empresaDe(vista.ficha));
+  }
+
+  function escuchar() {
+    var espera;
+    $("busqueda").addEventListener("input", function (ev) {
+      clearTimeout(espera);
+      espera = setTimeout(function () { cambiar({ q: ev.target.value }); }, 180);
     });
-    Array.prototype.forEach.call($("sectores").querySelectorAll(".chip"), function (b) {
-      b.setAttribute("aria-pressed", estado.sectores.indexOf(b.dataset.sector) !== -1 ? "true" : "false");
+    $("busqueda").addEventListener("keydown", function (ev) { if (ev.key === "Enter") ev.target.blur(); });
+    $("sectores").addEventListener("click", function (ev) {
+      var b = ev.target.closest(".chip");
+      if (!b) return;
+      var id = b.dataset.sector, i = vista.sectores.indexOf(id);
+      var fila = $("sectores").scrollLeft;
+      cambiar({ sectores: i === -1 ? vista.sectores.concat(id) : vista.sectores.filter(function (s) { return s !== id; }) });
+      $("sectores").scrollLeft = fila;
+      var nuevo = $("sectores").querySelector('[data-sector="' + id + '"]');
+      if (nuevo) nuevo.focus({ preventScroll: true });
     });
+    $("abrir-filtros").addEventListener("click", function () {
+      var abierto = $("filtros").hidden;
+      $("filtros").hidden = !abierto;
+      this.setAttribute("aria-expanded", String(abierto));
+      if (abierto && enMovil()) $("filtros").scrollIntoView({ block: "center", behavior: sinMovimiento() ? "auto" : "smooth" });
+    });
+    $("municipio").addEventListener("change", function (ev) { cambiar({ municipio: ev.target.value }); });
+    $("estado").addEventListener("change", function (ev) { cambiar({ estado: ev.target.value }); });
+    $("solo-empleo").addEventListener("change", function (ev) { cambiar({ soloConEmpleo: ev.target.checked }); });
+    $("ver-osm").addEventListener("change", function (ev) { cambiar({ verOsm: ev.target.checked }); });
+    $("quitar-filtros").addEventListener("click", function () {
+      avisar("");
+      cambiar(Object.assign(F.leerVista(""), { verOsm: vista.verOsm, orden: vista.orden, ficha: vista.ficha }));
+    });
+    $("orden").addEventListener("change", function (ev) {
+      if (ev.target.value === "cerca" && !posicion) { buscarCerca(false); return; }
+      vista.orden = ev.target.value;
+      aplicar(false);
+    });
+    $("cerca-de-mi").addEventListener("click", function () { buscarCerca(true); });
+    $("lista").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button");
+      if (!b) return;
+      if (b.dataset.accion === "ver-osm") { cambiar({ verOsm: true }); return; }
+      if (b.dataset.id) { abrir(empresaDe(b.dataset.id), b); return; }
+      var o = OSM.filter(function (x) { return String(x.osm_id) === b.dataset.osm; })[0];
+      if (!o || !mapa) return;
+      if (enMovil()) $("mapa-caja").scrollIntoView({ block: "center" });
+      mapa.setView([o.lat, o.lon], Math.max(mapa.getZoom(), 15));
+      marcadoresOsm[o.osm_id].openPopup();
+    });
+    $("ficha").addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-accion]");
+      if (!b) return;
+      if (b.dataset.accion === "cerrar") cerrar();
+      if (b.dataset.accion === "compartir") compartir(b);
+      if (b.dataset.accion === "ver-mapa") {
+        var e = empresaDe(vista.ficha);
+        volverFoco = null;
+        cerrar();
+        setTimeout(function () { $("mapa-caja").scrollIntoView({ block: "center" }); enfocar(e); }, 60);
+      }
+    });
+    $("velo").addEventListener("click", cerrar);
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") cerrar(); });
+    window.addEventListener("popstate", function () { leerDireccion(false); });
   }
 
   function arrancar() {
-    pintarCifras();
-    pintarSectores();
-    pintarMunicipios();
-    pintarEstados();
-    pintarMapa();
-    pintarLeyenda();
-    leerEstadoDeUrl();
-
-    var temporizador;
-    $("busqueda").addEventListener("input", function (ev) {
-      estado.q = ev.target.value;
-      clearTimeout(temporizador);
-      temporizador = setTimeout(aplicar, 120);
-    });
-    $("municipio").addEventListener("change", function (ev) { estado.municipio = ev.target.value; aplicar(); });
-    $("estado").addEventListener("change", function (ev) { estado.estado = ev.target.value; aplicar(); });
-    $("solo-empleo").addEventListener("change", function (ev) { estado.soloConEmpleo = ev.target.checked; aplicar(); });
-    $("ver-osm").addEventListener("change", function (ev) { estado.verOsm = ev.target.checked; aplicar(); });
-    $("cerrar-ficha").addEventListener("click", cerrarFicha);
-
-    aplicar();
+    pintarPortada();
+    crearMapa();
+    escuchar();
+    leerDireccion(true);
+    if (vista.municipio || vista.estado || vista.soloConEmpleo || vista.verOsm) $("abrir-filtros").click();
+    if (vista.ficha) enfocar(empresaDe(vista.ficha));
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arrancar);
-  else arrancar();
+  arrancar();
 })();

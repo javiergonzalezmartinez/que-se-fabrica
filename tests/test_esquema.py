@@ -1,4 +1,5 @@
 import copy
+import datetime
 import pathlib
 import sys
 import unittest
@@ -6,7 +7,7 @@ import unittest
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
-from que_se_fabrica.esquema import cargar, validar_datos, validar_empresa  # noqa: E402
+from que_se_fabrica.esquema import cargar, fecha_valida, validar_datos, validar_empresa  # noqa: E402
 
 DATOS = cargar(RAIZ / "datos" / "empresas.json")
 
@@ -62,6 +63,23 @@ class TestValidacionDetectaErrores(unittest.TestCase):
         e = self._base()
         e["fuentes"] = [{"titulo": "x", "url": "http://ejemplo.com"}]
         self.assertTrue(any("URL no válida" in f for f in validar_empresa(e)))
+
+    def test_fechas(self):
+        hoy = datetime.date(2026, 12, 30)
+        for buena in ("2021", "2026-06", "2026-12-30"):
+            self.assertTrue(fecha_valida(buena, hoy), buena)
+        for mala in ("2027-01-15", "2026-13", "2026-02-30", "ayer", ""):
+            self.assertFalse(fecha_valida(mala, hoy), mala)
+
+    def test_fecha_de_datos_en_el_futuro(self):
+        datos = copy.deepcopy(DATOS)
+        datos["meta"]["actualizado"] = "2999-01-01"
+        self.assertTrue(any("actualizado" in f for f in validar_datos(datos)))
+
+    def test_en_breve_demasiado_largo(self):
+        e = self._base()
+        e["en_breve"] = "yogur y postres lácteos de marca blanca"
+        self.assertTrue(any("en_breve" in f for f in validar_empresa(e)))
 
     def test_id_duplicado(self):
         datos = copy.deepcopy(DATOS)

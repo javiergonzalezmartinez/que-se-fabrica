@@ -11,12 +11,15 @@ import re
 from .geo import distancia_km
 
 # Palabras que delatan la actividad en el nombre o en las etiquetas de OSM.
+# El orden importa: gana la primera que aparece, así que lo específico va antes.
 PISTAS = [
     ("ceramica", ("cerámic", "ceramic", "azulej", "terraz", "mármol", "marmol", "granito",
                   "áridos", "aridos", "cantera", "ladrillo", "brickyard", "quarry", "pavimento")),
-    ("alimentacion", ("pienso", "congelaci", "helado", "lácte", "lacte", "queso", "cárnic",
-                      "carnic", "aliment", "frigorífic", "frigorific", "aceite", "almazara",
-                      "cooperativa", "bodega", "vino", "agua", "embotelladora", "harina")),
+    ("bebidas", ("bodega", "viníc", "vinic", "vitivin", "embotelladora",
+                 "agua mineral", "cervez")),
+    ("agroindustria", ("pienso", "almazara", "aceite", "cooperativa", "harina")),
+    ("alimentacion", ("congelaci", "helado", "lácte", "lacte", "queso", "cárnic", "carnic",
+                      "aliment", "frigorífic", "frigorific")),
     ("energia", ("central hidroeléctrica", "central hidroelectric", "planta solar", "pfv",
                  "fotovoltaic", "central", "subestación", "subestacion", "cogeneración")),
     ("metal-mecanica", ("aluminio", "forja", "matriz", "carrocer", "metal", "aceros", "taller",
@@ -74,6 +77,25 @@ def _mismo_nombre(a, b):
     return primera in nb or nb in primera
 
 
+def _ficha_de(el, empresas, tolerancia_km):
+    """Ficha contrastada que corresponde a una instalación de OSM, o None.
+
+    Manda el osm_id escrito en la ficha; después, el nombre a menos de 1,5 km; y
+    por último la cercanía, solo para fichas sin osm_id propio. Así dos naves
+    vecinas (Franpesa y ALUM están a 14 m) no se confunden.
+    """
+    for e in empresas:
+        if e.get("osm_id") == el["osm_id"]:
+            return e
+    sin_enlazar = [e for e in empresas if not e.get("osm_id")]
+    distancias = [(distancia_km(e["lat"], e["lon"], el["lat"], el["lon"]), e) for e in sin_enlazar]
+    for d, e in distancias:
+        if d <= 1.5 and _mismo_nombre(e["nombre"], el["nombre"]):
+            return e
+    cercanas = [(d, e) for d, e in distancias if d <= tolerancia_km]
+    return min(cercanas, key=lambda x: x[0])[1] if cercanas else None
+
+
 def preparar(osm, empresas, radio_km=30.0, centro=(39.9633, -4.8306), tolerancia_km=0.08):
     """Devuelve (capa, osm_ids_emparejados).
 
@@ -92,20 +114,11 @@ def preparar(osm, empresas, radio_km=30.0, centro=(39.9633, -4.8306), tolerancia
             continue
         if (el.get("etiquetas") or {}).get("industrial") == "agriculture":
             continue
-        cercana = None
-        for e in empresas:
-            if distancia_km(e["lat"], e["lon"], el["lat"], el["lon"]) <= tolerancia_km:
-                cercana = e
-                break
-            if _mismo_nombre(e["nombre"], el["nombre"]) and distancia_km(
-                e["lat"], e["lon"], el["lat"], el["lon"]
-            ) <= 1.5:
-                cercana = e
-                break
+        cercana = _ficha_de(el, empresas, tolerancia_km)
         if cercana is not None:
             emparejados.setdefault(cercana["id"], el["osm_id"])
             continue
-        # Misma instalación etiquetada dos veces (mismo nombre, menos de 250 m).
+        # Misma instalación etiquetada dos veces (mismo nombre, menos de 400 m).
         repetida = any(
             o["nombre"].lower() == el["nombre"].lower()
             and distancia_km(o["lat"], o["lon"], el["lat"], el["lon"]) < 0.4

@@ -45,8 +45,8 @@ assert.strictEqual(ids(F.filtrar(EMPRESAS, { estado: "en proyecto", sectoresCata
 // solo con empleo
 assert.strictEqual(ids(F.filtrar(EMPRESAS, { soloConEmpleo: true, sectoresCatalogo: SECTORES })), "a,b,e");
 
-// el empleo de un grupo con plantas fuera no se suma al total de la comarca
-assert.strictEqual(F.contarEmpleo(EMPRESAS), 300);
+// ni el empleo de un grupo con plantas fuera ni el de un proyecto se suman al total de la comarca
+assert.strictEqual(F.contarEmpleo(EMPRESAS), 250);
 assert.strictEqual(F.contarEmpleo([]), 0);
 
 // agrupación por municipio, ordenada
@@ -57,5 +57,49 @@ assert.strictEqual(grupos[1].municipio, "Calera y Chozas");
 
 // formato de números en español
 assert.strictEqual(F.formateaNumero(1086), "1.086");
+
+// producto de la portada
+const CON_BREVE = [
+  { nombre: "Uno", sector: "a", en_breve: "piensos", empleo: null, lat: 39.96, lon: -4.83 },
+  { nombre: "Dos", sector: "a", en_breve: "piensos", empleo: 20, lat: 39.91, lon: -4.69 },
+  { nombre: "Tres", sector: "b", en_breve: "vino", empleo: 90, lat: 39.87, lon: -4.65 },
+  { nombre: "Cuatro", sector: "c", en_breve: null, empleo: 500, lat: 39.98, lon: -4.74 }
+];
+assert.deepStrictEqual(F.productos(CON_BREVE), [{ hace: "vino", sector: "b" }, { hace: "piensos", sector: "a" }]);
+assert.strictEqual(F.filtrar(CON_BREVE, { hace: "piensos" }).length, 2);
+
+// orden por empleo, nombre y cercanía, sin tocar la lista original
+const nombres = (l) => l.map((e) => e.nombre).join(",");
+assert.strictEqual(nombres(F.ordenar(CON_BREVE, "empleo")), "Cuatro,Tres,Dos,Uno");
+assert.strictEqual(nombres(F.ordenar(CON_BREVE, "nombre")), "Cuatro,Dos,Tres,Uno");
+assert.strictEqual(nombres(F.ordenar(CON_BREVE, "cerca", { lat: 39.88, lon: -4.66 })), "Tres,Dos,Cuatro,Uno");
+assert.strictEqual(nombres(CON_BREVE), "Uno,Dos,Tres,Cuatro");
+assert.ok(Math.abs(F.distanciaKm({ lat: 39.9633, lon: -4.8306 }, { lat: 40.4168, lon: -3.7038 }) - 108.2) < 0.5);
+
+// la capa de OSM obedece a los filtros que puede contestar y calla con los demás
+const INSTALACIONES = [
+  { nombre: "Ceramica Peño", municipio: "Talavera de la Reina", sector: "alimentacion" },
+  { nombre: "Almazara", municipio: "Santa Ana de Pusa", sector: "metal-mecanica" }
+];
+assert.strictEqual(F.filtrarOsm(INSTALACIONES, { q: "peno" }).length, 1);
+assert.strictEqual(F.filtrarOsm(INSTALACIONES, { municipio: "Santa Ana de Pusa" }).length, 1);
+assert.strictEqual(F.filtrarOsm(INSTALACIONES, { sectores: ["alimentacion"] }).length, 1);
+assert.strictEqual(F.filtrarOsm(INSTALACIONES, { soloConEmpleo: true }).length, 0);
+
+// la vista va y vuelve por la dirección, y una dirección rota no rompe la página
+const VISTA = { q: "aceite 50% & más", hace: "agua mineral", sectores: ["alimentacion", "bebidas"], municipio: "Belvís de la Jara", estado: "en proyecto", soloConEmpleo: true, verOsm: true, orden: "nombre", ficha: "casty" };
+assert.deepStrictEqual(F.leerVista(F.escribirVista(VISTA)), VISTA);
+assert.strictEqual(F.escribirVista(F.leerVista("")), "");
+assert.strictEqual(F.leerVista("#mun=Calera%20y%20Chozas").municipio, "Calera y Chozas");
+assert.doesNotThrow(() => F.leerVista("#q=%E0%A4%A&&=&f"));
+
+// fechas y distancias en español
+assert.strictEqual(F.formateaFecha("2026-12-04"), "4 de diciembre de 2026");
+assert.strictEqual(F.formateaFecha("2022-06"), "junio de 2022");
+assert.strictEqual(F.formateaFecha("2021"), "2021");
+assert.strictEqual(F.formateaKm(0.4), "menos de 1 km");
+assert.strictEqual(F.formateaKm(3.42), "3,4 km");
+assert.strictEqual(F.formateaKm(6), "6 km");
+assert.strictEqual(F.formateaKm(1234), "1.234 km");
 
 console.log("filtros.test.js: todas las comprobaciones pasan");

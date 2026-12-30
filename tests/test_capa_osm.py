@@ -19,9 +19,15 @@ class TestClasificacion(unittest.TestCase):
         self.assertEqual(sector_inferido("Mármoles y Granitos Alfredo Herrero"), "ceramica")
 
     def test_alimentacion(self):
-        self.assertEqual(sector_inferido("Piensos Robledo"), "alimentacion")
         self.assertEqual(sector_inferido("Comagra de Congelación"), "alimentacion")
-        self.assertEqual(sector_inferido("Bodegas Osborne"), "alimentacion")
+
+    def test_mismo_criterio_que_las_fichas(self):
+        # Piensos y almazaras son agroindustria; vino y agua, bebidas (ver sectores.py).
+        self.assertEqual(sector_inferido("Piensos Robledo"), "agroindustria")
+        self.assertEqual(sector_inferido("Cooperativa de Aceite San Sebastián"), "agroindustria")
+        self.assertEqual(sector_inferido("Bodegas Osborne"), "bebidas")
+        self.assertEqual(sector_inferido("Planta Embotelladora de Agua Mineral"), "bebidas")
+        self.assertEqual(sector_inferido("Cooperativa Vitivinívola Santísimo Cristo"), "bebidas")
 
     def test_energia(self):
         self.assertEqual(sector_inferido("Central hidroeléctrica de Azután"), "energia")
@@ -63,6 +69,11 @@ class TestCapa(unittest.TestCase):
     def test_empareja_las_conocidas(self):
         self.assertIn("schutz-cazalegas", self.emparejados)
         self.assertIn("agua-doy", self.emparejados)
+
+    def test_dos_naves_vecinas_no_se_confunden(self):
+        # Franpesa y ALUM están a 14 m: solo la primera tiene ficha.
+        self.assertEqual(self.emparejados["franpesa"], 13112014274)
+        self.assertIn("ALUM Perfiles de aluminio", {o["nombre"] for o in self.capa})
 
     def test_cada_elemento_tiene_municipio(self):
         for o in self.capa:

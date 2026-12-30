@@ -1,8 +1,10 @@
 """Validación del conjunto de datos: lo que el mapa da por bueno antes de publicarse."""
 from __future__ import annotations
 
+import datetime
 import json
 import pathlib
+import re
 from urllib.parse import urlparse
 
 from .geo import en_bbox
@@ -17,6 +19,19 @@ def cargar(ruta):
     return json.loads(pathlib.Path(ruta).read_text(encoding="utf-8"))
 
 
+def fecha_valida(texto, hoy=None):
+    """True para AAAA, AAAA-MM o AAAA-MM-DD reales y no futuras."""
+    if not re.fullmatch(r"\d{4}(-\d{2}){0,2}", str(texto)):
+        return False
+    partes = [int(p) for p in str(texto).split("-")] + [1, 1]
+    try:
+        fecha = datetime.date(*partes[:3])
+    except ValueError:
+        return False
+    # Un día de margen: la fecha se escribe en hora española y se valida en UTC.
+    return fecha <= (hoy or datetime.date.today()) + datetime.timedelta(days=1)
+
+
 def validar_empresa(e):
     """Devuelve la lista de problemas de una ficha. Lista vacía = ficha válida."""
     fallos = []
@@ -28,6 +43,8 @@ def validar_empresa(e):
 
     if not str(e["nombre"]).strip():
         fallos.append("nombre vacío")
+    if e.get("en_breve") is not None and not 0 < len(str(e["en_breve"]).strip()) <= 30:
+        fallos.append("en_breve debe ser null o un producto en 30 caracteres como mucho")
     if e["sector"] not in POR_ID:
         fallos.append(f"sector desconocido: {e['sector']!r}")
     if e["estado"] not in ESTADOS:
@@ -66,6 +83,8 @@ def validar_empresa(e):
             u = urlparse(f["url"])
             if u.scheme != "https" or not u.netloc:
                 fallos.append(f"fuente con URL no válida: {f['url']}")
+            if f.get("fecha") is not None and not fecha_valida(f["fecha"]):
+                fallos.append(f"fecha de fuente no válida o futura: {f['fecha']!r}")
     return fallos
 
 
@@ -76,6 +95,9 @@ def validar_datos(datos):
         return ["el JSON no tiene la clave 'empresas'"]
     if not datos["empresas"]:
         return ["no hay ninguna empresa"]
+    actualizado = datos.get("meta", {}).get("actualizado")
+    if not actualizado or not fecha_valida(actualizado):
+        fallos.append(f"meta.actualizado no es una fecha válida o está en el futuro: {actualizado!r}")
     vistos = set()
     for e in datos["empresas"]:
         ident = e.get("id") or "(sin id)"

@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    # Python 3.9 no está disponible en las imágenes ubuntu-latest más nuevas.
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Validar datos
+        run: python scripts/validar_datos.py
+      - name: Pruebas de Python
+        run: python -m unittest discover -s tests -v
+
+  node:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Pruebas de los filtros del navegador
+        run: node tests/filtros.test.js

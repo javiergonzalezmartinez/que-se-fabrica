@@ -1,3 +1,4 @@
+import hashlib
 import json
 import pathlib
 import re
@@ -7,7 +8,7 @@ import unittest
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
-from que_se_fabrica.demo import construir  # noqa: E402
+from que_se_fabrica.demo import RECURSOS, construir  # noqa: E402
 from que_se_fabrica.esquema import cargar  # noqa: E402
 
 DOCS = RAIZ / "docs"
@@ -28,7 +29,42 @@ class TestDemo(unittest.TestCase):
     def test_datos_js_coincide_con_las_fuentes(self):
         self.assertEqual(len(self.datos["empresas"]), len(self.empresas))
         construido = construir(cargar(RAIZ / "datos" / "empresas.json"), cargar(RAIZ / "datos" / "osm_industrial.json"))
-        self.assertEqual(len(self.datos["osm"]), len(construido["osm"]))
+        self.assertEqual(self.datos, json.loads(json.dumps(construido)), "falta ejecutar scripts/generar_demo.py")
+
+    def test_enlaces_de_osm_con_su_tipo(self):
+        tipos = {el["osm_id"]: el["osm_tipo"] for el in self.osm}
+        enlazadas = [e for e in self.datos["empresas"] if e["osm_id"]]
+        self.assertGreater(len(enlazadas), 5)
+        for e in enlazadas:
+            self.assertEqual(e["osm_url"], f"https://www.openstreetmap.org/{tipos[e['osm_id']]}/{e['osm_id']}")
+
+    def test_la_pagina_pide_la_version_actual_de_cada_recurso(self):
+        html = (DOCS / "index.html").read_text(encoding="utf-8")
+        for nombre in RECURSOS:
+            marca = hashlib.sha256((DOCS / nombre).read_bytes()).hexdigest()[:8]
+            self.assertIn(f"{nombre}?v={marca}", html, "falta ejecutar scripts/generar_demo.py")
+
+    def test_los_ficheros_que_pide_la_pagina_existen(self):
+        html = (DOCS / "index.html").read_text(encoding="utf-8")
+        css = (DOCS / "estilos.css").read_text(encoding="utf-8")
+        rutas = re.findall(r'(?:src|href)="((?!https?:|#)[^"?]+)', html) + re.findall(r'url\("(lib/[^"]+)"\)', css)
+        for ruta in rutas:
+            # GitHub Pages genera METODOLOGIA.html a partir de METODOLOGIA.md.
+            fichero = DOCS / (ruta.replace(".html", ".md") if ruta == "METODOLOGIA.html" else ruta)
+            self.assertTrue(fichero.exists(), ruta)
+
+    def test_el_readme_da_las_cifras_actuales(self):
+        r = self.datos["resumen"]
+        readme = (RAIZ / "README.md").read_text(encoding="utf-8")
+        miles = f"{r['empleo_comparable']:,}".replace(",", ".")
+        self.assertIn(f"**{r['fichas']} fichas contrastadas**", readme)
+        self.assertIn(f"**{len(self.datos['osm'])} instalaciones**", readme)
+        self.assertIn(f"| {miles} |", readme)
+
+    def test_la_metodologia_cita_todas_las_fichas(self):
+        doc = (DOCS / "METODOLOGIA.md").read_text(encoding="utf-8")
+        filas = [l for l in doc.split("## 6.")[1].splitlines() if l.startswith("| ")][2:]
+        self.assertEqual(len(filas), len(self.empresas))
 
     def test_estan_todas_las_fichas(self):
         nombres = {e["nombre"] for e in self.datos["empresas"]}
@@ -40,6 +76,8 @@ class TestDemo(unittest.TestCase):
         for e in self.datos["empresas"]:
             self.assertIn(e["sector"], colores)
             self.assertRegex(colores[e["sector"]], r"^#[0-9a-f]{6}$")
+        for s in self.datos["sectores"]:
+            self.assertRegex(s["icono"], r"^M[\dMLHVAZCSmlhvazcs ,.\-]+$", s["id"])
 
     def test_resumen_cuadra(self):
         r = self.datos["resumen"]

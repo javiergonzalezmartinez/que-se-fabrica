@@ -4,27 +4,30 @@ Mapa interactivo de la industria de la **comarca de Talavera de la Reina** (Tole
 
 **Demo:** https://javiergonzalezmartinez.github.io/que-se-fabrica/
 
-La idea es sencilla: cuando alguien pregunta «¿y aquí qué se fabrica?», la respuesta suele ser «cerámica» y poco más. En la comarca hay yogur para medio Mercadona, helados, agua mineral, IBC para medio mundo, lacado de aluminio, maquinaria ferroviaria, piensos, vino, congelados y dos centros de datos en camino. Este mapa los pone juntos, con nombre y con fuente.
+La idea es sencilla: cuando alguien pregunta «¿y aquí qué se fabrica?», la respuesta suele ser «cerámica» y poco más. En la comarca hay yogur para medio Mercadona, embutido ibérico, helados, agua mineral, IBC para medio mundo, lacado de aluminio, maquinaria ferroviaria, piensos, vino, congelados y dos centros de datos en camino. Este mapa los pone juntos, con nombre y con fuente.
 
 ## Qué hay dentro
 
-- **29 fichas contrastadas** de plantas y empresas, cada una con producto, empleo publicado, superficie cuando se conoce, año de puesta en marcha, coordenadas y enlaces a la fuente.
-- **42 instalaciones** tomadas de OpenStreetMap como capa aparte: aparecen con marcador hueco y la etiqueta «sin contrastar», porque la actividad se deduce del nombre y de las etiquetas de OSM, no de la empresa.
-- **Buscador y filtros** por texto, sector, municipio y situación (en funcionamiento, en proyecto, en tramitación). El estado de los filtros se guarda en la URL, así que un enlace puede compartir una vista concreta.
+- **35 fichas contrastadas** de plantas y empresas, cada una con producto, empleo publicado, superficie cuando se conoce, año de puesta en marcha, coordenadas y enlaces a la fuente.
+- **40 instalaciones** tomadas de OpenStreetMap como capa aparte: aparecen con marcador hueco y la etiqueta «sin contrastar», porque la actividad se deduce del nombre y de las etiquetas de OSM, no de la empresa.
+- **Lo que se fabrica, en una frase.** La portada enumera los productos de la comarca; al tocar uno salen las fábricas que lo hacen.
+- **Cerca de mí.** Ordena las fábricas por distancia a quien mira. La ubicación no se guarda ni se envía a ningún servidor propio.
+- **Buscador y filtros** por texto, sector, municipio y situación (en funcionamiento, en proyecto, en tramitación). La vista y la ficha abierta se guardan en la URL: se puede compartir un enlace a una fábrica concreta.
 - **Ficha por empresa** con el detalle, las advertencias de cada cifra y las fuentes enlazadas.
 
 Cifras que salen hoy del conjunto:
 
 | Dato | Valor |
 | --- | --- |
-| Fichas contrastadas | 29 |
+| Fichas contrastadas | 35 |
 | Sectores representados | 10 |
 | Municipios con ficha | 9 (Talavera de la Reina, Cazalegas, Calera y Chozas, Malpica de Tajo, Pepino, El Carpio de Tajo, Montearagón, La Pueblanueva y Belvís de la Jara) |
-| Empleo publicado y comparable | 1.086 |
-| Empleo si se suman cifras de grupo | 1.896 |
-| Instalaciones de OpenStreetMap | 42 |
+| Empleo publicado y comparable | 1.336 |
+| Empleo anunciado por proyectos sin arrancar | 50 |
+| Empleo si se suma todo, también cifras de grupo | 2.196 |
+| Instalaciones de OpenStreetMap | 40 |
 
-> El empleo «comparable» excluye las cifras que se refieren a toda una empresa con plantas fuera de la comarca (el caso de Schreiber Foods, cuya plantilla publicada suma Noblejas y Talavera). Cada ficha dice a qué se refiere su número.
+> El empleo «comparable» excluye las cifras que se refieren a toda una empresa con plantas fuera de la comarca (el caso de Schreiber Foods, cuya plantilla publicada suma Noblejas y Talavera) y las que promete un proyecto que aún no funciona (Substrate AI). Cada ficha dice a qué se refiere su número.
 
 ## Por qué este proyecto
 
@@ -43,7 +46,8 @@ python3 scripts/extraer_osm.py
 # 2. Asignar a cada una su municipio (punto en polígono sobre los términos de OSM)
 python3 scripts/asignar_municipios.py
 
-# 3. Regenerar los datos de la demo (docs/datos.js)
+# 3. Regenerar los datos de la demo (docs/datos.js) y la marca de versión de index.html.
+#    También hay que ejecutarlo después de tocar app.js, filtros.js o estilos.css
 python3 scripts/generar_demo.py
 
 # 4. Comprobar que todo cuadra
@@ -52,7 +56,7 @@ python3 -m unittest discover -s tests
 node tests/filtros.test.js
 ```
 
-Solo hace falta Python 3.9 o superior y Node para las pruebas del navegador. La demo no tiene build: son cuatro ficheros estáticos y Leaflet desde CDN.
+Solo hace falta Python 3.9 o superior y Node para las pruebas del navegador. La demo no tiene build ni depende de servidores ajenos, salvo las teselas del mapa: Leaflet, Leaflet.markercluster y la tipografía Barlow van copiadas en `docs/lib/` con su licencia. El enlace a la metodología solo funciona publicado, porque es GitHub Pages quien convierte `METODOLOGIA.md` en página.
 
 Para verla en local:
 
@@ -73,11 +77,11 @@ que_se_fabrica/
   geo.py                 distancias y ámbito
   capa_osm.py            limpieza, deduplicación y clasificación de la capa OSM
   estadisticas.py        resúmenes y sumas de empleo
-  demo.py                genera docs/datos.js
-  sectores.py            catálogo de sectores (una sola fuente para todo)
+  demo.py                genera docs/datos.js y sella la versión de index.html
+  sectores.py            catálogo de sectores: nombre, color e icono (una sola fuente para todo)
 scripts/                 los cuatro pasos de arriba
 docs/                    la demo publicada en GitHub Pages
-tests/                   42 pruebas de Python y una batería en Node
+tests/                   pruebas de Python y una batería en Node
 ```
 
 ## Límites, dichos a la cara
@@ -94,4 +98,4 @@ Prensa local y regional (La Tribuna de Talavera, La Voz del Tajo, COPE Castilla-
 
 ## Licencia
 
-Código y textos: MIT, © 2026 Javier González Martínez. Los datos de OpenStreetMap son de sus colaboradores y se usan bajo ODbL 1.0.
+Código y textos: MIT, © 2026 Javier González Martínez. Leaflet es BSD-2, Leaflet.markercluster es MIT y Barlow es OFL 1.1. Los datos de OpenStreetMap son de sus colaboradores y se usan bajo ODbL 1.0.

@@ -1,0 +1,1271 @@
+{
+ "meta": {
+  "titulo": "Qué se fabrica cerca de ti",
+  "ambito": "Comarca de Talavera de la Reina (Toledo)",
+  "descripcion": "Fichas de las industrias de la comarca: qué producen, cuánto emplean y dónde están.",
+  "actualizado": "2026-12-30",
+  "aviso": "Las cifras de empleo y superficie son las publicadas por cada empresa o por la prensa; no son un censo industrial. Cada ficha indica su fuente y su nivel de confianza."
+ },
+ "empresas": [
+  {
+   "id": "schreiber-foods",
+   "nombre": "Schreiber Foods España (planta de Talavera)",
+   "sector": "alimentacion",
+   "en_breve": "yogur",
+   "producto": "Yogur y postres lácteos, sobre todo marca blanca (el yogur es ~80 % de la facturación del grupo en España)",
+   "municipio": "Talavera de la Reina",
+   "poligono": "A-5, km 125 (junto a Torrehierro)",
+   "empleo": 810,
+   "empleo_nota": "Plantilla media 2025 de toda la filial española, que incluye las plantas de Noblejas y Talavera. No está desglosada por planta.",
+   "empleo_anio": 2025,
+   "empleo_alcance": "grupo",
+   "superficie_m2": null,
+   "desde": 2015,
+   "estado": "en funcionamiento",
+   "lat": 39.9549,
+   "lon": -4.9248,
+   "precision": "exacta",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "CLM21: Schreiber Foods cierra 2025 con 487 M€ y 810 trabajadores",
+     "url": "https://www.clm21.es/noticia/53922/claves/schreiber-foods-frena-el-crecimiento-pero-mantiene-su-liderazgo-empresarial-en-toledo-con-487-millones-de-facturacion.html",
+     "fecha": "2026-11-09"
+    },
+    {
+     "titulo": "Schreiber Foods: planta de Talavera de la Reina (yogur)",
+     "url": "https://www.schreiberfoods.com/locations/talavera-de-la-reina-spain/",
+     "fecha": null
+    }
+   ],
+   "notas": "La planta llegó al grupo en 2015 con la compra del negocio español de Senoble. Ampliación en marcha: de 80.700 a ~190.600 t/año de producto terminado, de 5 a 11 líneas y unos 120 M€ de inversión.",
+   "osm_id": null
+  },
+  {
+   "id": "casty",
+   "nombre": "Helados Casty",
+   "sector": "alimentacion",
+   "en_breve": "helados",
+   "producto": "Helados y postres congelados; fabrica también marca blanca para cadenas",
+   "municipio": "Talavera de la Reina",
+   "poligono": "Talavera La Nueva II, C/ Cabañuelas 7",
+   "empleo": 250,
+   "empleo_nota": "La empresa declara «más de 250 empleados» en su web; un perfil de 2021 hablaba de 270.",
+   "empleo_anio": 2026,
+   "empleo_alcance": "empresa",
+   "superficie_m2": 15000,
+   "desde": 1982,
+   "estado": "en funcionamiento",
+   "lat": 39.9312,
+   "lon": -4.8884,
+   "precision": "exacta",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Casty: sobre nosotros (fábrica de 2014, 30 millones de litros)",
+     "url": "https://www.casty.com/sobre-nosotros/",
+     "fecha": null
+    },
+    {
+     "titulo": "Instituto de Promoción Económica de Talavera: Casty, 270 personas",
+     "url": "https://ipetalavera.es/publicaciones/empresas/empresas-en-primera-persona/casty-la-empresa-familiar-que-fabrica-helados-de-siempre-para-toda-espana-y-otros-paises-con-la-tecnologia-mas-innovadora/",
+     "fecha": "2021-12-28"
+    },
+    {
+     "titulo": "Alimarket: Casty eleva un 20 % su capacidad",
+     "url": "https://www.alimarket.es/alimentacion/noticia/424773/casty-eleva-un-20--la-capacidad-para-afrontar-su-crecimiento-y-especializacion-en-mdd",
+     "fecha": "2026"
+    }
+   ],
+   "notas": "Fábrica inaugurada en 2014 con capacidad para 30 millones de litros de helado; más de 15.000 m² de suelo ocupado.",
+   "osm_id": null
+  },
+  {
+   "id": "uniproca",
+   "nombre": "Uniproca (Unión de Productores de Caprino)",
+   "sector": "alimentacion",
+   "en_breve": "leche de cabra en polvo",
+   "producto": "Leche de cabra en polvo, leche líquida y nata congelada; exportación, sobre todo a Asia",
+   "municipio": "Talavera de la Reina",
+   "poligono": "Torrehierro, C/ Marconi s/n",
+   "empleo": null,
+   "empleo_nota": "Sin cifra pública fiable. La cooperativa entró en concurso en 2022 y la planta se reactiva en 2026 con capital asiático.",
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": 8000,
+   "desde": 2017,
+   "estado": "en reactivación",
+   "lat": 39.958,
+   "lon": -4.928,
+   "precision": "calle",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "COPE: Talavera recupera la torre de Uniproca para ser referente internacional de leche en polvo",
+     "url": "https://www.cope.es/emisoras/castilla-la-mancha/toledo-provincia/talavera/noticias/talavera-recupera-torre-uniproca-referente-internacional-leche-polvo-20260616_3385114.html",
+     "fecha": "2026-06-16"
+    },
+    {
+     "titulo": "La Voz del Tajo: Uniproca compra una parcela de 8.000 m² en Torrehierro",
+     "url": "https://www.lavozdeltajo.com/noticia/11808/local/uniproca-adquiere-una-parcela-de-8.000-metros-cuadrados-en-torrehierro-para-construir-su-planta.html",
+     "fecha": "2014-04-23"
+    },
+    {
+     "titulo": "Food Team: planta de leche en polvo maternizada, 9 M€",
+     "url": "https://www.foodteam.es/proyectos/uniproca",
+     "fecha": null
+    },
+    {
+     "titulo": "Oviganic Ibérica: sede de Toledo en Torrehierro",
+     "url": "https://oviganic.com/es/",
+     "fecha": null
+    }
+   ],
+   "notas": "Parcela de 8.000 m² con 3.000 m² construidos y capacidad de almacenamiento de más de 200.000 litros. La cooperativa entró en concurso en 2022 y su planta de Torrehierro se subastó y se vendió en 2024. En 2026 la torre de secado vuelve a funcionar con capital asiático para leche en polvo de cabra, vaca y oveja. En la misma calle, Oviganic Ibérica (grupo chino Yeeper) declara desde 2024 una «nueva planta industrial» en Torrehierro dedicada a lácteos en polvo. No hay fuente pública que confirme que sea la misma instalación: los indicios apuntan a ello, pero no está probado.",
+   "osm_id": null
+  },
+  {
+   "id": "vitae-naturals",
+   "nombre": "Kensing (antes Vitae Naturals)",
+   "sector": "quimica-farma",
+   "en_breve": "vitamina E",
+   "producto": "Vitamina E natural, ésteres de esteroles vegetales e ingredientes microencapsulados para alimentación, suplementos y cosmética",
+   "municipio": "Talavera de la Reina",
+   "poligono": "Torrehierro, C/ Gutemberg 356",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": 2000,
+   "estado": "en funcionamiento",
+   "lat": 39.9561,
+   "lon": -4.9372,
+   "precision": "calle",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Kensing: fábrica de Talavera de la Reina (C/ Gutenberg 356)",
+     "url": "https://kensingsolutions.com/contact-us/",
+     "fecha": null
+    },
+    {
+     "titulo": "Invest in Spain: Kensing compra Vitae Naturals",
+     "url": "https://www.investinspain.org/en/news/2022/kensing",
+     "fecha": "2022"
+    },
+    {
+     "titulo": "Kensing: anuncio de la compra de Vitae Naturals (fundada en febrero de 2000)",
+     "url": "https://kensingsolutions.com/kensing-announces-acquisition-of-vitae-naturals/",
+     "fecha": "2022-06"
+    },
+    {
+     "titulo": "Vitae Naturals: presentación de la empresa",
+     "url": "https://www.vitaenaturals.com/wp-content/uploads/general_vitae_naturals_espanol_2019.pdf",
+     "fecha": "2019"
+    },
+    {
+     "titulo": "Vitae Naturals: planta de encapsulados a pleno rendimiento",
+     "url": "https://www.vitaenaturals.com/vitae-naturals-a-pleno-rendimiento-con-su-planta-de-encapsulados/",
+     "fecha": null
+    }
+   ],
+   "notas": "Nació en Talavera en el año 2000 como Vitae Caps y pasó a llamarse Vitae Naturals. La estadounidense Kensing la compró en junio de 2022 y mantiene aquí una de sus fábricas.",
+   "osm_id": null
+  },
+  {
+   "id": "proalsa",
+   "nombre": "Proalsa (Procesos del Aluminio, S.A.)",
+   "sector": "metal-mecanica",
+   "en_breve": "aluminio lacado",
+   "producto": "Tratamiento, lacado y decoración de perfiles de aluminio (Qualicoat Seaside)",
+   "municipio": "Talavera de la Reina",
+   "poligono": "Torrehierro, C/ Torres Quevedo 280-A",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": 2000,
+   "estado": "en funcionamiento",
+   "lat": 39.9551,
+   "lon": -4.9414,
+   "precision": "calle",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Polígono Torrehierro: ficha de Proalsa",
+     "url": "https://www.poligonotorrehierro.com/proalsa-lacado-decoracion-aluminio",
+     "fecha": null
+    },
+    {
+     "titulo": "Asociación Española de Aluminio: Proalsa Lacados",
+     "url": "https://www.asoc-aluminio.es/asociados/proalsa-lacados-sl",
+     "fecha": null
+    }
+   ],
+   "notas": "Fundada en 2000; certificada UNE-EN ISO 9001:2015 y marca QUALICOAT Seaside.",
+   "osm_id": null
+  },
+  {
+   "id": "lacalum",
+   "nombre": "Lacalum",
+   "sector": "metal-mecanica",
+   "en_breve": "perfiles de aluminio",
+   "producto": "Fabricación de perfiles de aluminio y lacado industrial",
+   "municipio": "Talavera de la Reina",
+   "poligono": "Torrehierro, C/ Ingeniero Goicoechea 352",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": 2000,
+   "estado": "en funcionamiento",
+   "lat": 39.9592,
+   "lon": -4.9349,
+   "precision": "calle",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Lacalum: fabricación de perfiles de aluminio en Talavera de la Reina",
+     "url": "https://www.lacalum.es/fabricacion-perfiles-aluminio-toledo",
+     "fecha": null
+    },
+    {
+     "titulo": "Lacalum: contacto y dirección",
+     "url": "https://www.lacalum.es/contactar-lacalum-aluminio-toledo",
+     "fecha": null
+    }
+   ],
+   "notas": "Más de veinte años lacando y extruyendo perfiles de aluminio en el polígono Torrehierro.",
+   "osm_id": null
+  },
+  {
+   "id": "forjas-2000",
+   "nombre": "Forjas 2000",
+   "sector": "metal-mecanica",
+   "en_breve": "forja",
+   "producto": "Forja tradicional y acero inoxidable: barandillas, verjas, escaleras, pasamanos y herrajes",
+   "municipio": "Talavera de la Reina",
+   "poligono": "Torrehierro, C/ Gutemberg 22-24",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": 14000,
+   "desde": null,
+   "estado": "en funcionamiento",
+   "lat": 39.9561,
+   "lon": -4.9372,
+   "precision": "calle",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Forjas 2000: la empresa (fábrica de 14.000 m²)",
+     "url": "https://www.forjas2000.com/en/companyforjas2000.htm",
+     "fecha": null
+    },
+    {
+     "titulo": "Forjas 2000: contacto",
+     "url": "https://www.forjas2000.com/contactarforjas2000.htm",
+     "fecha": null
+    }
+   ],
+   "notas": "Fábrica de 14.000 m² y almacén con capacidad para 2.000 toneladas, según la propia empresa.",
+   "osm_id": null
+  },
+  {
+   "id": "zpsf",
+   "nombre": "ZPSF (Zentral de Proyectos y Suministros Ferroviarios)",
+   "sector": "metal-mecanica",
+   "en_breve": "maquinaria ferroviaria",
+   "producto": "Fabricación, venta y mantenimiento de maquinaria de electrificación ferroviaria (filial del polaco ZPS)",
+   "municipio": "Talavera de la Reina",
+   "poligono": "Torrehierro, C/ Juan de la Cierva 272",
+   "empleo": 30,
+   "empleo_nota": "Los 30 puestos anunciados al instalarse en 2022.",
+   "empleo_anio": 2022,
+   "empleo_alcance": "empresa",
+   "superficie_m2": null,
+   "desde": 2022,
+   "estado": "en funcionamiento",
+   "lat": 39.9598,
+   "lon": -4.9331,
+   "precision": "calle",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Ayuntamiento de Talavera: ZPSF se instala en la ciudad (30 puestos)",
+     "url": "https://talavera.es/noticias/nueva-empresa-de-fabricacion-y-mantenimiento-del-sector-ferroviario-se-instala-en-talavera/",
+     "fecha": "2022-10-10"
+    },
+    {
+     "titulo": "ZPS Rail Spain: quiénes somos",
+     "url": "https://zpsrailspain.com/EMPRESA/QUIENES-SOMOS/",
+     "fecha": null
+    }
+   ],
+   "notas": "Filial creada en junio de 2022 para atender y mantener en España la maquinaria de electrificación fabricada por ZPS en Polonia.",
+   "osm_id": null
+  },
+  {
+   "id": "reymat",
+   "nombre": "Industrias Reymat",
+   "sector": "metal-mecanica",
+   "en_breve": "matrices",
+   "producto": "Construcción y reparación de matrices y utillajes para estampación",
+   "municipio": "Talavera de la Reina",
+   "poligono": null,
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": 1986,
+   "estado": "en funcionamiento",
+   "lat": 39.9579,
+   "lon": -4.8166,
+   "precision": "calle",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Industrias Reymat: especialistas en matrices y utillajes desde 1986",
+     "url": "https://reymat.com/",
+     "fecha": null
+    }
+   ],
+   "notas": null,
+   "osm_id": null
+  },
+  {
+   "id": "cajisa",
+   "nombre": "Cajisa (Carrocerías Jiménez, S.A.)",
+   "sector": "metal-mecanica",
+   "en_breve": "carrocerías",
+   "producto": "Fabricación de carrocerías para furgones y vehículos industriales",
+   "municipio": "Talavera de la Reina",
+   "poligono": "N-502, km 111",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": 1983,
+   "estado": "en funcionamiento",
+   "lat": 39.958,
+   "lon": -4.8824,
+   "precision": "exacta",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Empresite: Cajisa Carrocerías Jiménez, fabricación de carrocerías",
+     "url": "https://empresite.eleconomista.es/CAJISA-CARROCERIAS-JIMENEZ.html",
+     "fecha": null
+    },
+    {
+     "titulo": "El País Motor: Carrocerías Jiménez S.A. (Talavera de la Reina)",
+     "url": "https://servicios.motor.elpais.com/serv/carrocerias-jimenez-s-talavera-de-la-reina-4894188/",
+     "fecha": null
+    }
+   ],
+   "notas": "Constituida a mediados de los años ochenta; objeto social: fabricación de carrocerías para furgones.",
+   "osm_id": null
+  },
+  {
+   "id": "piensos-robledo",
+   "nombre": "Piensos Compuestos Robledo",
+   "sector": "agroindustria",
+   "en_breve": "piensos",
+   "producto": "Piensos compuestos para porcino, ovino, caprino, vacuno, aves y conejos",
+   "municipio": "Talavera de la Reina",
+   "poligono": "Polígono Tafasa",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": 1950,
+   "estado": "en funcionamiento",
+   "lat": 39.9591,
+   "lon": -4.8929,
+   "precision": "exacta",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Grupo Robledo: piensos compuestos",
+     "url": "https://www.gruporobledo.es/",
+     "fecha": null
+    },
+    {
+     "titulo": "Grupo Robledo: sobre nosotros (años 50)",
+     "url": "https://www.gruporobledo.es/galeria",
+     "fecha": null
+    }
+   ],
+   "notas": "Nació en los años cincuenta comercializando materias primas para las ganaderías de la zona.",
+   "osm_id": null
+  },
+  {
+   "id": "acoaga",
+   "nombre": "ACOAGA (Asociación de Cooperativas Agrícolas y Ganaderas)",
+   "sector": "agroindustria",
+   "en_breve": "piensos",
+   "producto": "Fabricación de piensos compuestos, mezclas unifeed, pienso de perros y gallinas, cereales",
+   "municipio": "Talavera de la Reina",
+   "poligono": "Torrehierro, C/ Juan de la Cierva 53",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": null,
+   "estado": "en funcionamiento",
+   "lat": 39.9598,
+   "lon": -4.9331,
+   "precision": "calle",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Polígono Torrehierro: ficha de ACOAGA",
+     "url": "https://www.poligonotorrehierro.com/acoaga-cooperativa",
+     "fecha": null
+    }
+   ],
+   "notas": null,
+   "osm_id": null
+  },
+  {
+   "id": "franpesa",
+   "nombre": "Cerámica Franpesa",
+   "sector": "ceramica",
+   "en_breve": "cerámica",
+   "producto": "Cerámica artística y artesana: vajillas, azulejería y piezas decoradas",
+   "municipio": "Talavera de la Reina",
+   "poligono": "Torrehierro, C/ Doctor Severo Ochoa 90",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": 700,
+   "desde": 1991,
+   "estado": "en funcionamiento",
+   "lat": 39.9627,
+   "lon": -4.9375,
+   "precision": "exacta",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Franpesa: quiénes somos",
+     "url": "https://franpesa.com/quienes-somos/",
+     "fecha": null
+    },
+    {
+     "titulo": "Catálogo de Artesanía de Castilla-La Mancha: Cerámica Franpesa (pág. 5)",
+     "url": "https://artesaniadecastillalamancha.es/wp-content/uploads/2023/01/CATALOGO-ARTESANIA-_-FICHAS-TALLERES-27-comprimido.pdf",
+     "fecha": "2021"
+    }
+   ],
+   "notas": "Empresa artesana familiar. Empezó vendiendo cerámica en los ochenta, la fabrica desde 1991 y en 2008 se trasladó a Torrehierro, a una nave de algo más de 700 m².",
+   "osm_id": 13112014274
+  },
+  {
+   "id": "logistica-carosan",
+   "nombre": "Logística Carosan",
+   "sector": "logistica",
+   "en_breve": null,
+   "producto": "Plataforma logística y de paquetería: 100.000 m² bajo cubierta y más de 500 camiones",
+   "municipio": "Talavera de la Reina",
+   "poligono": "Torrehierro, C/ Doctor Fleming",
+   "empleo": 650,
+   "empleo_nota": "Unos 650 empleados según su CEO (marzo de 2026); más de 600 en la plataforma de Talavera.",
+   "empleo_anio": 2026,
+   "empleo_alcance": "empresa",
+   "superficie_m2": null,
+   "desde": null,
+   "estado": "en funcionamiento",
+   "lat": 39.955,
+   "lon": -4.9313,
+   "precision": "calle",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "COPE: Carosan, la plataforma logística que da trabajo a 650 personas",
+     "url": "https://www.cope.es/emisoras/castilla-la-mancha/toledo-provincia/talavera/noticias/talavera-desconoce-plataforma-logistica-habla-ceo-gigante-da-trabajo-650-personas-20260309_3322481.html",
+     "fecha": "2026-03-09"
+    },
+    {
+     "titulo": "Carosan: ampliación hasta 140.000 m² logísticos en Torrehierro",
+     "url": "https://carosan.es/ampliamos-nuestro-nucleo-central-con-nuevas-instalaciones-en-talavera-de-la-reina/",
+     "fecha": null
+    },
+    {
+     "titulo": "Carosan: contacto y dirección",
+     "url": "https://carosan.es/contacto/",
+     "fecha": null
+    }
+   ],
+   "notas": "Nació en 2017 de la fusión de Fuensalidana de Transporte y Talaexprés; factura entre 70 y 75 M€ (2026).",
+   "osm_id": null
+  },
+  {
+   "id": "manitou-center",
+   "nombre": "Manitou Center Talavera",
+   "sector": "metal-mecanica",
+   "en_breve": null,
+   "producto": "Centro de distribución, recambios y taller de maquinaria de manipulación y elevación (Manitou Group)",
+   "municipio": "Talavera de la Reina",
+   "poligono": "Torrehierro, C/ Edison 406",
+   "empleo": 6,
+   "empleo_nota": "Plantilla inicial de seis profesionales en la inauguración (julio de 2026).",
+   "empleo_anio": 2026,
+   "empleo_alcance": "empresa",
+   "superficie_m2": null,
+   "desde": 2026,
+   "estado": "en funcionamiento",
+   "lat": 39.9577,
+   "lon": -4.9318,
+   "precision": "calle",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Ayuntamiento de Talavera: inauguración de Manitou Center Talavera",
+     "url": "https://talavera.es/noticias/gregorio-la-llegada-de-empresas-como-manitou-confirma-que-talavera-es-una-ciudad-atractiva-para-la-inversion-y-la-creacion-de-empleo/",
+     "fecha": "2026-07-03"
+    }
+   ],
+   "notas": "No es una fábrica: es la sede comercial y de servicio para el sector agropecuario de la comarca. El grupo francés tiene ~6.000 trabajadores y 2.700 M€ de facturación (2024).",
+   "osm_id": null
+  },
+  {
+   "id": "substrate-ai",
+   "nombre": "Substrate AI (centro de datos)",
+   "sector": "datos",
+   "en_breve": null,
+   "producto": "Centro de datos de inteligencia artificial dentro de su «Ciudad de la IA»",
+   "municipio": "Talavera de la Reina",
+   "poligono": "Torrehierro",
+   "empleo": 50,
+   "empleo_nota": "50 empleos directos anunciados por la Junta al presentar el proyecto (febrero de 2026).",
+   "empleo_anio": 2026,
+   "empleo_alcance": "empresa",
+   "superficie_m2": null,
+   "desde": null,
+   "estado": "en proyecto",
+   "lat": 39.9584,
+   "lon": -4.9334,
+   "precision": "poligono",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "CLM21: Substrate AI compra el suelo y asegura 5 MW en Torrehierro",
+     "url": "https://www.clm21.es/noticia/54099/claves/substrate-ai-acelera-su-centro-de-datos-de-talavera-con-la-compra-del-suelo-y-el-acceso-a-5-mw-de-potencia.html",
+     "fecha": "2026-11-20"
+    },
+    {
+     "titulo": "ABC: una empresa de datos e IA se instalará en Talavera y creará 50 empleos",
+     "url": "https://www.abc.es/espana/castilla-la-mancha/toledo/talavera/empresa-datos-ia-instalara-talavera-creara-empleos-20260206124724-nt.html",
+     "fecha": "2026-02-06"
+    },
+    {
+     "titulo": "Cadena SER: Substrate IA dejará 100 M€ de inversión en Talavera",
+     "url": "https://cadenaser.com/castillalamancha/2026/07/09/substrate-ia-empresa-lider-en-inteligencia-artificial-dejara-en-talavera-de-la-reina-una-inversion-de-cien-millones-de-euros-ser-talavera/",
+     "fecha": "2026-07-09"
+    }
+   ],
+   "notas": "Compró cinco parcelas en Torrehierro por 1,61 M€ y firmó con i-DE el acceso a 5 MW. Inversión anunciada de 100 M€; pendiente de licencias.",
+   "osm_id": null
+  },
+  {
+   "id": "meta-campus",
+   "nombre": "Meta Data Center Campus (Zarza Networks)",
+   "sector": "datos",
+   "en_breve": null,
+   "producto": "Campus de centros de datos: dos edificios de procesamiento y subestación de 480 MVA",
+   "municipio": "Talavera de la Reina",
+   "poligono": null,
+   "empleo": null,
+   "empleo_nota": "Sin cifra de empleo directo publicada; la Junta habla de unos 250 empleos en la fase de explotación en sus primeras estimaciones.",
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": null,
+   "estado": "en tramitación",
+   "lat": 39.9407,
+   "lon": -4.9302,
+   "precision": "aproximada",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "pv magazine: Meta avanza en el campus de 152 MW IT en Talavera",
+     "url": "https://www.pv-magazine.es/2026/12/04/meta-avanza-en-la-construccion-de-su-campus-de-centros-de-datos-de-152-mw-it-en-talavera/",
+     "fecha": "2026-12-04"
+    },
+    {
+     "titulo": "Toledodiario: comienzan las expropiaciones para el centro de datos de Meta",
+     "url": "https://toledodiario.es/talavera-da-un-nuevo-paso-para-instalar-el-centro-de-datos-de-meta-con-el-inicio-de-las-expropiaciones/",
+     "fecha": "2026-12-04"
+    },
+    {
+     "titulo": "Junta de Castilla-La Mancha: aprobada la reparcelación del PSI de Meta (750 M€)",
+     "url": "https://www.castillalamancha.es/actualidad/notasdeprensa/el-gobierno-regional-aprueba-definitivamente-la-reparcelacion-del-psi-del-futuro-campus-de-centros",
+     "fecha": "2026-08-11"
+    }
+   ],
+   "notas": "Proyecto de 750 M€ y 152 MW IT promovido por Zarza Networks. El marcador es aproximado: el PSI ocupa suelo rústico y aún no tiene dirección pública.",
+   "osm_id": null
+  },
+  {
+   "id": "schutz-cazalegas",
+   "nombre": "SCHÜTZ Ibérica (Cazalegas)",
+   "sector": "envases",
+   "en_breve": "contenedores IBC",
+   "producto": "Fabricación y reacondicionamiento de IBC (grandes envases industriales) y soluciones de envasado",
+   "municipio": "Cazalegas",
+   "poligono": "Polígono Soto de Cazalegas, sector 6",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": 2022,
+   "estado": "en funcionamiento",
+   "lat": 39.9791,
+   "lon": -4.7458,
+   "precision": "exacta",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Invest in Spain: Schütz Ibérica abre planta en Toledo",
+     "url": "https://www.investinspain.org/es/noticias-main/2022/schutz",
+     "fecha": "2022-11-18"
+    },
+    {
+     "titulo": "SCHÜTZ Ibérica: uno de los mayores emplazamientos del grupo en Europa",
+     "url": "https://www.schuetz-packaging.net/schuetz-iberica/es/schuetz-iberica/",
+     "fecha": null
+    },
+    {
+     "titulo": "Óleo Revista: Schütz inaugura un centro de producción en la comarca de Talavera",
+     "url": "https://www.oleorevista.com/texto-diario/mostrar/4128603/schutz-inaugura-centro-produccion-comarca-talavera-reina",
+     "fecha": "2023-01-08"
+    }
+   ],
+   "notas": "Segunda planta de producción de IBC del grupo alemán en España, inaugurada en noviembre de 2022; la empresa la describe como una de las mayores de SCHÜTZ en Europa.",
+   "osm_id": null
+  },
+  {
+   "id": "agua-doy",
+   "nombre": "Agua Doy (Importaco Waters)",
+   "sector": "bebidas",
+   "en_breve": "agua mineral",
+   "producto": "Agua mineral natural del manantial de Fuente Arevalillo, sobre todo garrafas de 8 litros",
+   "municipio": "Calera y Chozas",
+   "poligono": null,
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": 2000,
+   "estado": "en funcionamiento",
+   "lat": 39.8893,
+   "lon": -5.0044,
+   "precision": "exacta",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Agua Doy: la empresa y sus instalaciones en Calera y Chozas",
+     "url": "https://www.aguadoy.com/",
+     "fecha": null
+    },
+    {
+     "titulo": "Importaco: Agua Doy supera los 8 millones de garrafas de 8 litros",
+     "url": "https://importaco.com/aguadoy-supera-los-8-millones-de-garrafas-de-agua-mineral-en-el-formato-de-8-litros/",
+     "fecha": "2020-10-22"
+    },
+    {
+     "titulo": "Alimarket: Importaco Waters centra las inversiones en la planta de AguaDoy",
+     "url": "https://www.alimarket.es/alimentacion/noticia/426579/importaco-waters-avanza-en-ventas-y-centra-las-inversiones-en-la-planta-de--aguadoy-",
+     "fecha": "2026-06-01"
+    }
+   ],
+   "notas": "En 2020 esperaba 65 millones de litros solo en garrafa de 8 litros. Pertenece a Importaco, primer grupo español del sector de aguas.",
+   "osm_id": null
+  },
+  {
+   "id": "comagra",
+   "nombre": "Comagra Food Ingredients",
+   "sector": "alimentacion",
+   "en_breve": "verdura congelada",
+   "producto": "Verduras congeladas IQF, ajo refrigerado y congelado e ingredientes lácteos",
+   "municipio": "Calera y Chozas",
+   "poligono": "Alberche del Caudillo, Ctra. CM-4101 km 8,5",
+   "empleo": 100,
+   "empleo_nota": "«Más de 100 trabajadores» según la propia empresa.",
+   "empleo_anio": 2026,
+   "empleo_alcance": "empresa",
+   "superficie_m2": null,
+   "desde": 2000,
+   "estado": "en funcionamiento",
+   "lat": 39.9178,
+   "lon": -4.9244,
+   "precision": "exacta",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Comagra Food Ingredients: nuestra empresa",
+     "url": "https://www.comagra.es/nuestra-empresa/",
+     "fecha": null
+    }
+   ],
+   "notas": "Más de 20 años de experiencia internacional; tiene oficina comercial en Estados Unidos.",
+   "osm_id": null
+  },
+  {
+   "id": "osborne-malpica",
+   "nombre": "Bodegas Osborne (Malpica de Tajo)",
+   "sector": "bebidas",
+   "en_breve": "vino",
+   "producto": "Elaboración y crianza de vino tinto (D.O. Tierra de Castilla)",
+   "municipio": "Malpica de Tajo",
+   "poligono": "Finca El Jaral",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": 23387,
+   "desde": 2002,
+   "estado": "en funcionamiento",
+   "lat": 39.8744,
+   "lon": -4.6541,
+   "precision": "exacta",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Ingeser: nueva bodega de crianza para Osborne en Malpica de Tajo (23.387 m²)",
+     "url": "https://www.ingeser.es/casos-de-exito/bodegas-osborne/",
+     "fecha": "2021-03-01"
+    },
+    {
+     "titulo": "Cinco Días: Malpica de Tajo acoge la nueva ciudad del vino de Osborne",
+     "url": "https://cincodias.elpais.com/cincodias/2002/07/19/empresas/1027086004_850215.html",
+     "fecha": "2002-07-19"
+    }
+   ],
+   "notas": "Bodega de 23.387 m² construidos y capacidad para 4.950.000 litros de tinto de crianza, dentro de un proyecto de viñedo de más de mil hectáreas.",
+   "osm_id": null
+  },
+  {
+   "id": "piscinas-talavera",
+   "nombre": "Piscinas Talavera (PISTAL)",
+   "sector": "otros",
+   "en_breve": "piscinas",
+   "producto": "Piscinas de obra y de hormigón: diseño, fabricación de piezas, construcción, reparación y mantenimiento",
+   "municipio": "Pepino",
+   "poligono": "Pol. Ind. Buenavista, C/ Galicia 21-22",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": null,
+   "estado": "en funcionamiento",
+   "lat": 39.9995,
+   "lon": -4.8189,
+   "precision": "calle",
+   "confianza": "media",
+   "fuentes": [
+    {
+     "titulo": "Piscinas Talavera: fabricación de piscinas y dirección en Pepino",
+     "url": "https://www.piscinastalavera.com.es/fabricacion-piscinas-talavera-reina/",
+     "fecha": null
+    },
+    {
+     "titulo": "Freatia: ficha de Piscinas Talavera (comarca de Talavera)",
+     "url": "https://freatia.com/empresas/piscinas-talavera",
+     "fecha": null
+    }
+   ],
+   "notas": "La empresa usa también el nombre PISTAL. OpenStreetMap sitúa una nave «PISTAL» al sur de Talavera, no en Buenavista: puede ser otra instalación o un dato antiguo.",
+   "osm_id": null
+  },
+  {
+   "id": "mobicolor",
+   "nombre": "Mobicolor Diseños",
+   "sector": "otros",
+   "en_breve": "muebles de oficina",
+   "producto": "Mobiliario y equipamiento para oficinas y espacios comerciales: mostradores, recepciones, armarios y mobiliario a medida",
+   "municipio": "Pepino",
+   "poligono": "Pol. Ind. Valdefuentes, C/ Pepino 32",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": null,
+   "estado": "en funcionamiento",
+   "lat": 40.0006,
+   "lon": -4.8254,
+   "precision": "poligono",
+   "confianza": "media",
+   "fuentes": [
+    {
+     "titulo": "Mobicolor: producción de mobiliario y equipamiento para oficinas",
+     "url": "https://mobicolor.es/",
+     "fecha": null
+    },
+    {
+     "titulo": "Instituto de Promoción Económica de Talavera: ficha de Mobicolor Diseños",
+     "url": "https://ipetalavera.es/directorio-empresas/",
+     "fecha": null
+    }
+   ],
+   "notas": "Aparece en el directorio del Instituto de Promoción Económica de Talavera como «fábrica de objetos diversos de madera» en el polígono Valdefuentes.",
+   "osm_id": null
+  },
+  {
+   "id": "frupesa",
+   "nombre": "Frupesa (cantera de Montearagón)",
+   "sector": "ceramica",
+   "en_breve": "áridos y hormigón",
+   "producto": "Áridos silíceos de cantera propia, hormigones y prefabricados: bordillos, piezas especiales y dovelas",
+   "municipio": "Montearagón",
+   "poligono": null,
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": 1979,
+   "estado": "en funcionamiento",
+   "lat": 39.9457,
+   "lon": -4.6238,
+   "precision": "exacta",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Frupesa: quiénes somos (1979, áridos, hormigones y prefabricados)",
+     "url": "https://www.frupesa.com/quienes-somos",
+     "fecha": null
+    },
+    {
+     "titulo": "Frupesa: áridos silíceos de canteras propias",
+     "url": "https://www.frupesa.com/aridos",
+     "fecha": null
+    }
+   ],
+   "notas": "Nació en 1979 extrayendo áridos. El marcador es la cantera de Montearagón que recoge OpenStreetMap; la empresa tiene además fábrica de hormigones y prefabricados en el mismo término.",
+   "osm_id": 614580169
+  },
+  {
+   "id": "coop-nuestra-senora-de-ronda",
+   "nombre": "Cooperativa Nuestra Señora de Ronda",
+   "sector": "agroindustria",
+   "en_breve": "aceite de oliva",
+   "producto": "Almazara: aceite de oliva virgen extra de socios de El Carpio de Tajo",
+   "municipio": "El Carpio de Tajo",
+   "poligono": "C/ Aviación 39",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": 1988,
+   "estado": "en funcionamiento",
+   "lat": 39.8848,
+   "lon": -4.4555,
+   "precision": "calle",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Grupo Vidabol: nuestras almazaras (Nuestra Señora de Ronda)",
+     "url": "https://grupovidabol.es/nuestras-almarazas/",
+     "fecha": null
+    },
+    {
+     "titulo": "elDiario.es: tres cooperativas de Toledo se integran en Vidabol (2025)",
+     "url": "https://www.eldiario.es/castilla-la-mancha/agroalimentaria/tres-cooperativas-toledo-integran-vidabol-situan-grupos-principales-aceite-oliva-regionales_1_12340434.html",
+     "fecha": "2025-05-29"
+    },
+    {
+     "titulo": "Informa D&B: Cooperativa Nuestra Señora de Ronda (constituida en 1988)",
+     "url": "https://www.informa.es/directorio-empresas/Empresa_COOPERATIVA-NUESTRA-SENORA-RONDA.html",
+     "fecha": null
+    }
+   ],
+   "notas": "Almazara cooperativa del pueblo, integrada desde 2025 en el grupo oleícola Vidabol junto a otras dos cooperativas toledanas.",
+   "osm_id": null
+  },
+  {
+   "id": "coop-santa-cruz-de-la-jara",
+   "nombre": "Cooperativa Santa Cruz de la Jara",
+   "sector": "agroindustria",
+   "en_breve": "aceite de oliva",
+   "producto": "Almazara de aceite de oliva virgen extra acogida a la D.O. Montes de Toledo",
+   "municipio": "La Pueblanueva",
+   "poligono": "C/ Onofre 14",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": null,
+   "estado": "en funcionamiento",
+   "lat": 39.9144,
+   "lon": -4.6789,
+   "precision": "calle",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "D.O. Montes de Toledo: Coop. Santa Cruz de la Jara",
+     "url": "https://www.domontesdetoledo.com/ch/coop-sta-cruz-de-la-jara/",
+     "fecha": null
+    },
+    {
+     "titulo": "Ayuntamiento de La Pueblanueva: cooperativas del municipio",
+     "url": "https://www.aytopueblanueva.com/nuestro-pueblo/empresas/cooperativas/",
+     "fecha": null
+    }
+   ],
+   "notas": "El ayuntamiento la describe como «almazara de aceite perteneciente a la D.O. Montes de Toledo».",
+   "osm_id": null
+  },
+  {
+   "id": "piensos-cosad",
+   "nombre": "Piensos Cosad",
+   "sector": "agroindustria",
+   "en_breve": "piensos",
+   "producto": "Piensos compuestos para ganado, con dietas por edad y genética y control de calidad propio",
+   "municipio": "La Pueblanueva",
+   "poligono": "Ctra. de Talavera de la Reina, km 1,4",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": null,
+   "estado": "en funcionamiento",
+   "lat": 39.916,
+   "lon": -4.6952,
+   "precision": "aproximada",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Piensos Cosad: quién somos",
+     "url": "https://www.piensoscosad.com/quien-somos/",
+     "fecha": null
+    },
+    {
+     "titulo": "Piensos Cosad: contacto y dirección (Ctra. de Talavera km 1,4)",
+     "url": "https://www.piensoscosad.com/contacto/",
+     "fecha": null
+    },
+    {
+     "titulo": "Ayuntamiento de La Pueblanueva: empresas y cooperativas",
+     "url": "https://www.aytopueblanueva.com/nuestro-pueblo/empresas/cooperativas/",
+     "fecha": null
+    }
+   ],
+   "notas": "El marcador es aproximado: señala la entrada del pueblo por la carretera que la empresa indica en su dirección, no la puerta de la fábrica.",
+   "osm_id": null
+  },
+  {
+   "id": "jisap-la-pueblanueva",
+   "nombre": "Jisap (fábrica de pienso de La Pueblanueva)",
+   "sector": "agroindustria",
+   "en_breve": "piensos",
+   "producto": "Fábrica de pienso para porcino del grupo Jisap, integrada en su división de alimentación animal",
+   "municipio": "La Pueblanueva",
+   "poligono": "Ctra. de Malpica, km 1,5",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": 2016,
+   "estado": "en funcionamiento",
+   "lat": 39.913,
+   "lon": -4.6614,
+   "precision": "aproximada",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Jisap: adquisición de una nueva fábrica de pienso en La Pueblanueva (2016)",
+     "url": "https://jisap.com/jisap-adquiere-una-nueva-fabrica-de-pienso-en-toledo/",
+     "fecha": "2016-07-22"
+    },
+    {
+     "titulo": "Ayuntamiento de La Pueblanueva: empresas del municipio",
+     "url": "https://www.aytopueblanueva.com/nuestro-pueblo/empresas/cooperativas/",
+     "fecha": null
+    }
+   ],
+   "notas": "El grupo Jisap (porcino, con sede en Murcia) compró esta fábrica en julio de 2016. Marcador aproximado sobre la carretera que indica la dirección.",
+   "osm_id": null
+  },
+  {
+   "id": "agua-valtorre",
+   "nombre": "Agua Valtorre",
+   "sector": "bebidas",
+   "en_breve": "agua mineral",
+   "producto": "Agua mineral natural embotellada en varios formatos, con manantial propio",
+   "municipio": "Belvís de la Jara",
+   "poligono": "Finca La Torre",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": 20000,
+   "desde": null,
+   "estado": "en funcionamiento",
+   "lat": 39.7346,
+   "lon": -4.9382,
+   "precision": "exacta",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Valtorre: nuestra fábrica (finca La Torre, 114 ha y 20.000 m² construidos)",
+     "url": "https://valtorre.es/nuestra-empresa/",
+     "fecha": null
+    },
+    {
+     "titulo": "Valtorre: el manantial y el agua mineral",
+     "url": "https://valtorre.es/agua-mineral/",
+     "fecha": null
+    }
+   ],
+   "notas": "Manantial en la serranía toledana; la planta ocupa 20.000 m² construidos dentro de una finca de 114 hectáreas y fue pionera en el uso de PET.",
+   "osm_id": 1238305909
+  },
+  {
+   "id": "deraza-iberico",
+   "nombre": "DeRaza Ibérico",
+   "sector": "alimentacion",
+   "en_breve": "embutido ibérico",
+   "producto": "Carne y embutidos de cerdo ibérico: frescos, adobados, curados, congelados y asados",
+   "municipio": "Talavera de la Reina",
+   "poligono": "Torrehierro, C/ Gutemberg s/n",
+   "empleo": 300,
+   "empleo_nota": "«Cerca de 300 personas» según la nota de la Junta de Castilla-La Mancha sobre la visita del consejero de Agricultura a la empresa (8 de enero de 2025).",
+   "empleo_anio": 2025,
+   "empleo_alcance": "empresa",
+   "superficie_m2": null,
+   "desde": null,
+   "estado": "en funcionamiento",
+   "lat": 39.9561,
+   "lon": -4.9372,
+   "precision": "calle",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Junta de Castilla-La Mancha: visita a DeRaza Ibérico, cerca de 300 personas trabajando",
+     "url": "https://www.castillalamancha.es/actualidad/notasdeprensa/el-sector-carnico-genera-en-castilla-la-mancha-en-torno-10000-empleos-lo-que-lo-convierte-en-un",
+     "fecha": "2025-01-08"
+    },
+    {
+     "titulo": "DeRaza: contacto y dirección (C/ Gutemberg)",
+     "url": "https://deraza.es/contacto-deraza/",
+     "fecha": null
+    },
+    {
+     "titulo": "DeRaza: instalaciones",
+     "url": "https://deraza.es/instalaciones-de-deraza/",
+     "fecha": null
+    },
+    {
+     "titulo": "eComercio Agrario: visita del consejero, cerca de 300 trabajadores",
+     "url": "https://ecomercioagrario.com/el-sector-carnico-en-castilla-la-mancha-es-un-motor-economico-y-de-desarrollo/",
+     "fecha": "2025-01-10"
+    },
+    {
+     "titulo": "AKIS: convenio entre la Junta y DeRaza para el Dehesón del Encinar",
+     "url": "https://akisplataforma.es/en/node/107716",
+     "fecha": "2025"
+    }
+   ],
+   "notas": "Según la misma nota, exporta a todos los continentes, sobre todo a Centroeuropa y Japón. Desde 2025 gestiona con la Junta el centro de investigación del Dehesón del Encinar.",
+   "osm_id": null
+  },
+  {
+   "id": "pistake",
+   "nombre": "Pistake",
+   "sector": "agroindustria",
+   "en_breve": "pistachos",
+   "producto": "Pistacho: secado, selección, tostado y envasado, también para cosechas de otros agricultores",
+   "municipio": "Cazalegas",
+   "poligono": "Polígono industrial de Cazalegas, C/ Plutón",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": null,
+   "estado": "en funcionamiento",
+   "lat": 39.9786,
+   "lon": -4.745,
+   "precision": "exacta",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Pistake: la empresa, la planta y los servicios de procesado",
+     "url": "https://pistake.es/",
+     "fecha": null
+    },
+    {
+     "titulo": "Proveedores.com: ficha y dirección de Pistake",
+     "url": "https://proveedores.com/proveedores/pistake/",
+     "fecha": null
+    }
+   ],
+   "notas": "Empresa de productores de pistacho de la zona. Su propia cosecha es ecológica.",
+   "osm_id": 1280002292
+  },
+  {
+   "id": "ceramica-san-gines",
+   "nombre": "Cerámica Artística San Ginés",
+   "sector": "ceramica",
+   "en_breve": "cerámica",
+   "producto": "Azulejería y murales pintados a mano, vajillas y piezas decorativas",
+   "municipio": "Talavera de la Reina",
+   "poligono": "C/ Matadero 7",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": 1994,
+   "estado": "en funcionamiento",
+   "lat": 39.9639,
+   "lon": -4.8307,
+   "precision": "calle",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Cerámica San Ginés: la empresa",
+     "url": "https://www.ceramicasangines.com/es/empresa/",
+     "fecha": null
+    },
+    {
+     "titulo": "Catálogo de Artesanía de Castilla-La Mancha: Cerámica Artística San Ginés (pág. 8)",
+     "url": "https://artesaniadecastillalamancha.es/wp-content/uploads/2023/01/CATALOGO-ARTESANIA-_-FICHAS-TALLERES-27-comprimido.pdf",
+     "fecha": "2021"
+    }
+   ],
+   "notas": "Premio Nacional de Artesanía 2010 por el mural del Centro de Convenciones de Orán (Argelia). Su directora es bisnieta de Juan Ruiz de Luna.",
+   "osm_id": null
+  },
+  {
+   "id": "artesania-talaverana",
+   "nombre": "Artesanía Talaverana",
+   "sector": "ceramica",
+   "en_breve": "cerámica",
+   "producto": "Cerámica artística: murales, rótulos, azulejos y vajillas decorados a mano",
+   "municipio": "Talavera de la Reina",
+   "poligono": "Avda. de Portugal 32",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": 1966,
+   "estado": "en funcionamiento",
+   "lat": 39.9579,
+   "lon": -4.8467,
+   "precision": "calle",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Artesanía Talaverana: historia de la empresa",
+     "url": "https://artesaniatalaverana.com/historia/",
+     "fecha": null
+    },
+    {
+     "titulo": "Ayuntamiento de Talavera: programa de ¡Hola Cerámica! 2026",
+     "url": "https://talavera.es/noticias/talavera-de-la-reina-se-llena-de-arte-con-hola-ceramica-2026/",
+     "fecha": "2026-03-26"
+    },
+    {
+     "titulo": "Catálogo de Artesanía de Castilla-La Mancha: Artesanía Talaverana (pág. 22)",
+     "url": "https://artesaniadecastillalamancha.es/wp-content/uploads/2023/01/CATALOGO-ARTESANIA-_-FICHAS-TALLERES-27-comprimido.pdf",
+     "fecha": "2021"
+    }
+   ],
+   "notas": "La fundaron Bernardo Corrochano y Mauricio Delgado, discípulo de Ruiz de Luna. En 2026 acogió talleres abiertos al público de ¡Hola Cerámica!",
+   "osm_id": null
+  },
+  {
+   "id": "centro-ceramico-talavera",
+   "nombre": "Centro Cerámico Talavera",
+   "sector": "ceramica",
+   "en_breve": "cerámica",
+   "producto": "Cerámica de Talavera: reproducciones históricas y piezas contemporáneas con ilustradores y diseñadores",
+   "municipio": "Talavera de la Reina",
+   "poligono": "C/ Capitán Luque 3",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": 1992,
+   "estado": "en funcionamiento",
+   "lat": 39.9661,
+   "lon": -4.8331,
+   "precision": "calle",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Centro Cerámico Talavera: web y dirección",
+     "url": "https://www.ceramicatalavera.es/",
+     "fecha": null
+    },
+    {
+     "titulo": "Catálogo de Artesanía de Castilla-La Mancha: Centro Cerámico Talavera (pág. 35)",
+     "url": "https://artesaniadecastillalamancha.es/wp-content/uploads/2023/01/CATALOGO-ARTESANIA-_-FICHAS-TALLERES-27-comprimido.pdf",
+     "fecha": "2021"
+    },
+    {
+     "titulo": "Homo Faber: Centro Cerámico de Talavera",
+     "url": "https://www.homofaber.com/en/discover/centro-cermico-de-talavera-ceramics-spain",
+     "fecha": null
+    }
+   ],
+   "notas": "Taller y tienda. Además de fabricar, se dedica a recuperar técnicas, enseñar e investigar.",
+   "osm_id": null
+  },
+  {
+   "id": "ceramica-pinero",
+   "nombre": "Cerámica Artística Pinero (arTalavera)",
+   "sector": "ceramica",
+   "en_breve": "cerámica",
+   "producto": "Azulejos pintados a mano por encargo, reproducciones y restauraciones",
+   "municipio": "Talavera de la Reina",
+   "poligono": "C/ Portiña de San Miguel 32",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": null,
+   "estado": "en funcionamiento",
+   "lat": 39.9613,
+   "lon": -4.8363,
+   "precision": "calle",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "arTalavera: taller, trabajos y contacto",
+     "url": "https://artalavera.com/",
+     "fecha": null
+    },
+    {
+     "titulo": "Catálogo de Artesanía de Castilla-La Mancha: Cerámica Artística Pinero (pág. 24)",
+     "url": "https://artesaniadecastillalamancha.es/wp-content/uploads/2023/01/CATALOGO-ARTESANIA-_-FICHAS-TALLERES-27-comprimido.pdf",
+     "fecha": "2021"
+    }
+   ],
+   "notas": "Más de treinta años en el sector, según el propio taller. Trabaja por encargo desde una sola pieza.",
+   "osm_id": null
+  }
+ ]
+}

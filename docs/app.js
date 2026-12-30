@@ -51,8 +51,12 @@
     }).join("");
     var fila = $("productos");
     function pasos() {
-      $("mural-atras").hidden = fila.scrollLeft < 8;
-      $("mural-sigue").hidden = fila.scrollLeft + fila.clientWidth > fila.scrollWidth - 8;
+      var antes = fila.scrollLeft >= 8;
+      var despues = fila.scrollLeft + fila.clientWidth <= fila.scrollWidth - 8;
+      $("mural-atras").hidden = !antes;
+      $("mural-sigue").hidden = !despues;
+      $("mural").classList.toggle("mural--antes", antes);
+      $("mural").classList.toggle("mural--despues", despues);
     }
     [["mural-atras", -1], ["mural-sigue", 1]].forEach(function (par) {
       $(par[0]).addEventListener("click", function () {

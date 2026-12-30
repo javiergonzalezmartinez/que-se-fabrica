@@ -11,9 +11,12 @@ SECTORES = [
     {"id": "agroindustria", "nombre": "Agroindustria", "color": "#4d7c0f",
      "descripcion": "Piensos, almazaras, cooperativas y primera transformación agraria",
      "icono": "M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19l8-8"},
-    {"id": "ceramica", "nombre": "Cerámica y materiales", "color": "#1f4fb5",
-     "descripcion": "Cerámica artística, azulejo, terrazos, áridos y mármol",
+    {"id": "ceramica", "nombre": "Cerámica", "color": "#1f4fb5",
+     "descripcion": "Cerámica artística, azulejo y alfarería",
      "icono": "M4 4h16v16H4zM12 4l8 8-8 8-8-8z"},
+    {"id": "construccion", "nombre": "Construcción", "color": "#8a6d3b",
+     "descripcion": "Ladrillos, áridos, hormigón, ventanas y piscinas",
+     "icono": "M3 5h18v14H3zM3 9.7h18M3 14.3h18M9 5v4.7M15 9.7v4.6M9 14.3V19"},
     {"id": "metal-mecanica", "nombre": "Metal y maquinaria", "color": "#475569",
      "descripcion": "Aluminio, forja, matricería, carrocerías y maquinaria",
      "icono": "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2"},
@@ -33,14 +36,14 @@ SECTORES = [
      "descripcion": "Plataformas logísticas y almacenaje industrial",
      "icono": "M2 6h12v10H2zM14 10h4l4 3v3h-8M6.5 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"},
     {"id": "otros", "nombre": "Otros", "color": "#6b7280",
-     "descripcion": "Mobiliario, piscinas e instalaciones sin actividad identificada",
+     "descripcion": "Mobiliario e instalaciones sin actividad identificada",
      "icono": "M3 20V9l6 4V9l6 4V4h5v16z"},
 ]
 
 POR_ID = {s["id"]: s for s in SECTORES}
 
 ESTADOS = ["en funcionamiento", "en reactivación", "en proyecto", "en tramitación"]
-PRECISIONES = ["exacta", "calle", "poligono", "aproximada"]
+PRECISIONES = ["exacta", "portal", "calle", "poligono", "aproximada"]
 CONFIANZAS = ["alta", "media", "baja"]
 
 # Caja envolvente de la comarca de Talavera con margen (sur, oeste, norte, este).

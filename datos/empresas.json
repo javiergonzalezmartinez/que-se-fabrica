@@ -22,9 +22,12 @@
    "superficie_m2": null,
    "desde": 2015,
    "estado": "en funcionamiento",
-   "lat": 39.9549,
-   "lon": -4.9248,
+   "lat": 39.95481,
+   "lon": -4.92465,
    "precision": "exacta",
+   "ubicacion_como": "Nave identificada en OpenStreetMap y en la foto aérea",
+   "centros": [],
+   "foto_m": 460,
    "confianza": "alta",
    "fuentes": [
     {
@@ -39,7 +42,7 @@
     }
    ],
    "notas": "La planta llegó al grupo en 2015 con la compra del negocio español de Senoble. Ampliación en marcha: de 80.700 a ~190.600 t/año de producto terminado, de 5 a 11 líneas y unos 120 M€ de inversión.",
-   "osm_id": null
+   "osm_id": 577064545
   },
   {
    "id": "casty",
@@ -56,14 +59,43 @@
    "superficie_m2": 15000,
    "desde": 1982,
    "estado": "en funcionamiento",
-   "lat": 39.9312,
-   "lon": -4.8884,
+   "lat": 39.93105,
+   "lon": -4.88835,
    "precision": "exacta",
+   "ubicacion_como": "Coordenadas publicadas por la empresa, OpenStreetMap y foto aérea",
+   "centros": [
+    {
+     "nombre": "Centro de Pepino, junto a Prado del Arca",
+     "direccion": "CM-5001 (antigua N-V), km 4",
+     "municipio": "Pepino",
+     "lat": 39.99365,
+     "lon": -4.79525,
+     "precision": "exacta",
+     "osm_id": 613527833,
+     "foto_m": 260
+    },
+    {
+     "nombre": "Centro de Torrehierro",
+     "direccion": "C/ Doctor Fleming, parcela 380",
+     "municipio": "Talavera de la Reina",
+     "lat": 39.95445,
+     "lon": -4.93265,
+     "precision": "portal",
+     "osm_id": null,
+     "foto_m": null
+    }
+   ],
+   "foto_m": 300,
    "confianza": "alta",
    "fuentes": [
     {
      "titulo": "Casty: sobre nosotros (fábrica de 2014, 30 millones de litros)",
      "url": "https://www.casty.com/sobre-nosotros/",
+     "fecha": null
+    },
+    {
+     "titulo": "Casty: contacto, con las direcciones y coordenadas de sus tres centros",
+     "url": "https://www.casty.com/contacto/",
      "fecha": null
     },
     {
@@ -77,17 +109,17 @@
      "fecha": "2026"
     }
    ],
-   "notas": "Fábrica inaugurada en 2014 con capacidad para 30 millones de litros de helado; más de 15.000 m² de suelo ocupado.",
-   "osm_id": null
+   "notas": "La fábrica de 2014 está en Talavera la Nueva, en los terrenos de La Talaverilla: 30 millones de litros de helado al año en más de 15.000 m². La empresa tiene otros dos centros, uno en Pepino, junto a Prado del Arca, y otro en Torrehierro; en su web no dice qué se hace en cada uno.",
+   "osm_id": 612395607
   },
   {
    "id": "uniproca",
-   "nombre": "Uniproca (Unión de Productores de Caprino)",
+   "nombre": "Oviganic (antigua planta de Uniproca)",
    "sector": "alimentacion",
    "en_breve": "leche de cabra en polvo",
    "producto": "Leche de cabra en polvo, leche líquida y nata congelada; exportación, sobre todo a Asia",
    "municipio": "Talavera de la Reina",
-   "poligono": "Torrehierro, C/ Marconi s/n",
+   "poligono": "Torrehierro, C/ Marconi, parcela 80",
    "empleo": null,
    "empleo_nota": "Sin cifra pública fiable. La cooperativa entró en concurso en 2022 y la planta se reactiva en 2026 con capital asiático.",
    "empleo_anio": null,
@@ -95,9 +127,12 @@
    "superficie_m2": 8000,
    "desde": 2017,
    "estado": "en reactivación",
-   "lat": 39.958,
-   "lon": -4.928,
-   "precision": "calle",
+   "lat": 39.96144,
+   "lon": -4.92798,
+   "precision": "exacta",
+   "ubicacion_como": "Parcela 80 en el callejero oficial, en OpenStreetMap y en la foto aérea",
+   "centros": [],
+   "foto_m": 240,
    "confianza": "alta",
    "fuentes": [
     {
@@ -116,13 +151,23 @@
      "fecha": null
     },
     {
-     "titulo": "Oviganic Ibérica: sede de Toledo en Torrehierro",
+     "titulo": "Oviganic Ibérica: sede de Toledo en Torrehierro, 80",
      "url": "https://oviganic.com/es/",
+     "fecha": null
+    },
+    {
+     "titulo": "IAG Auction: subasta de la planta de C/ Marconi 80",
+     "url": "https://iagauction.com/es/ventas/subasta-de-planta-industrial-ubicada-en-talavera-de-la-reina-para-la-fabricacion-de-leche-de-cabra-en-polvo-liquida-y-nata-de-cabra-congelada/subasta-de-los-activos-que-formaron-parte-de-la-produccion-en-talavera-de-la-reina",
+     "fecha": null
+    },
+    {
+     "titulo": "Empresite: Uniproca, C/ Marconi 80",
+     "url": "https://empresite.eleconomista.es/UNIPROCA.html",
      "fecha": null
     }
    ],
-   "notas": "Parcela de 8.000 m² con 3.000 m² construidos y capacidad de almacenamiento de más de 200.000 litros. La cooperativa entró en concurso en 2022 y su planta de Torrehierro se subastó y se vendió en 2024. En 2026 la torre de secado vuelve a funcionar con capital asiático para leche en polvo de cabra, vaca y oveja. En la misma calle, Oviganic Ibérica (grupo chino Yeeper) declara desde 2024 una «nueva planta industrial» en Torrehierro dedicada a lácteos en polvo. No hay fuente pública que confirme que sea la misma instalación: los indicios apuntan a ello, pero no está probado.",
-   "osm_id": null
+   "notas": "Parcela de 8.000 m² con 3.000 m² construidos y capacidad de almacenamiento de más de 200.000 litros. La cooperativa Uniproca entró en concurso en 2022 y su planta se subastó y se vendió en 2024. Oviganic Ibérica, del grupo chino Yeeper, declara su sede de Toledo en la misma parcela 80 de Torrehierro que figuraba en la dirección de Uniproca y en el anuncio de la subasta. En 2026 la torre de secado vuelve a funcionar para leche en polvo de cabra, vaca y oveja.",
+   "osm_id": 1596685348
   },
   {
    "id": "vitae-naturals",
@@ -140,8 +185,11 @@
    "desde": 2000,
    "estado": "en funcionamiento",
    "lat": 39.9561,
-   "lon": -4.9372,
-   "precision": "calle",
+   "lon": -4.9362,
+   "precision": "exacta",
+   "ubicacion_como": "Entre los portales 355 y 357 del callejero oficial; la planta se reconoce en la foto aérea",
+   "centros": [],
+   "foto_m": 260,
    "confianza": "alta",
    "fuentes": [
     {
@@ -188,9 +236,12 @@
    "superficie_m2": null,
    "desde": 2000,
    "estado": "en funcionamiento",
-   "lat": 39.9551,
-   "lon": -4.9414,
+   "lat": 39.9565,
+   "lon": -4.9404,
    "precision": "calle",
+   "ubicacion_como": "Interpolado desde el número 278 de la calle: el 280 no figura en el callejero oficial",
+   "centros": [],
+   "foto_m": null,
    "confianza": "alta",
    "fuentes": [
     {
@@ -222,9 +273,12 @@
    "superficie_m2": null,
    "desde": 2000,
    "estado": "en funcionamiento",
-   "lat": 39.9592,
-   "lon": -4.9349,
-   "precision": "calle",
+   "lat": 39.957,
+   "lon": -4.9359,
+   "precision": "portal",
+   "ubicacion_como": "Portal del callejero oficial (CartoCiudad)",
+   "centros": [],
+   "foto_m": 220,
    "confianza": "alta",
    "fuentes": [
     {
@@ -256,9 +310,12 @@
    "superficie_m2": 14000,
    "desde": null,
    "estado": "en funcionamiento",
-   "lat": 39.9561,
-   "lon": -4.9372,
-   "precision": "calle",
+   "lat": 39.961,
+   "lon": -4.93625,
+   "precision": "portal",
+   "ubicacion_como": "Portal del callejero oficial (CartoCiudad)",
+   "centros": [],
+   "foto_m": 280,
    "confianza": "alta",
    "fuentes": [
     {
@@ -290,9 +347,12 @@
    "superficie_m2": null,
    "desde": 2022,
    "estado": "en funcionamiento",
-   "lat": 39.9598,
-   "lon": -4.9331,
-   "precision": "calle",
+   "lat": 39.96002,
+   "lon": -4.9397,
+   "precision": "portal",
+   "ubicacion_como": "Portal del callejero oficial (CartoCiudad)",
+   "centros": [],
+   "foto_m": 260,
    "confianza": "alta",
    "fuentes": [
     {
@@ -310,35 +370,6 @@
    "osm_id": null
   },
   {
-   "id": "reymat",
-   "nombre": "Industrias Reymat",
-   "sector": "metal-mecanica",
-   "en_breve": "matrices",
-   "producto": "Construcción y reparación de matrices y utillajes para estampación",
-   "municipio": "Talavera de la Reina",
-   "poligono": null,
-   "empleo": null,
-   "empleo_nota": null,
-   "empleo_anio": null,
-   "empleo_alcance": null,
-   "superficie_m2": null,
-   "desde": 1986,
-   "estado": "en funcionamiento",
-   "lat": 39.9579,
-   "lon": -4.8166,
-   "precision": "calle",
-   "confianza": "alta",
-   "fuentes": [
-    {
-     "titulo": "Industrias Reymat: especialistas en matrices y utillajes desde 1986",
-     "url": "https://reymat.com/",
-     "fecha": null
-    }
-   ],
-   "notas": null,
-   "osm_id": null
-  },
-  {
    "id": "cajisa",
    "nombre": "Cajisa (Carrocerías Jiménez, S.A.)",
    "sector": "metal-mecanica",
@@ -353,9 +384,12 @@
    "superficie_m2": null,
    "desde": 1983,
    "estado": "en funcionamiento",
-   "lat": 39.958,
-   "lon": -4.8824,
+   "lat": 39.95797,
+   "lon": -4.8825,
    "precision": "exacta",
+   "ubicacion_como": "Nave identificada en OpenStreetMap y en la foto aérea",
+   "centros": [],
+   "foto_m": 320,
    "confianza": "alta",
    "fuentes": [
     {
@@ -379,7 +413,7 @@
    "en_breve": "piensos",
    "producto": "Piensos compuestos para porcino, ovino, caprino, vacuno, aves y conejos",
    "municipio": "Talavera de la Reina",
-   "poligono": "Polígono Tafasa",
+   "poligono": "Carretera de Extremadura (antigua N-V)",
    "empleo": null,
    "empleo_nota": null,
    "empleo_anio": null,
@@ -387,9 +421,12 @@
    "superficie_m2": null,
    "desde": 1950,
    "estado": "en funcionamiento",
-   "lat": 39.9591,
+   "lat": 39.95935,
    "lon": -4.8929,
    "precision": "exacta",
+   "ubicacion_como": "Nave identificada en OpenStreetMap y en la foto aérea: se ven los silos",
+   "centros": [],
+   "foto_m": 260,
    "confianza": "alta",
    "fuentes": [
     {
@@ -421,9 +458,12 @@
    "superficie_m2": null,
    "desde": null,
    "estado": "en funcionamiento",
-   "lat": 39.9598,
-   "lon": -4.9331,
-   "precision": "calle",
+   "lat": 39.96,
+   "lon": -4.9307,
+   "precision": "portal",
+   "ubicacion_como": "Portal del callejero oficial (CartoCiudad)",
+   "centros": [],
+   "foto_m": 240,
    "confianza": "alta",
    "fuentes": [
     {
@@ -450,9 +490,12 @@
    "superficie_m2": 700,
    "desde": 1991,
    "estado": "en funcionamiento",
-   "lat": 39.9627,
-   "lon": -4.9375,
+   "lat": 39.96285,
+   "lon": -4.93745,
    "precision": "exacta",
+   "ubicacion_como": "Portal del callejero oficial y OpenStreetMap",
+   "centros": [],
+   "foto_m": 200,
    "confianza": "alta",
    "fuentes": [
     {
@@ -484,9 +527,12 @@
    "superficie_m2": null,
    "desde": null,
    "estado": "en funcionamiento",
-   "lat": 39.955,
-   "lon": -4.9313,
-   "precision": "calle",
+   "lat": 39.9556,
+   "lon": -4.9324,
+   "precision": "portal",
+   "ubicacion_como": "Nave principal de la C/ Doctor Fleming, junto al restaurante Carosan que recoge OpenStreetMap",
+   "centros": [],
+   "foto_m": 480,
    "confianza": "alta",
    "fuentes": [
     {
@@ -523,9 +569,12 @@
    "superficie_m2": null,
    "desde": 2026,
    "estado": "en funcionamiento",
-   "lat": 39.9577,
-   "lon": -4.9318,
+   "lat": 39.9592,
+   "lon": -4.9277,
    "precision": "calle",
+   "ubicacion_como": "Interpolado entre los números 404 y 412: el 406 no figura en el callejero oficial",
+   "centros": [],
+   "foto_m": null,
    "confianza": "alta",
    "fuentes": [
     {
@@ -555,6 +604,9 @@
    "lat": 39.9584,
    "lon": -4.9334,
    "precision": "poligono",
+   "ubicacion_como": "Centro del polígono: las parcelas compradas no tienen número publicado",
+   "centros": [],
+   "foto_m": null,
    "confianza": "alta",
    "fuentes": [
     {
@@ -583,7 +635,7 @@
    "en_breve": null,
    "producto": "Campus de centros de datos: dos edificios de procesamiento y subestación de 480 MVA",
    "municipio": "Talavera de la Reina",
-   "poligono": null,
+   "poligono": "Torrehierro, fase 2",
    "empleo": null,
    "empleo_nota": "Sin cifra de empleo directo publicada; la Junta habla de unos 250 empleos en la fase de explotación en sus primeras estimaciones.",
    "empleo_anio": null,
@@ -591,9 +643,12 @@
    "superficie_m2": null,
    "desde": null,
    "estado": "en tramitación",
-   "lat": 39.9407,
-   "lon": -4.9302,
+   "lat": 39.9568,
+   "lon": -4.9468,
    "precision": "aproximada",
+   "ubicacion_como": "Centro del ámbito de Torrehierro fase 2, al oeste del polígono actual y pegado a la A-5",
+   "centros": [],
+   "foto_m": 2600,
    "confianza": "alta",
    "fuentes": [
     {
@@ -610,9 +665,14 @@
      "titulo": "Junta de Castilla-La Mancha: aprobada la reparcelación del PSI de Meta (750 M€)",
      "url": "https://www.castillalamancha.es/actualidad/notasdeprensa/el-gobierno-regional-aprueba-definitivamente-la-reparcelacion-del-psi-del-futuro-campus-de-centros",
      "fecha": "2026-08-11"
+    },
+    {
+     "titulo": "Consejo Consultivo de Castilla-La Mancha: dictamen 213/2024 sobre el proyecto",
+     "url": "https://urbanismo.castillalamancha.es/sites/default/files/2025-09/Dictamen%20n213-2024.pdf",
+     "fecha": "2024"
     }
    ],
-   "notas": "Proyecto de 750 M€ y 152 MW IT promovido por Zarza Networks. El marcador es aproximado: el PSI ocupa suelo rústico y aún no tiene dirección pública.",
+   "notas": "Proyecto de 750 M€ y 152 MW IT promovido por Zarza Networks. Ocupa 191 hectáreas de Torrehierro fase 2, casi todas de suelo urbano industrial sin desarrollar, con una parcela de 102 hectáreas para el campus.",
    "osm_id": null
   },
   {
@@ -630,9 +690,12 @@
    "superficie_m2": null,
    "desde": 2022,
    "estado": "en funcionamiento",
-   "lat": 39.9791,
-   "lon": -4.7458,
+   "lat": 39.97937,
+   "lon": -4.7459,
    "precision": "exacta",
+   "ubicacion_como": "Nave identificada en OpenStreetMap y en la foto aérea",
+   "centros": [],
+   "foto_m": 320,
    "confianza": "alta",
    "fuentes": [
     {
@@ -669,9 +732,12 @@
    "superficie_m2": null,
    "desde": 2000,
    "estado": "en funcionamiento",
-   "lat": 39.8893,
+   "lat": 39.88935,
    "lon": -5.0044,
    "precision": "exacta",
+   "ubicacion_como": "Nave identificada en OpenStreetMap y en la foto aérea",
+   "centros": [],
+   "foto_m": 340,
    "confianza": "alta",
    "fuentes": [
     {
@@ -708,9 +774,12 @@
    "superficie_m2": null,
    "desde": 2000,
    "estado": "en funcionamiento",
-   "lat": 39.9178,
-   "lon": -4.9244,
+   "lat": 39.91745,
+   "lon": -4.9247,
    "precision": "exacta",
+   "ubicacion_como": "Nave identificada en OpenStreetMap y en la foto aérea",
+   "centros": [],
+   "foto_m": 420,
    "confianza": "alta",
    "fuentes": [
     {
@@ -737,9 +806,12 @@
    "superficie_m2": 23387,
    "desde": 2002,
    "estado": "en funcionamiento",
-   "lat": 39.8744,
-   "lon": -4.6541,
+   "lat": 39.87453,
+   "lon": -4.65391,
    "precision": "exacta",
+   "ubicacion_como": "Nave identificada en OpenStreetMap y en la foto aérea",
+   "centros": [],
+   "foto_m": 420,
    "confianza": "alta",
    "fuentes": [
     {
@@ -759,7 +831,7 @@
   {
    "id": "piscinas-talavera",
    "nombre": "Piscinas Talavera (PISTAL)",
-   "sector": "otros",
+   "sector": "construccion",
    "en_breve": "piscinas",
    "producto": "Piscinas de obra y de hormigón: diseño, fabricación de piezas, construcción, reparación y mantenimiento",
    "municipio": "Pepino",
@@ -771,9 +843,12 @@
    "superficie_m2": null,
    "desde": null,
    "estado": "en funcionamiento",
-   "lat": 39.9995,
-   "lon": -4.8189,
+   "lat": 39.9999,
+   "lon": -4.8188,
    "precision": "calle",
+   "ubicacion_como": "Centro de la C/ Galicia: el callejero oficial no tiene sus números",
+   "centros": [],
+   "foto_m": null,
    "confianza": "media",
    "fuentes": [
     {
@@ -805,9 +880,12 @@
    "superficie_m2": null,
    "desde": null,
    "estado": "en funcionamiento",
-   "lat": 40.0006,
-   "lon": -4.8254,
-   "precision": "poligono",
+   "lat": 39.999,
+   "lon": -4.8216,
+   "precision": "calle",
+   "ubicacion_como": "Centro de la C/ Pepino: el callejero oficial no tiene sus números",
+   "centros": [],
+   "foto_m": null,
    "confianza": "media",
    "fuentes": [
     {
@@ -827,7 +905,7 @@
   {
    "id": "frupesa",
    "nombre": "Frupesa (cantera de Montearagón)",
-   "sector": "ceramica",
+   "sector": "construccion",
    "en_breve": "áridos y hormigón",
    "producto": "Áridos silíceos de cantera propia, hormigones y prefabricados: bordillos, piezas especiales y dovelas",
    "municipio": "Montearagón",
@@ -839,9 +917,12 @@
    "superficie_m2": null,
    "desde": 1979,
    "estado": "en funcionamiento",
-   "lat": 39.9457,
-   "lon": -4.6238,
+   "lat": 39.94571,
+   "lon": -4.62377,
    "precision": "exacta",
+   "ubicacion_como": "Nave identificada en OpenStreetMap y en la foto aérea",
+   "centros": [],
+   "foto_m": 560,
    "confianza": "alta",
    "fuentes": [
     {
@@ -873,9 +954,12 @@
    "superficie_m2": null,
    "desde": 1988,
    "estado": "en funcionamiento",
-   "lat": 39.8848,
-   "lon": -4.4555,
-   "precision": "calle",
+   "lat": 39.88455,
+   "lon": -4.4538,
+   "precision": "portal",
+   "ubicacion_como": "Portal del callejero oficial (CartoCiudad)",
+   "centros": [],
+   "foto_m": null,
    "confianza": "alta",
    "fuentes": [
     {
@@ -912,9 +996,12 @@
    "superficie_m2": null,
    "desde": null,
    "estado": "en funcionamiento",
-   "lat": 39.9144,
-   "lon": -4.6789,
-   "precision": "calle",
+   "lat": 39.9148,
+   "lon": -4.67885,
+   "precision": "portal",
+   "ubicacion_como": "Portal del callejero oficial (CartoCiudad)",
+   "centros": [],
+   "foto_m": null,
    "confianza": "alta",
    "fuentes": [
     {
@@ -946,9 +1033,12 @@
    "superficie_m2": null,
    "desde": null,
    "estado": "en funcionamiento",
-   "lat": 39.916,
-   "lon": -4.6952,
-   "precision": "aproximada",
+   "lat": 39.90775,
+   "lon": -4.69785,
+   "precision": "exacta",
+   "ubicacion_como": "Punto kilométrico de su dirección; los silos se reconocen en la foto aérea",
+   "centros": [],
+   "foto_m": 260,
    "confianza": "alta",
    "fuentes": [
     {
@@ -985,9 +1075,12 @@
    "superficie_m2": null,
    "desde": 2016,
    "estado": "en funcionamiento",
-   "lat": 39.913,
-   "lon": -4.6614,
-   "precision": "aproximada",
+   "lat": 39.92075,
+   "lon": -4.6688,
+   "precision": "exacta",
+   "ubicacion_como": "Punto kilométrico de su dirección; los silos se reconocen en la foto aérea",
+   "centros": [],
+   "foto_m": 260,
    "confianza": "alta",
    "fuentes": [
     {
@@ -1019,9 +1112,12 @@
    "superficie_m2": 20000,
    "desde": null,
    "estado": "en funcionamiento",
-   "lat": 39.7346,
-   "lon": -4.9382,
+   "lat": 39.73464,
+   "lon": -4.93825,
    "precision": "exacta",
+   "ubicacion_como": "Nave identificada en OpenStreetMap y en la foto aérea",
+   "centros": [],
+   "foto_m": 440,
    "confianza": "alta",
    "fuentes": [
     {
@@ -1045,7 +1141,7 @@
    "en_breve": "embutido ibérico",
    "producto": "Carne y embutidos de cerdo ibérico: frescos, adobados, curados, congelados y asados",
    "municipio": "Talavera de la Reina",
-   "poligono": "Torrehierro, C/ Gutemberg s/n",
+   "poligono": "Torrehierro, C/ Gutemberg, parcelas R3, R4 y R5",
    "empleo": 300,
    "empleo_nota": "«Cerca de 300 personas» según la nota de la Junta de Castilla-La Mancha sobre la visita del consejero de Agricultura a la empresa (8 de enero de 2025).",
    "empleo_anio": 2025,
@@ -1053,9 +1149,12 @@
    "superficie_m2": null,
    "desde": null,
    "estado": "en funcionamiento",
-   "lat": 39.9561,
-   "lon": -4.9372,
-   "precision": "calle",
+   "lat": 39.96165,
+   "lon": -4.93745,
+   "precision": "exacta",
+   "ubicacion_como": "Parcela R3 en el callejero oficial; la planta se reconoce en la foto aérea",
+   "centros": [],
+   "foto_m": 320,
    "confianza": "alta",
    "fuentes": [
     {
@@ -1067,6 +1166,11 @@
      "titulo": "DeRaza: contacto y dirección (C/ Gutemberg)",
      "url": "https://deraza.es/contacto-deraza/",
      "fecha": null
+    },
+    {
+     "titulo": "Ministerio de Agricultura: establecimientos autorizados a exportar a Canadá (C/ Gutemberg, parcelas R3, R4 y R5)",
+     "url": "https://servicio.mapama.gob.es/cexgan/DocumentacionPublica/ListaPorcinoCanad%C3%A1_04.12.2026.pdf",
+     "fecha": "2026-12-04"
     },
     {
      "titulo": "DeRaza: instalaciones",
@@ -1102,9 +1206,12 @@
    "superficie_m2": null,
    "desde": null,
    "estado": "en funcionamiento",
-   "lat": 39.9786,
-   "lon": -4.745,
+   "lat": 39.97845,
+   "lon": -4.7449,
    "precision": "exacta",
+   "ubicacion_como": "Nave identificada en OpenStreetMap y en la foto aérea",
+   "centros": [],
+   "foto_m": 220,
    "confianza": "alta",
    "fuentes": [
     {
@@ -1136,9 +1243,12 @@
    "superficie_m2": null,
    "desde": 1994,
    "estado": "en funcionamiento",
-   "lat": 39.9639,
-   "lon": -4.8307,
-   "precision": "calle",
+   "lat": 39.96371,
+   "lon": -4.83113,
+   "precision": "portal",
+   "ubicacion_como": "Portal del callejero oficial (CartoCiudad)",
+   "centros": [],
+   "foto_m": null,
    "confianza": "alta",
    "fuentes": [
     {
@@ -1170,9 +1280,12 @@
    "superficie_m2": null,
    "desde": 1966,
    "estado": "en funcionamiento",
-   "lat": 39.9579,
-   "lon": -4.8467,
-   "precision": "calle",
+   "lat": 39.95839,
+   "lon": -4.84327,
+   "precision": "portal",
+   "ubicacion_como": "Portal del callejero oficial (CartoCiudad)",
+   "centros": [],
+   "foto_m": null,
    "confianza": "alta",
    "fuentes": [
     {
@@ -1209,9 +1322,12 @@
    "superficie_m2": null,
    "desde": 1992,
    "estado": "en funcionamiento",
-   "lat": 39.9661,
-   "lon": -4.8331,
+   "lat": 39.9637,
+   "lon": -4.8322,
    "precision": "calle",
+   "ubicacion_como": "Interpolado entre el inicio de la calle y el número 18, que sí recoge OpenStreetMap",
+   "centros": [],
+   "foto_m": null,
    "confianza": "alta",
    "fuentes": [
     {
@@ -1248,9 +1364,12 @@
    "superficie_m2": null,
    "desde": null,
    "estado": "en funcionamiento",
-   "lat": 39.9613,
-   "lon": -4.8363,
-   "precision": "calle",
+   "lat": 39.96129,
+   "lon": -4.83619,
+   "precision": "portal",
+   "ubicacion_como": "Portal del callejero oficial (CartoCiudad)",
+   "centros": [],
+   "foto_m": null,
    "confianza": "alta",
    "fuentes": [
     {
@@ -1266,6 +1385,339 @@
    ],
    "notas": "Más de treinta años en el sector, según el propio taller. Trabaja por encargo desde una sola pieza.",
    "osm_id": null
+  },
+  {
+   "id": "ampuero-cebolla",
+   "nombre": "Ampuero Grupo Industrial 10 (Cebolla)",
+   "sector": "construccion",
+   "en_breve": "ventanas",
+   "producto": "Ventanas y cerramientos de PVC para tiendas de bricolaje y distribución de España y Portugal",
+   "municipio": "Cebolla",
+   "poligono": "Carretera CM-4000",
+   "empleo": 45,
+   "empleo_nota": "Plantilla inicial en la inauguración (enero de 2023).",
+   "empleo_anio": 2023,
+   "empleo_alcance": "planta",
+   "superficie_m2": 45000,
+   "desde": 2023,
+   "estado": "en funcionamiento",
+   "lat": 39.94434,
+   "lon": -4.58546,
+   "precision": "exacta",
+   "ubicacion_como": "Nave identificada en OpenStreetMap y en la foto aérea",
+   "centros": [],
+   "foto_m": 520,
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Alimarket: Ampuero Grupo Industrial 10 estrena su segunda fábrica",
+     "url": "https://www.alimarket.es/construccion/noticia/364513/ampuero-grupo-industrial-10-estrena-su-segunda-fabrica-en-toledo",
+     "fecha": "2023"
+    },
+    {
+     "titulo": "Cantabria Económica: el Grupo Ampuero abre una fábrica de ventanas en Toledo",
+     "url": "https://www.cantabriaeconomica.com/noticias/el-grupo-ampuero-abre-una-nueva-fabrica-en-toledo/",
+     "fecha": "2023"
+    }
+   ],
+   "notas": "Segunda fábrica del grupo cántabro, en las antiguas naves de Emiliano Madrid. Inversión inicial de 4,1 M€.",
+   "osm_id": 1135391478
+  },
+  {
+   "id": "avindow",
+   "nombre": "Avindow (Grupo Avintia)",
+   "sector": "construccion",
+   "en_breve": "ventanas",
+   "producto": "Ventanas y marcos para construcción industrializada: hasta 30.000 unidades al año",
+   "municipio": "Talavera de la Reina",
+   "poligono": "Torrehierro, C/ Edison 369",
+   "empleo": 35,
+   "empleo_nota": "35 profesionales, según el grupo al poner en marcha la fábrica (diciembre de 2025).",
+   "empleo_anio": 2025,
+   "empleo_alcance": "planta",
+   "superficie_m2": 10000,
+   "desde": 2025,
+   "estado": "en funcionamiento",
+   "lat": 39.95565,
+   "lon": -4.93465,
+   "precision": "portal",
+   "ubicacion_como": "Portal del callejero oficial (CartoCiudad)",
+   "centros": [],
+   "foto_m": 260,
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Avindow: la fábrica y su dirección",
+     "url": "https://avindow.es/",
+     "fecha": null
+    },
+    {
+     "titulo": "CLM21: Avintia activa su nueva fábrica en Talavera, 35 trabajadores",
+     "url": "https://www.clm21.es/noticia/48547/empresas/avintia-activa-su-nueva-fabrica-industrializada-en-talavera-tras-una-inversion-de-5-millones-y-con-capacidad-para-30.000-unidades-al-ano.html",
+     "fecha": "2025-12"
+    },
+    {
+     "titulo": "Ecoconstrucción: las tres nuevas fábricas de Grupo Avintia",
+     "url": "https://ecoconstruccion.net/noticias/avimetal-avindow-y-avibath-las-tres-nuevas-fabricas-que-permitiran-al-grupo-avintia-i-v9vak/",
+     "fecha": "2025-12"
+    }
+   ],
+   "notas": "Inversión de unos 5 M€. Fabrica para el sistema de vivienda industrializada del propio grupo.",
+   "osm_id": null
+  },
+  {
+   "id": "gonfer",
+   "nombre": "Prefabricados Gonfer",
+   "sector": "construccion",
+   "en_breve": "prefabricados de hormigón",
+   "producto": "Paneles de hormigón, nichos, pesos para grúas, separadores, apoyos para placas solares, arquetas y alcorques",
+   "municipio": "Talavera de la Reina",
+   "poligono": "Torrehierro, C/ Gutemberg 347",
+   "empleo": 20,
+   "empleo_nota": "20 puestos creados al abrir (enero de 2026).",
+   "empleo_anio": 2026,
+   "empleo_alcance": "empresa",
+   "superficie_m2": null,
+   "desde": 2026,
+   "estado": "en funcionamiento",
+   "lat": 39.9577,
+   "lon": -4.9368,
+   "precision": "portal",
+   "ubicacion_como": "Portal del callejero oficial (CartoCiudad)",
+   "centros": [],
+   "foto_m": 220,
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "infoCLM: Gonfer abre en Torrehierro con 20 empleos",
+     "url": "https://www.infoclm.es/toledo/2026/01/18/talavera-de-la-reina-da-la-bienvenida-a-un-nuevo-proyecto-empresarial/",
+     "fecha": "2026-01-18"
+    }
+   ],
+   "notas": null,
+   "osm_id": null
+  },
+  {
+   "id": "ceramica-peno",
+   "nombre": "Cerámica Peño",
+   "sector": "construccion",
+   "en_breve": "ladrillos",
+   "producto": "Ladrillos, bovedillas, rasillones y bloques termocerámicos para la construcción",
+   "municipio": "Talavera de la Reina",
+   "poligono": "Ctra. CM-4132, km 1,2",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": null,
+   "estado": "en funcionamiento",
+   "lat": 39.9779,
+   "lon": -4.8406,
+   "precision": "exacta",
+   "ubicacion_como": "Nave identificada en OpenStreetMap y en la foto aérea",
+   "centros": [],
+   "foto_m": 320,
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Cerámica Peño: productos, instalaciones y dirección",
+     "url": "https://www.ceramicapeno.es/",
+     "fecha": null
+    }
+   ],
+   "notas": "Más de 46 años en el sector, según la propia empresa. Ha renovado las cubiertas y ha instalado placas solares con fondos europeos.",
+   "osm_id": 610398419
+  },
+  {
+   "id": "ibericos-de-talavera",
+   "nombre": "Ibéricos de Talavera (matadero)",
+   "sector": "alimentacion",
+   "en_breve": "carne de cerdo",
+   "producto": "Matadero y carne de cerdo: lechones, cochinillos y carne congelada para exportación",
+   "municipio": "Talavera de la Reina",
+   "poligono": "Torrehierro, C/ Juan de la Cierva 3",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": null,
+   "estado": "en funcionamiento",
+   "lat": 39.9612,
+   "lon": -4.9388,
+   "precision": "calle",
+   "ubicacion_como": "Situado en la manzana de su calle: el número 3 no figura en el callejero oficial",
+   "centros": [],
+   "foto_m": null,
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Ministerio de Agricultura: establecimientos autorizados a exportar a Canadá",
+     "url": "https://servicio.mapama.gob.es/cexgan/DocumentacionPublica/ListaPorcinoCanad%C3%A1_04.12.2026.pdf",
+     "fecha": "2026-12-04"
+    },
+    {
+     "titulo": "Ministerio de Agricultura: establecimientos autorizados a exportar a Singapur",
+     "url": "https://servicio.mapama.gob.es/cexgan/DocumentacionPublica/ListaPorcinoSingapur.pdf",
+     "fecha": null
+    },
+    {
+     "titulo": "Informa: industrias manufactureras de Toledo",
+     "url": "https://www.informa.es/directorio-empresas/C000_INDUSTRIA-MANUFACTURERA/Provincia_TOLEDO/Empresas-16.html",
+     "fecha": null
+    }
+   ],
+   "notas": "Matadero autorizado con el número 10.08373/TO. Antes figuraba a nombre de Ganados y Productos Industriales. Informa le atribuye la misma web que a DeRaza Ibérico.",
+   "osm_id": null
+  },
+  {
+   "id": "coop-san-sebastian-belvis",
+   "nombre": "Cooperativa San Sebastián de Belvís",
+   "sector": "agroindustria",
+   "en_breve": "aceite de oliva",
+   "producto": "Almazara: aceite de oliva virgen extra cornicabra con D.O. Montes de Toledo",
+   "municipio": "Belvís de la Jara",
+   "poligono": "Paseo Arroyo Tamujoso s/n",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": 1997,
+   "estado": "en funcionamiento",
+   "lat": 39.76126,
+   "lon": -4.94675,
+   "precision": "exacta",
+   "ubicacion_como": "Nave identificada en OpenStreetMap y en la foto aérea",
+   "centros": [],
+   "foto_m": 240,
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "San Sebastián de Belvís: sobre nosotros",
+     "url": "https://sansebastiandebelvis.es/sobre-nosotros/",
+     "fecha": null
+    },
+    {
+     "titulo": "D.O. Montes de Toledo: S.C.L. San Sebastián de Belvís",
+     "url": "https://www.domontesdetoledo.com/s-c-l-san-sebastian-de-belvis/",
+     "fecha": null
+    }
+   ],
+   "notas": "Más de 2.000 socios y una producción media de unos cinco millones de kilos, según la propia cooperativa. Vende con la marca Lajar.",
+   "osm_id": 402996570
+  },
+  {
+   "id": "coop-san-sebastian-pusa",
+   "nombre": "Cooperativa San Sebastián de Santa Ana de Pusa",
+   "sector": "agroindustria",
+   "en_breve": "aceite de oliva",
+   "producto": "Almazara cooperativa de aceite de oliva",
+   "municipio": "Santa Ana de Pusa",
+   "poligono": "Avda. de Castilla-La Mancha (carretera de Alcaudete)",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": null,
+   "estado": "en funcionamiento",
+   "lat": 39.76309,
+   "lon": -4.71614,
+   "precision": "exacta",
+   "ubicacion_como": "Nave identificada en OpenStreetMap y en la foto aérea",
+   "centros": [],
+   "foto_m": 240,
+   "confianza": "baja",
+   "fuentes": [
+    {
+     "titulo": "Páginas Amarillas: almazaras de Santa Ana de Pusa",
+     "url": "https://www.paginasamarillas.es/a/aceite-de-oliva/toledo/santa-ana-de-pusa/",
+     "fecha": null
+    },
+    {
+     "titulo": "Pueblos y Actividades: almazaras de Toledo",
+     "url": "https://www.pueblosyactividades.com/almazaras/toledo",
+     "fecha": null
+    }
+   ],
+   "notas": null,
+   "osm_id": 1117934265
+  },
+  {
+   "id": "coop-san-miguel-arcangel",
+   "nombre": "Cooperativa San Miguel Arcángel",
+   "sector": "bebidas",
+   "en_breve": "vino",
+   "producto": "Vinos jóvenes tintos y blancos de la D.O. Méntrida",
+   "municipio": "Montearagón",
+   "poligono": "Paseo de la Estación s/n",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": 1966,
+   "estado": "en funcionamiento",
+   "lat": 39.96172,
+   "lon": -4.64788,
+   "precision": "exacta",
+   "ubicacion_como": "Nave identificada en OpenStreetMap y en la foto aérea",
+   "centros": [],
+   "foto_m": 220,
+   "confianza": "media",
+   "fuentes": [
+    {
+     "titulo": "La Voz del Tajo: Montearagón, tierra de vinos",
+     "url": "https://www.lavozdeltajo.com/noticia/41007/actualidad-total/presentada-en-talavera-una-nueva-edicion-de-la-feria-medieval-del-vino-de-montearagon.html",
+     "fecha": "2019-09-06"
+    },
+    {
+     "titulo": "Vinos de Castilla-La Mancha: bodegas de la D.O. Méntrida",
+     "url": "https://vinosdecastillalamancha.es/bodegas/bodegas-do-mentrida/",
+     "fecha": null
+    }
+   ],
+   "notas": "Tenía 125 socios en 2019. Montearagón celebra cada septiembre la Feria Medieval del Vino.",
+   "osm_id": 295172458
+  },
+  {
+   "id": "coop-cristo-del-consuelo",
+   "nombre": "Cooperativa Santísimo Cristo del Consuelo",
+   "sector": "bebidas",
+   "en_breve": "vino",
+   "producto": "Bodega cooperativa de la D.O. Méntrida",
+   "municipio": "Los Cerralbos",
+   "poligono": "Extramuros s/n",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": null,
+   "estado": "en funcionamiento",
+   "lat": 39.9813,
+   "lon": -4.57011,
+   "precision": "exacta",
+   "ubicacion_como": "Nave identificada en OpenStreetMap y en la foto aérea",
+   "centros": [],
+   "foto_m": 220,
+   "confianza": "media",
+   "fuentes": [
+    {
+     "titulo": "Junta de Castilla-La Mancha: Feria del Vino de Montearagón, bodegas participantes",
+     "url": "https://www.castillalamancha.es/actualidad/notasdeprensa/la-xv-feria-medieval-del-vino-de-montearag%C3%B3n-se-reinventa-y-se-convierte-en-virtual-para-continuar",
+     "fecha": "2020"
+    },
+    {
+     "titulo": "Apolo y Baco: bodegas de la D.O. Méntrida",
+     "url": "https://apoloybaco.com/vinos/bodegas-do-mentrida/",
+     "fecha": "2022"
+    }
+   ],
+   "notas": null,
+   "osm_id": 293802471
   }
  ]
 }

@@ -36,13 +36,18 @@
     );
   }
 
+  /* La fábrica y, si los tiene, sus otros centros. */
+  function sitios(empresa) {
+    return [empresa].concat(empresa.centros || []);
+  }
+
   function filtrar(empresas, opciones) {
     var o = opciones || {};
     var activos = o.sectores || [];
     return empresas.filter(function (e) {
       if (!coincide(e, o.q, o.sectoresCatalogo)) return false;
       if (activos.length && activos.indexOf(e.sector) === -1) return false;
-      if (o.municipio && e.municipio !== o.municipio) return false;
+      if (o.municipio && !sitios(e).some(function (s) { return s.municipio === o.municipio; })) return false;
       if (o.estado && e.estado !== o.estado) return false;
       if (o.soloConEmpleo && !e.empleo) return false;
       if (o.hace && e.en_breve !== o.hace) return false;
@@ -80,11 +85,17 @@
     return 2 * 6371.0088 * Math.asin(Math.sqrt(h));
   }
 
+  /* De los centros de la empresa, el más próximo, y a cuánto queda. */
+  function masCerca(posicion, empresa) {
+    return sitios(empresa).reduce(function (a, b) { return distanciaKm(posicion, b) < distanciaKm(posicion, a) ? b : a; });
+  }
+  function kmHasta(posicion, empresa) { return distanciaKm(posicion, masCerca(posicion, empresa)); }
+
   function ordenar(lista, orden, posicion) {
     function porNombre(a, b) { return a.nombre.localeCompare(b.nombre, "es"); }
     var copia = lista.slice();
     if (orden === "cerca" && posicion) {
-      return copia.sort(function (a, b) { return distanciaKm(posicion, a) - distanciaKm(posicion, b) || porNombre(a, b); });
+      return copia.sort(function (a, b) { return kmHasta(posicion, a) - kmHasta(posicion, b) || porNombre(a, b); });
     }
     if (orden === "empleo") {
       return copia.sort(function (a, b) { return (b.empleo || 0) - (a.empleo || 0) || porNombre(a, b); });
@@ -92,7 +103,7 @@
     return copia.sort(porNombre);
   }
 
-  /* Lo que se fabrica, sin repetir y de más a menos empleo: la frase de la portada. */
+  /* Lo que se fabrica, sin repetir y de más a menos empleo: los azulejos de la portada. */
   function productos(empresas) {
     var vistos = {};
     return ordenar(empresas, "empleo").filter(function (e) {
@@ -176,6 +187,9 @@
     filtrarOsm: filtrarOsm,
     contarEmpleo: contarEmpleo,
     distanciaKm: distanciaKm,
+    kmHasta: kmHasta,
+    masCerca: masCerca,
+    sitios: sitios,
     ordenar: ordenar,
     productos: productos,
     agruparPorMunicipio: agruparPorMunicipio,

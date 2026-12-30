@@ -20,15 +20,21 @@
 <link rel="icon" type="image/svg+xml" href="icono.svg">
 <link rel="stylesheet" href="lib/leaflet.css">
 <link rel="stylesheet" href="lib/MarkerCluster.css">
-<link rel="stylesheet" href="estilos.css?v=a55fedc6">
+<link rel="stylesheet" href="estilos.css?v=ce6c176e">
 </head>
 <body>
 <header class="cabecera">
-  <h1>Qué se fabrica cerca de ti</h1>
-  <p class="frase">En la comarca de Talavera de la Reina se fabrica <span id="productos">de todo, con nombre y con fuente.</span></p>
+  <div class="cabecera__texto">
+    <h1>Qué se fabrica cerca de ti</h1>
+    <p>Todo esto sale de la comarca de Talavera de la Reina. Toca un azulejo para ver quién lo hace.</p>
+  </div>
   <noscript><p>El mapa necesita JavaScript. Los datos están en <a href="https://github.com/javiergonzalezmartinez/que-se-fabrica/blob/main/datos/empresas.json">GitHub</a>.</p></noscript>
 </header>
-<div class="cenefa" aria-hidden="true"></div>
+<nav class="mural" aria-label="Productos que se fabrican en la comarca">
+  <div class="mural__fila" id="productos"></div>
+  <button type="button" class="mural__paso" id="mural-atras" aria-label="Productos anteriores" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="mural__paso mural__paso--sigue" id="mural-sigue" aria-label="Más productos" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
 
 <main class="disposicion">
   <div class="panel">
@@ -83,6 +89,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 2v5M12 17v5M2 12h5M17 12h5"/></svg>
       Cerca de mí
     </button>
+    <button type="button" class="boton boton--capa" id="cambiar-capa">Foto aérea</button>
     <p class="aviso aviso--mapa" id="aviso-mapa" role="status" hidden></p>
     <div class="velo" id="velo" hidden></div>
     <aside class="ficha" id="ficha" role="dialog" aria-labelledby="ficha-nombre" tabindex="-1" hidden></aside>
@@ -90,14 +97,14 @@
 </main>
 
 <footer class="pie">
-  <p>Cada ficha se contrasta con la web de la empresa, la prensa o un organismo público. No es un censo: faltan empresas, y el empleo es el que cada una ha publicado. Datos revisados el <span id="fecha-datos">—</span>.</p>
+  <p>No es un censo: faltan empresas, y el empleo es el que cada una ha publicado. Fotos aéreas: PNOA, CC BY 4.0, Instituto Geográfico Nacional. Datos revisados el <span id="fecha-datos">—</span>.</p>
   <p><a href="METODOLOGIA.html">Metodología y fuentes</a> <a href="https://github.com/javiergonzalezmartinez/que-se-fabrica/issues/new?title=Falta%20una%20f%C3%A1brica&amp;body=Nombre%3A%0AMunicipio%3A%0AQu%C3%A9%20fabrica%3A%0AEnlace%20que%20lo%20confirme%3A">Falta una fábrica</a> <a href="https://github.com/javiergonzalezmartinez/que-se-fabrica">Código en GitHub</a></p>
 </footer>
 
-<script src="datos.js?v=b5c5d855"></script>
-<script src="filtros.js?v=9b33f5b1"></script>
+<script src="datos.js?v=e7c3c20f"></script>
+<script src="filtros.js?v=30960638"></script>
 <script src="lib/leaflet.js"></script>
 <script src="lib/leaflet.markercluster.js"></script>
-<script src="app.js?v=76ecb786"></script>
+<script src="app.js?v=2f3e4a30"></script>
 </body>
 </html>

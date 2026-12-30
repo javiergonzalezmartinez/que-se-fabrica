@@ -76,6 +76,18 @@ assert.strictEqual(nombres(F.ordenar(CON_BREVE, "cerca", { lat: 39.88, lon: -4.6
 assert.strictEqual(nombres(CON_BREVE), "Uno,Dos,Tres,Cuatro");
 assert.ok(Math.abs(F.distanciaKm({ lat: 39.9633, lon: -4.8306 }, { lat: 40.4168, lon: -3.7038 }) - 108.2) < 0.5);
 
+// una empresa con varios centros cuenta en todos sus pueblos y a la distancia del más cercano
+const CON_CENTROS = [
+  { nombre: "Tres sedes", municipio: "Talavera de la Reina", lat: 39.931, lon: -4.888, centros: [{ nombre: "Otra", municipio: "Pepino", lat: 39.994, lon: -4.795 }] },
+  { nombre: "Una sede", municipio: "Pepino", lat: 39.99, lon: -4.82, centros: [] }
+];
+const EN_PEPINO = { lat: 39.994, lon: -4.796 };
+assert.strictEqual(F.filtrar(CON_CENTROS, { municipio: "Pepino" }).length, 2);
+assert.strictEqual(F.filtrar(CON_CENTROS, { municipio: "Talavera de la Reina" }).length, 1);
+assert.ok(F.kmHasta(EN_PEPINO, CON_CENTROS[0]) < 0.2);
+assert.strictEqual(F.masCerca(EN_PEPINO, CON_CENTROS[0]).nombre, "Otra");
+assert.strictEqual(nombres(F.ordenar(CON_CENTROS, "cerca", EN_PEPINO)), "Tres sedes,Una sede");
+
 // la capa de OSM obedece a los filtros que puede contestar y calla con los demás
 const INSTALACIONES = [
   { nombre: "Ceramica Peño", municipio: "Talavera de la Reina", sector: "alimentacion" },

@@ -8,7 +8,7 @@ import unittest
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
-from que_se_fabrica.demo import RECURSOS, construir  # noqa: E402
+from que_se_fabrica.demo import RECURSOS, construir, fuentes  # noqa: E402
 from que_se_fabrica.esquema import cargar  # noqa: E402
 
 DOCS = RAIZ / "docs"
@@ -28,7 +28,7 @@ class TestDemo(unittest.TestCase):
 
     def test_datos_js_coincide_con_las_fuentes(self):
         self.assertEqual(len(self.datos["empresas"]), len(self.empresas))
-        construido = construir(cargar(RAIZ / "datos" / "empresas.json"), cargar(RAIZ / "datos" / "osm_industrial.json"))
+        construido = construir(*fuentes())
         self.assertEqual(self.datos, json.loads(json.dumps(construido)), "falta ejecutar scripts/generar_demo.py")
 
     def test_enlaces_de_osm_con_su_tipo(self):
@@ -53,6 +53,19 @@ class TestDemo(unittest.TestCase):
             fichero = DOCS / (ruta.replace(".html", ".md") if ruta == "METODOLOGIA.html" else ruta)
             self.assertTrue(fichero.exists(), ruta)
 
+    def test_cada_foto_existe_y_no_sobra_ninguna(self):
+        pedidas = {f["src"] for e in self.datos["empresas"] for f in e["fotos"]}
+        self.assertGreater(len(pedidas), 25)
+        esperadas = {n for src in pedidas for n in (f"{src}.jpg", f"{src}-p.jpg")}
+        self.assertEqual(esperadas, {p.name for p in (DOCS / "fotos").iterdir()})
+
+    def test_cada_nave_de_osm_tiene_su_contorno(self):
+        tipos = {el["osm_id"]: el["osm_tipo"] for el in self.osm}
+        for e in self.empresas:
+            vias = [s for s in [e] + e["centros"] if tipos.get(s["osm_id"]) == "way"]
+            publicada = next(d for d in self.datos["empresas"] if d["id"] == e["id"])
+            self.assertEqual(len(publicada["contornos"]), len(vias), e["id"])
+
     def test_el_readme_da_las_cifras_actuales(self):
         r = self.datos["resumen"]
         readme = (RAIZ / "README.md").read_text(encoding="utf-8")
@@ -64,7 +77,7 @@ class TestDemo(unittest.TestCase):
     def test_la_metodologia_cita_todas_las_fichas(self):
         doc = (DOCS / "METODOLOGIA.md").read_text(encoding="utf-8")
         filas = [l for l in doc.split("## 6.")[1].splitlines() if l.startswith("| ")][2:]
-        self.assertEqual(len(filas), len(self.empresas))
+        self.assertEqual(sorted(l.split("|")[1].strip() for l in filas), sorted(e["nombre"] for e in self.empresas))
 
     def test_estan_todas_las_fichas(self):
         nombres = {e["nombre"] for e in self.datos["empresas"]}

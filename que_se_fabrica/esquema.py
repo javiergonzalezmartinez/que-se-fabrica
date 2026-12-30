@@ -8,10 +8,11 @@ import re
 from urllib.parse import urlparse
 
 from .geo import en_bbox
+from .productos import DIBUJOS
 from .sectores import BBOX, CONFIANZAS, ESTADOS, POR_ID, PRECISIONES
 
 CAMPOS_OBLIGATORIOS = ("id", "nombre", "sector", "producto", "municipio", "lat", "lon",
-                       "estado", "precision", "confianza", "fuentes")
+                       "estado", "precision", "ubicacion_como", "confianza", "fuentes")
 
 
 def cargar(ruta):
@@ -61,6 +62,16 @@ def validar_empresa(e):
     else:
         if not en_bbox(lat, lon, BBOX):
             fallos.append(f"coordenadas fuera de la comarca: {lat}, {lon}")
+
+    if e.get("en_breve") and e["en_breve"] not in DIBUJOS:
+        fallos.append(f"falta el dibujo de «{e['en_breve']}» en productos.py")
+    if not str(e["ubicacion_como"] or "").strip():
+        fallos.append("ubicacion_como debe decir con qué se ha comprobado el sitio")
+    for c in e.get("centros") or []:
+        if not c.get("nombre") or not c.get("municipio") or c.get("precision") not in PRECISIONES:
+            fallos.append("cada centro necesita nombre, municipio y precisión")
+        elif not en_bbox(c.get("lat", 0), c.get("lon", 0), BBOX):
+            fallos.append(f"centro fuera de la comarca: {c['nombre']}")
 
     if e.get("empleo") is not None:
         if not isinstance(e["empleo"], int) or e["empleo"] <= 0:

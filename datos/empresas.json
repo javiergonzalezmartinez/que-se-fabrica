@@ -3,7 +3,7 @@
   "titulo": "Qué se fabrica cerca de ti",
   "ambito": "Comarca de Talavera de la Reina (Toledo)",
   "descripcion": "Fichas de las industrias de la comarca: qué producen, cuánto emplean y dónde están.",
-  "actualizado": "2026-12-30",
+  "actualizado": "2026-12-31",
   "aviso": "Las cifras de empleo y superficie son las publicadas por cada empresa o por la prensa; no son un censo industrial. Cada ficha indica su fuente y su nivel de confianza."
  },
  "empresas": [
@@ -714,6 +714,280 @@
    "notas": "Bodega de 23.387 m² construidos y capacidad para 4.950.000 litros de tinto de crianza, dentro de un proyecto de viñedo de más de mil hectáreas.",
    "osm_id": null,
    "empleo_alcance": null
+  },
+  {
+   "id": "piscinas-talavera",
+   "nombre": "Piscinas Talavera (PISTAL)",
+   "sector": "otros",
+   "producto": "Piscinas de obra y de hormigón: diseño, fabricación de piezas, construcción, reparación y mantenimiento",
+   "municipio": "Pepino",
+   "poligono": "Pol. Ind. Buenavista, C/ Galicia 21-22",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": null,
+   "estado": "en funcionamiento",
+   "lat": 39.9995,
+   "lon": -4.8189,
+   "precision": "calle",
+   "confianza": "media",
+   "fuentes": [
+    {
+     "titulo": "Piscinas Talavera: fabricación de piscinas y dirección en Pepino",
+     "url": "https://www.piscinastalavera.com.es/fabricacion-piscinas-talavera-reina/",
+     "fecha": null
+    },
+    {
+     "titulo": "Freatia: ficha de Piscinas Talavera (comarca de Talavera)",
+     "url": "https://freatia.com/empresas/piscinas-talavera",
+     "fecha": null
+    }
+   ],
+   "notas": "Fabrica y monta piscinas en toda la comarca; es la empresa que OpenStreetMap recoge como «PISTAL» en el polígono de Buenavista.",
+   "osm_id": null
+  },
+  {
+   "id": "mobicolor",
+   "nombre": "Mobicolor Diseños",
+   "sector": "otros",
+   "producto": "Mobiliario y equipamiento para oficinas y espacios comerciales: mostradores, recepciones, armarios y mobiliario a medida",
+   "municipio": "Pepino",
+   "poligono": "Pol. Ind. Valdefuentes, C/ Pepino 32",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": null,
+   "estado": "en funcionamiento",
+   "lat": 40.0006,
+   "lon": -4.8254,
+   "precision": "poligono",
+   "confianza": "media",
+   "fuentes": [
+    {
+     "titulo": "Mobicolor: producción de mobiliario y equipamiento para oficinas",
+     "url": "https://mobicolor.es/",
+     "fecha": null
+    },
+    {
+     "titulo": "Instituto de Promoción Económica de Talavera: ficha de Mobicolor Diseños",
+     "url": "https://ipetalavera.es/directorio-empresas/",
+     "fecha": null
+    }
+   ],
+   "notas": "Aparece en el directorio del Instituto de Promoción Económica de Talavera como «fábrica de objetos diversos de madera» en el polígono Valdefuentes.",
+   "osm_id": null
+  },
+  {
+   "id": "frupesa",
+   "nombre": "Frupesa (cantera de Montearagón)",
+   "sector": "ceramica",
+   "producto": "Áridos silíceos de cantera propia, hormigones y prefabricados: bordillos, piezas especiales y dovelas",
+   "municipio": "Montearagón",
+   "poligono": null,
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": 1979,
+   "estado": "en funcionamiento",
+   "lat": 39.9457,
+   "lon": -4.6238,
+   "precision": "exacta",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Frupesa: quiénes somos (1979, áridos, hormigones y prefabricados)",
+     "url": "https://www.frupesa.com/quienes-somos",
+     "fecha": null
+    },
+    {
+     "titulo": "Frupesa: áridos silíceos de canteras propias",
+     "url": "https://www.frupesa.com/aridos",
+     "fecha": null
+    }
+   ],
+   "notas": "Nació en 1979 extrayendo áridos. El marcador es la cantera de Montearagón que recoge OpenStreetMap; la empresa tiene además fábrica de hormigones y prefabricados en el mismo término.",
+   "osm_id": 614580169
+  },
+  {
+   "id": "coop-nuestra-senora-de-ronda",
+   "nombre": "Cooperativa Nuestra Señora de Ronda",
+   "sector": "agroindustria",
+   "producto": "Almazara: aceite de oliva virgen extra de socios de El Carpio de Tajo",
+   "municipio": "El Carpio de Tajo",
+   "poligono": "C/ Aviación 39",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": 1988,
+   "estado": "en funcionamiento",
+   "lat": 39.8848,
+   "lon": -4.4555,
+   "precision": "calle",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Grupo Vidabol: nuestras almazaras (Nuestra Señora de Ronda)",
+     "url": "https://grupovidabol.es/nuestras-almarazas/",
+     "fecha": null
+    },
+    {
+     "titulo": "elDiario.es: tres cooperativas de Toledo se integran en Vidabol (2025)",
+     "url": "https://www.eldiario.es/castilla-la-mancha/agroalimentaria/tres-cooperativas-toledo-integran-vidabol-situan-grupos-principales-aceite-oliva-regionales_1_12340434.html",
+     "fecha": "2025-05-29"
+    },
+    {
+     "titulo": "Informa D&B: Cooperativa Nuestra Señora de Ronda (constituida en 1988)",
+     "url": "https://www.informa.es/directorio-empresas/Empresa_COOPERATIVA-NUESTRA-SENORA-RONDA.html",
+     "fecha": null
+    }
+   ],
+   "notas": "Almazara cooperativa del pueblo, integrada desde 2025 en el grupo oleícola Vidabol junto a otras dos cooperativas toledanas.",
+   "osm_id": null
+  },
+  {
+   "id": "coop-santa-cruz-de-la-jara",
+   "nombre": "Cooperativa Santa Cruz de la Jara",
+   "sector": "agroindustria",
+   "producto": "Almazara de aceite de oliva virgen extra acogida a la D.O. Montes de Toledo",
+   "municipio": "La Pueblanueva",
+   "poligono": "C/ Onofre 14",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": null,
+   "estado": "en funcionamiento",
+   "lat": 39.9144,
+   "lon": -4.6789,
+   "precision": "calle",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "D.O. Montes de Toledo: Coop. Santa Cruz de la Jara",
+     "url": "https://www.domontesdetoledo.com/ch/coop-sta-cruz-de-la-jara/",
+     "fecha": null
+    },
+    {
+     "titulo": "Ayuntamiento de La Pueblanueva: cooperativas del municipio",
+     "url": "https://www.aytopueblanueva.com/nuestro-pueblo/empresas/cooperativas/",
+     "fecha": null
+    }
+   ],
+   "notas": "El ayuntamiento la describe como «almazara de aceite perteneciente a la D.O. Montes de Toledo».",
+   "osm_id": null
+  },
+  {
+   "id": "piensos-cosad",
+   "nombre": "Piensos Cosad",
+   "sector": "agroindustria",
+   "producto": "Piensos compuestos para ganado, con dietas por edad y genética y control de calidad propio",
+   "municipio": "La Pueblanueva",
+   "poligono": "Ctra. de Talavera de la Reina, km 1,4",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": null,
+   "estado": "en funcionamiento",
+   "lat": 39.916,
+   "lon": -4.6952,
+   "precision": "aproximada",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Piensos Cosad: quién somos",
+     "url": "https://www.piensoscosad.com/quien-somos/",
+     "fecha": null
+    },
+    {
+     "titulo": "Piensos Cosad: contacto y dirección (Ctra. de Talavera km 1,4)",
+     "url": "https://www.piensoscosad.com/contacto/",
+     "fecha": null
+    },
+    {
+     "titulo": "Ayuntamiento de La Pueblanueva: empresas y cooperativas",
+     "url": "https://www.aytopueblanueva.com/nuestro-pueblo/empresas/cooperativas/",
+     "fecha": null
+    }
+   ],
+   "notas": "El marcador es aproximado: señala la entrada del pueblo por la carretera que la empresa indica en su dirección, no la puerta de la fábrica.",
+   "osm_id": null
+  },
+  {
+   "id": "jisap-la-pueblanueva",
+   "nombre": "Jisap (fábrica de pienso de La Pueblanueva)",
+   "sector": "agroindustria",
+   "producto": "Fábrica de pienso para porcino del grupo Jisap, integrada en su división de alimentación animal",
+   "municipio": "La Pueblanueva",
+   "poligono": "Ctra. de Malpica, km 1,5",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": null,
+   "desde": 2016,
+   "estado": "en funcionamiento",
+   "lat": 39.913,
+   "lon": -4.6614,
+   "precision": "aproximada",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Jisap: adquisición de una nueva fábrica de pienso en La Pueblanueva (2016)",
+     "url": "https://jisap.com/jisap-adquiere-una-nueva-fabrica-de-pienso-en-toledo/",
+     "fecha": "2016-07-22"
+    },
+    {
+     "titulo": "Ayuntamiento de La Pueblanueva: empresas del municipio",
+     "url": "https://www.aytopueblanueva.com/nuestro-pueblo/empresas/cooperativas/",
+     "fecha": null
+    }
+   ],
+   "notas": "El grupo Jisap (porcino, con sede en Murcia) compró esta fábrica en julio de 2016. Marcador aproximado sobre la carretera que indica la dirección.",
+   "osm_id": null
+  },
+  {
+   "id": "agua-valtorre",
+   "nombre": "Agua Valtorre",
+   "sector": "bebidas",
+   "producto": "Agua mineral natural embotellada en varios formatos, con manantial propio",
+   "municipio": "Belvís de la Jara",
+   "poligono": "Finca La Torre",
+   "empleo": null,
+   "empleo_nota": null,
+   "empleo_anio": null,
+   "empleo_alcance": null,
+   "superficie_m2": 20000,
+   "desde": null,
+   "estado": "en funcionamiento",
+   "lat": 39.7346,
+   "lon": -4.9382,
+   "precision": "exacta",
+   "confianza": "alta",
+   "fuentes": [
+    {
+     "titulo": "Valtorre: nuestra fábrica (finca La Torre, 114 ha y 20.000 m² construidos)",
+     "url": "https://valtorre.es/nuestra-empresa/",
+     "fecha": null
+    },
+    {
+     "titulo": "Valtorre: el manantial y el agua mineral",
+     "url": "https://valtorre.es/agua-mineral/",
+     "fecha": null
+    }
+   ],
+   "notas": "Manantial en la serranía toledana; la planta ocupa 20.000 m² construidos dentro de una finca de 114 hectáreas y fue pionera en el uso de PET.",
+   "osm_id": 1238305909
   }
  ]
 }

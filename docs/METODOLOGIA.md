@@ -85,5 +85,13 @@ Ninguna de las dos cifras es el empleo industrial de la comarca: solo suma lo qu
 | Agua Doy | aguadoy.com · Importaco · Alimarket |
 | Comagra Food Ingredients | comagra.es |
 | Bodegas Osborne | Ingeser · Cinco Días (2002) |
+| Piscinas Talavera (PISTAL) | piscinastalavera.com.es · Freatia |
+| Mobicolor Diseños | mobicolor.es · Instituto de Promoción Económica de Talavera |
+| Frupesa | frupesa.com |
+| Coop. Nuestra Señora de Ronda | Grupo Vidabol · elDiario.es (2025) · Informa |
+| Coop. Santa Cruz de la Jara | D.O. Montes de Toledo · Ayuntamiento de La Pueblanueva |
+| Piensos Cosad | piensoscosad.com · Ayuntamiento de La Pueblanueva |
+| Jisap (La Pueblanueva) | jisap.com (2016) · Ayuntamiento de La Pueblanueva |
+| Agua Valtorre | valtorre.es |
 
 Los datos geográficos de base son de OpenStreetMap, © colaboradores de OpenStreetMap, bajo ODbL 1.0. La geocodificación de direcciones se hizo con Nominatim, respetando su política de uso (una petición por segundo y agente identificado).

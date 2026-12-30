@@ -1,0 +1,1482 @@
+{
+ "fuente": "OpenStreetMap via Overpass API",
+ "licencia": "ODbL 1.0 (c) colaboradores de OpenStreetMap",
+ "endpoint": "https://overpass-api.de/api/interpreter",
+ "bbox": [
+  39.6,
+  -5.2,
+  40.3,
+  -4.45
+ ],
+ "consulta": "[out:json][timeout:120];\n(\n  nwr[\"man_made\"=\"works\"](39.6,-5.2,40.3,-4.45);\n  nwr[\"landuse\"=\"industrial\"][\"name\"](39.6,-5.2,40.3,-4.45);\n  nwr[\"building\"=\"industrial\"][\"name\"](39.6,-5.2,40.3,-4.45);\n  nwr[\"power\"=\"plant\"](39.6,-5.2,40.3,-4.45);\n  nwr[\"industrial\"](39.6,-5.2,40.3,-4.45);\n  nwr[\"landuse\"=\"quarry\"][\"name\"](39.6,-5.2,40.3,-4.45);\n);\nout geom tags;",
+ "descargado": "2026-12-30",
+ "elementos": [
+  {
+   "osm_tipo": "way",
+   "osm_id": 67302214,
+   "nombre": "Polígono Industrial Torrehierro",
+   "tipo": "poligono",
+   "lat": 39.958079,
+   "lon": -4.931231,
+   "superficie_m2": 1876653.1,
+   "etiquetas": {
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/67302214",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 614182975,
+   "nombre": "Planta fotovoltaica del Carpio de Tajo",
+   "tipo": "central",
+   "lat": 39.851603,
+   "lon": -4.503281,
+   "superficie_m2": 808349.8,
+   "etiquetas": {
+    "operator": "Naturgy",
+    "plant:source": "solar",
+    "power": "plant"
+   },
+   "url": "https://www.openstreetmap.org/way/614182975",
+   "municipio": "El Carpio de Tajo"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 295172459,
+   "nombre": "Polígono Industrial Valle del Tajo",
+   "tipo": "poligono",
+   "lat": 39.946586,
+   "lon": -4.61965,
+   "superficie_m2": 710777.4,
+   "etiquetas": {
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/295172459",
+   "municipio": "Montearagón"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1426167163,
+   "nombre": "Planta Solar Pepino 20",
+   "tipo": "central",
+   "lat": 39.991123,
+   "lon": -4.785299,
+   "superficie_m2": 394452.8,
+   "etiquetas": {
+    "plant:source": "solar",
+    "power": "plant"
+   },
+   "url": "https://www.openstreetmap.org/way/1426167163",
+   "municipio": "Pepino"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 614580169,
+   "nombre": "Frupesa",
+   "tipo": "cantera",
+   "lat": 39.945711,
+   "lon": -4.623769,
+   "superficie_m2": 286859.2,
+   "etiquetas": {
+    "landuse": "quarry"
+   },
+   "url": "https://www.openstreetmap.org/way/614580169",
+   "municipio": "Montearagón"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1583720133,
+   "nombre": "PFV Pepino 1",
+   "tipo": "central",
+   "lat": 39.977834,
+   "lon": -4.867916,
+   "superficie_m2": 261443.0,
+   "etiquetas": {
+    "plant:source": "solar",
+    "power": "plant"
+   },
+   "url": "https://www.openstreetmap.org/way/1583720133",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1295829347,
+   "nombre": "Sector 7 - P.I. Soto de Cazalegas",
+   "tipo": "poligono",
+   "lat": 39.976519,
+   "lon": -4.741551,
+   "superficie_m2": 251879.5,
+   "etiquetas": {
+    "description": "Polígono Sector VII",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1295829347",
+   "municipio": "Cazalegas"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 636987005,
+   "nombre": "Sector 6 - P.I. Soto de Cazalegas",
+   "tipo": "poligono",
+   "lat": 39.97915,
+   "lon": -4.745714,
+   "superficie_m2": 234607.7,
+   "etiquetas": {
+    "description": "Polígono Sector VI",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/636987005",
+   "municipio": "Cazalegas"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1209886031,
+   "nombre": "Planta Solar FV3 Calera y Chozas I",
+   "tipo": "central",
+   "lat": 40.013834,
+   "lon": -4.804942,
+   "superficie_m2": 225658.0,
+   "etiquetas": {
+    "operator": "Solaria",
+    "plant:source": "solar",
+    "power": "plant"
+   },
+   "url": "https://www.openstreetmap.org/way/1209886031",
+   "municipio": "Pepino"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 611758290,
+   "nombre": "Polígono Industrial Tafasa",
+   "tipo": "poligono",
+   "lat": 39.954924,
+   "lon": -4.868976,
+   "superficie_m2": 214568.4,
+   "etiquetas": {
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/611758290",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 668566396,
+   "nombre": "Áridos La Viña",
+   "tipo": "cantera",
+   "lat": 39.941661,
+   "lon": -4.843022,
+   "superficie_m2": 205833.3,
+   "etiquetas": {
+    "addr:city": "Talavera de la Reina",
+    "addr:street": "Camino de las Herencias",
+    "landuse": "quarry",
+    "operator": "Áridos La Viña, S.L."
+   },
+   "url": "https://www.openstreetmap.org/way/668566396",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1583720134,
+   "nombre": "PFV Pepino 2",
+   "tipo": "central",
+   "lat": 39.978336,
+   "lon": -4.860631,
+   "superficie_m2": 177290.8,
+   "etiquetas": {
+    "plant:source": "solar",
+    "power": "plant"
+   },
+   "url": "https://www.openstreetmap.org/way/1583720134",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1295829348,
+   "nombre": "Sector 8 - P.I. Soto de Cazalegas",
+   "tipo": "poligono",
+   "lat": 39.979369,
+   "lon": -4.738744,
+   "superficie_m2": 152496.0,
+   "etiquetas": {
+    "description": "Polígono Sector VIII",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1295829348",
+   "municipio": "Cazalegas"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 655115153,
+   "nombre": "Polígono Industrial La Floresta",
+   "tipo": "poligono",
+   "lat": 39.959621,
+   "lon": -4.848029,
+   "superficie_m2": 132127.3,
+   "etiquetas": {
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/655115153",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 654260983,
+   "nombre": "Sector 11 Talauto - P.I. Soto de Cazalegas",
+   "tipo": "poligono",
+   "lat": 39.980957,
+   "lon": -4.726448,
+   "superficie_m2": 129860.3,
+   "etiquetas": {
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/654260983",
+   "municipio": "Cazalegas"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 654260970,
+   "nombre": "Área Industrial Mercado Nacional de Ganado",
+   "tipo": "poligono",
+   "lat": 39.954719,
+   "lon": -4.92542,
+   "superficie_m2": 125487.7,
+   "etiquetas": {
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/654260970",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1295829345,
+   "nombre": "Sector 1B - P.I. Soto de Cazalegas",
+   "tipo": "poligono",
+   "lat": 39.97416,
+   "lon": -4.756289,
+   "superficie_m2": 115390.4,
+   "etiquetas": {
+    "description": "Polígono Sector I-B",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1295829345",
+   "municipio": "Cazalegas"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1144965708,
+   "nombre": "Sector 5 - P.I. Soto de Cazalegas",
+   "tipo": "poligono",
+   "lat": 39.979944,
+   "lon": -4.756299,
+   "superficie_m2": 106615.9,
+   "etiquetas": {
+    "description": "Polígono Sector V",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1144965708",
+   "municipio": "Cazalegas"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1295829346,
+   "nombre": "Sector 2 Habiemca - P.I. Soto de Cazalegas",
+   "tipo": "poligono",
+   "lat": 39.974884,
+   "lon": -4.753439,
+   "superficie_m2": 98822.1,
+   "etiquetas": {
+    "description": "Polígono Sector II",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1295829346",
+   "municipio": "Cazalegas"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1135391478,
+   "nombre": "Ampuero Grupo Industrial 10",
+   "tipo": "poligono",
+   "lat": 39.944335,
+   "lon": -4.585463,
+   "superficie_m2": 96094.1,
+   "etiquetas": {
+    "industrial": "factory",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1135391478",
+   "municipio": "Cebolla"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 668566363,
+   "nombre": "Cándido Zamora S.A.",
+   "tipo": "poligono",
+   "lat": 39.947636,
+   "lon": -4.830192,
+   "superficie_m2": 78490.3,
+   "etiquetas": {
+    "industrial": "distributor",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/668566363",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1426167164,
+   "nombre": "Planta Solar Pepino 20",
+   "tipo": "central",
+   "lat": 39.988097,
+   "lon": -4.78945,
+   "superficie_m2": 74370.1,
+   "etiquetas": {
+    "plant:source": "solar",
+    "power": "plant"
+   },
+   "url": "https://www.openstreetmap.org/way/1426167164",
+   "municipio": "Pepino"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 654260972,
+   "nombre": "Polígono Industrial El Ramplón",
+   "tipo": "poligono",
+   "lat": 39.951499,
+   "lon": -4.851944,
+   "superficie_m2": 68727.0,
+   "etiquetas": {
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/654260972",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 654260981,
+   "nombre": "Sector 3 - P.I. Soto de Cazalegas",
+   "tipo": "poligono",
+   "lat": 39.98613,
+   "lon": -4.733712,
+   "superficie_m2": 61992.6,
+   "etiquetas": {
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/654260981",
+   "municipio": "Cazalegas"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 614843783,
+   "nombre": "Mármoles Toledano, S.L",
+   "tipo": "cantera",
+   "lat": 40.077787,
+   "lon": -4.928387,
+   "superficie_m2": 58646.1,
+   "etiquetas": {
+    "landuse": "quarry"
+   },
+   "url": "https://www.openstreetmap.org/way/614843783",
+   "municipio": "Montesclaros"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 654260976,
+   "nombre": "Sector 4A - Parque Comercial Cazalegas",
+   "tipo": "poligono",
+   "lat": 39.994848,
+   "lon": -4.688106,
+   "superficie_m2": 55286.7,
+   "etiquetas": {
+    "addr:city": "Cazalegas",
+    "description": "Polígono Sector IV-A",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/654260976",
+   "municipio": "Cazalegas"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 645765517,
+   "nombre": "Reymat",
+   "tipo": "fabrica",
+   "lat": 39.954639,
+   "lon": -4.813004,
+   "superficie_m2": 54754.7,
+   "etiquetas": {
+    "industrial": "factory",
+    "landuse": "industrial",
+    "man_made": "works",
+    "product": "bricks"
+   },
+   "url": "https://www.openstreetmap.org/way/645765517",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1551169367,
+   "nombre": "CTRU Talavera de la Reina",
+   "tipo": "poligono",
+   "lat": 39.995079,
+   "lon": -4.648527,
+   "superficie_m2": 54293.6,
+   "etiquetas": {
+    "industrial": "recycling",
+    "landuse": "industrial",
+    "operator": "Gestión Medioambiental de Toledo, S.A."
+   },
+   "url": "https://www.openstreetmap.org/way/1551169367",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1428224911,
+   "nombre": "Cándido Zamora S.A.",
+   "tipo": "poligono",
+   "lat": 39.945631,
+   "lon": -4.827136,
+   "superficie_m2": 53168.8,
+   "etiquetas": {
+    "industrial": "factory",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1428224911",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 610251638,
+   "nombre": "Comagra de Congelación",
+   "tipo": "poligono",
+   "lat": 39.917661,
+   "lon": -4.924427,
+   "superficie_m2": 50478.8,
+   "etiquetas": {
+    "addr:city": "Alberche del Caudillo",
+    "addr:street": "Carretera de Calera y Chozas",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/610251638",
+   "municipio": "Calera y Chozas"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1058633670,
+   "nombre": "Agua Doy",
+   "tipo": "poligono",
+   "lat": 39.88935,
+   "lon": -5.004619,
+   "superficie_m2": 39821.6,
+   "etiquetas": {
+    "addr:city": "Calera y Chozas",
+    "addr:street": "Camino del Jusío",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1058633670",
+   "municipio": "Calera y Chozas"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1426462722,
+   "nombre": "Grúas, Desguaces y Servicios Jarama, S.L.",
+   "tipo": "poligono",
+   "lat": 39.959883,
+   "lon": -4.880899,
+   "superficie_m2": 38929.8,
+   "etiquetas": {
+    "industrial": "scrap_yard",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1426462722",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 668566356,
+   "nombre": "Industrias Segóvia",
+   "tipo": "poligono",
+   "lat": 39.94322,
+   "lon": -4.833183,
+   "superficie_m2": 37411.7,
+   "etiquetas": {
+    "industrial": "distributor",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/668566356",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 613486124,
+   "nombre": "Terrazos Talavera",
+   "tipo": "poligono",
+   "lat": 40.009713,
+   "lon": -4.818986,
+   "superficie_m2": 35439.2,
+   "etiquetas": {
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/613486124",
+   "municipio": "Pepino"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1238305909,
+   "nombre": "Agua Valtorre",
+   "tipo": "poligono",
+   "lat": 39.73464,
+   "lon": -4.938247,
+   "superficie_m2": 35003.8,
+   "etiquetas": {
+    "description": "Embotelladora de agua Valtorre",
+    "industrial": "water",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1238305909",
+   "municipio": "Belvís de la Jara"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 610398419,
+   "nombre": "Ceramica Peño",
+   "tipo": "poligono",
+   "lat": 39.977537,
+   "lon": -4.840248,
+   "superficie_m2": 26737.0,
+   "etiquetas": {
+    "addr:city": "Talavera de la Reina",
+    "addr:street": "Carretera CM-4132",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/610398419",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1280002288,
+   "nombre": "SCHÜTZ Cazalegas",
+   "tipo": "fabrica",
+   "lat": 39.979371,
+   "lon": -4.745763,
+   "superficie_m2": 26611.5,
+   "etiquetas": {
+    "addr:city": "Cazalegas",
+    "addr:street": "Calle Mercurio",
+    "man_made": "works",
+    "operator": "SCHÜTZ",
+    "product": "packaging"
+   },
+   "url": "https://www.openstreetmap.org/way/1280002288",
+   "municipio": "Cazalegas"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1341755893,
+   "nombre": "Nuevos cultivos",
+   "tipo": "poligono",
+   "lat": 39.978916,
+   "lon": -4.748182,
+   "superficie_m2": 25186.0,
+   "etiquetas": {
+    "industrial": "agriculture",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1341755893",
+   "municipio": "Cazalegas"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 390698855,
+   "nombre": "Polígono Industrial Carrera de Caballos",
+   "tipo": "poligono",
+   "lat": 39.67374,
+   "lon": -4.647277,
+   "superficie_m2": 24610.8,
+   "etiquetas": {
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/390698855",
+   "municipio": "Los Navalucillos"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 367059165,
+   "nombre": "Planta Embotelladora de Agua Mineral",
+   "tipo": "fabrica",
+   "lat": 39.881169,
+   "lon": -5.099947,
+   "superficie_m2": 19479.2,
+   "etiquetas": {
+    "building": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/367059165",
+   "municipio": "Calera y Chozas"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 577064545,
+   "nombre": "Schreiber Foods",
+   "tipo": "fabrica",
+   "lat": 39.954814,
+   "lon": -4.924646,
+   "superficie_m2": 18936.4,
+   "etiquetas": {
+    "building": "industrial",
+    "man_made": "works",
+    "product": "yogurt"
+   },
+   "url": "https://www.openstreetmap.org/way/577064545",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 343461118,
+   "nombre": "Bodegas Osborne",
+   "tipo": "fabrica",
+   "lat": 39.874528,
+   "lon": -4.653907,
+   "superficie_m2": 17201.9,
+   "etiquetas": {
+    "building": "yes",
+    "man_made": "works"
+   },
+   "url": "https://www.openstreetmap.org/way/343461118",
+   "municipio": "Malpica de Tajo"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 612395607,
+   "nombre": "Casty",
+   "tipo": "poligono",
+   "lat": 39.931351,
+   "lon": -4.888532,
+   "superficie_m2": 16265.9,
+   "etiquetas": {
+    "industrial": "factory",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/612395607",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1267230631,
+   "nombre": "Antigua cantera de piedra",
+   "tipo": "cantera",
+   "lat": 39.922755,
+   "lon": -5.169786,
+   "superficie_m2": 14832.9,
+   "etiquetas": {
+    "landuse": "quarry"
+   },
+   "url": "https://www.openstreetmap.org/way/1267230631",
+   "municipio": "Oropesa"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 613527833,
+   "nombre": "Casty",
+   "tipo": "poligono",
+   "lat": 39.993585,
+   "lon": -4.795447,
+   "superficie_m2": 14455.0,
+   "etiquetas": {
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/613527833",
+   "municipio": "Pepino"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 612393883,
+   "nombre": "Piensos Robledo",
+   "tipo": "poligono",
+   "lat": 39.959168,
+   "lon": -4.892909,
+   "superficie_m2": 14454.5,
+   "etiquetas": {
+    "industrial": "factory",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/612393883",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1262669131,
+   "nombre": "Antigua cantera de piedra",
+   "tipo": "cantera",
+   "lat": 39.924342,
+   "lon": -5.164216,
+   "superficie_m2": 13762.5,
+   "etiquetas": {
+    "landuse": "quarry"
+   },
+   "url": "https://www.openstreetmap.org/way/1262669131",
+   "municipio": "Oropesa"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1426462690,
+   "nombre": "Cajisa",
+   "tipo": "fabrica",
+   "lat": 39.95797,
+   "lon": -4.882502,
+   "superficie_m2": 12136.9,
+   "etiquetas": {
+    "man_made": "works"
+   },
+   "url": "https://www.openstreetmap.org/way/1426462690",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 645765572,
+   "nombre": "Servicios Generales de Talavera de la Reina",
+   "tipo": "poligono",
+   "lat": 39.95584,
+   "lon": -4.815431,
+   "superficie_m2": 10665.2,
+   "etiquetas": {
+    "industrial": "depot",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/645765572",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1172180622,
+   "nombre": "Sealsa Interurbanos",
+   "tipo": "poligono",
+   "lat": 39.942931,
+   "lon": -4.826093,
+   "superficie_m2": 9617.4,
+   "etiquetas": {
+    "industrial": "depot",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1172180622",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 655194803,
+   "nombre": "Cash Godoy",
+   "tipo": "poligono",
+   "lat": 39.970336,
+   "lon": -4.814635,
+   "superficie_m2": 9412.0,
+   "etiquetas": {
+    "industrial": "distributor",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/655194803",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1558510363,
+   "nombre": "PISTAL",
+   "tipo": "poligono",
+   "lat": 39.942255,
+   "lon": -4.825652,
+   "superficie_m2": 8869.1,
+   "etiquetas": {
+    "industrial": "factory",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1558510363",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1596685348,
+   "nombre": "Oviganic Ibérica",
+   "tipo": "fabrica",
+   "lat": 39.961439,
+   "lon": -4.927975,
+   "superficie_m2": 8470.1,
+   "etiquetas": {
+    "addr:city": "Talavera de la Reina",
+    "addr:street": "Calle Marconi",
+    "man_made": "works",
+    "operator": "Oviganic Ibérica, S.L."
+   },
+   "url": "https://www.openstreetmap.org/way/1596685348",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 648459475,
+   "nombre": "Dirección General de Carreteras de Toledo",
+   "tipo": "poligono",
+   "lat": 39.96863,
+   "lon": -4.8317,
+   "superficie_m2": 8279.0,
+   "etiquetas": {
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/648459475",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 906768491,
+   "nombre": "factoria Moeve",
+   "tipo": "poligono",
+   "lat": 39.917051,
+   "lon": -4.548036,
+   "superficie_m2": 8136.7,
+   "etiquetas": {
+    "industrial": "depot",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/906768491",
+   "municipio": "Cebolla"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1550546170,
+   "nombre": "Fábrica de Muebles Tomás Muñoz",
+   "tipo": "poligono",
+   "lat": 39.956819,
+   "lon": -4.81348,
+   "superficie_m2": 7526.4,
+   "etiquetas": {
+    "industrial": "factory",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1550546170",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 640415022,
+   "nombre": "Pavimentos Moro",
+   "tipo": "poligono",
+   "lat": 39.956705,
+   "lon": -4.838353,
+   "superficie_m2": 7399.0,
+   "etiquetas": {
+    "industrial": "brickyard",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/640415022",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1280002292,
+   "nombre": "Pistake",
+   "tipo": "fabrica",
+   "lat": 39.9786,
+   "lon": -4.745004,
+   "superficie_m2": 6995.5,
+   "etiquetas": {
+    "addr:city": "Cazalegas",
+    "addr:street": "Calle Plutón",
+    "man_made": "works",
+    "operator": "Pistake",
+    "product": "pistachio"
+   },
+   "url": "https://www.openstreetmap.org/way/1280002292",
+   "municipio": "Cazalegas"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1144965707,
+   "nombre": "Sector 1A - P.I. Soto de Cazalegas",
+   "tipo": "poligono",
+   "lat": 39.976262,
+   "lon": -4.758319,
+   "superficie_m2": 6964.6,
+   "etiquetas": {
+    "description": "Polígono Sector I-A",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1144965707",
+   "municipio": "Cazalegas"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 190593923,
+   "nombre": "Central hidroeléctrica de Azután",
+   "tipo": "central",
+   "lat": 39.778592,
+   "lon": -5.088389,
+   "superficie_m2": 6566.7,
+   "etiquetas": {
+    "operator": "Ibedrola",
+    "plant:source": "hydro",
+    "power": "plant"
+   },
+   "url": "https://www.openstreetmap.org/way/190593923",
+   "municipio": "Alcolea de Tajo"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 845399580,
+   "nombre": "Almacén de Materiales Ramos S.L.",
+   "tipo": "poligono",
+   "lat": 40.208365,
+   "lon": -5.077142,
+   "superficie_m2": 5923.0,
+   "etiquetas": {
+    "addr:city": "Arenas de San Pedro",
+    "addr:street": "Avenida de la Constitución",
+    "industrial": "warehouse",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/845399580",
+   "municipio": "Arenas de San Pedro"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 616894082,
+   "nombre": "Central hidroeléctrica de Castrejón",
+   "tipo": "central",
+   "lat": 39.852528,
+   "lon": -4.474267,
+   "superficie_m2": 5399.3,
+   "etiquetas": {
+    "plant:source": "hydro",
+    "power": "plant"
+   },
+   "url": "https://www.openstreetmap.org/way/616894082",
+   "municipio": "El Carpio de Tajo"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 610398427,
+   "nombre": "Azulejos Indigar",
+   "tipo": "poligono",
+   "lat": 39.977404,
+   "lon": -4.838401,
+   "superficie_m2": 4966.9,
+   "etiquetas": {
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/610398427",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 645765526,
+   "nombre": "Depósito Municipal Vehículos de Talavera de la Reina",
+   "tipo": "poligono",
+   "lat": 39.957853,
+   "lon": -4.812519,
+   "superficie_m2": 4782.5,
+   "etiquetas": {
+    "industrial": "depot",
+    "landuse": "industrial",
+    "operator": "Policia Local"
+   },
+   "url": "https://www.openstreetmap.org/way/645765526",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1117934265,
+   "nombre": "Cooperativa San Sebastián",
+   "tipo": "poligono",
+   "lat": 39.76309,
+   "lon": -4.716144,
+   "superficie_m2": 4658.4,
+   "etiquetas": {
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1117934265",
+   "municipio": "Santa Ana de Pusa"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 390698848,
+   "nombre": "Cooperativa del Campo La Hontanilla",
+   "tipo": "poligono",
+   "lat": 39.671671,
+   "lon": -4.646138,
+   "superficie_m2": 4523.4,
+   "etiquetas": {
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/390698848",
+   "municipio": "Los Navalucillos"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 390698816,
+   "nombre": "Nuestra Señora de las Saleras Cooperativa",
+   "tipo": "poligono",
+   "lat": 39.668672,
+   "lon": -4.64371,
+   "superficie_m2": 4422.3,
+   "etiquetas": {
+    "addr:city": "Los Navalucillos",
+    "addr:street": "Plaza Cerrillo",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/390698816",
+   "municipio": "Los Navalucillos"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1426178236,
+   "nombre": "Ebora materiales de construcción",
+   "tipo": "poligono",
+   "lat": 39.990717,
+   "lon": -4.794723,
+   "superficie_m2": 3664.8,
+   "etiquetas": {
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1426178236",
+   "municipio": "Pepino"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1385453475,
+   "nombre": "Sondeos Tejedor",
+   "tipo": "poligono",
+   "lat": 39.995838,
+   "lon": -4.66672,
+   "superficie_m2": 3413.5,
+   "etiquetas": {
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1385453475",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1172180634,
+   "nombre": "Antonio de María S.A.",
+   "tipo": "fabrica",
+   "lat": 39.9385,
+   "lon": -4.825797,
+   "superficie_m2": 3388.6,
+   "etiquetas": {
+    "building": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1172180634",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 390611215,
+   "nombre": "La Ollivarera Cooperativa",
+   "tipo": "poligono",
+   "lat": 39.654399,
+   "lon": -4.781852,
+   "superficie_m2": 2502.9,
+   "etiquetas": {
+    "addr:city": "Espinoso del Rey",
+    "addr:street": "Avenida de Castilla-La Mancha",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/390611215",
+   "municipio": "Espinoso del Rey"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 469563601,
+   "nombre": "CTR Ávila Sur",
+   "tipo": "fabrica",
+   "lat": 40.128701,
+   "lon": -5.136647,
+   "superficie_m2": 2334.7,
+   "etiquetas": {
+    "building": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/469563601",
+   "municipio": "Arenas de San Pedro"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 615885988,
+   "nombre": "Central Hidroeléctrica de Talavera",
+   "tipo": "central",
+   "lat": 39.94719,
+   "lon": -4.845865,
+   "superficie_m2": 2028.9,
+   "etiquetas": {
+    "plant:source": "hydro",
+    "power": "plant"
+   },
+   "url": "https://www.openstreetmap.org/way/615885988",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1558553788,
+   "nombre": "Central Hidroeléctrica de Palomarejos",
+   "tipo": "central",
+   "lat": 39.952112,
+   "lon": -4.803441,
+   "superficie_m2": 1614.2,
+   "etiquetas": {
+    "addr:city": "Talavera de la Reina",
+    "operator": "Iberdrola",
+    "plant:source": "hydro",
+    "power": "plant"
+   },
+   "url": "https://www.openstreetmap.org/way/1558553788",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 577064540,
+   "nombre": "Schreiber Foods",
+   "tipo": "fabrica",
+   "lat": 39.954855,
+   "lon": -4.926745,
+   "superficie_m2": 1477.6,
+   "etiquetas": {
+    "building": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/577064540",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 295172458,
+   "nombre": "Cooperativa Miguel Arcángel",
+   "tipo": "fabrica",
+   "lat": 39.961721,
+   "lon": -4.64788,
+   "superficie_m2": 1424.7,
+   "etiquetas": {
+    "building": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/295172458",
+   "municipio": "Montearagón"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1382432253,
+   "nombre": "Estación Starlink Santa Olalla",
+   "tipo": "poligono",
+   "lat": 40.025395,
+   "lon": -4.467536,
+   "superficie_m2": 1422.9,
+   "etiquetas": {
+    "industrial": "communication",
+    "landuse": "industrial",
+    "man_made": "antenna",
+    "operator": "Starlink"
+   },
+   "url": "https://www.openstreetmap.org/way/1382432253",
+   "municipio": "Santa Olalla"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 297163683,
+   "nombre": "Cooperativa P.A.C.A.",
+   "tipo": "fabrica",
+   "lat": 40.268935,
+   "lon": -5.081924,
+   "superficie_m2": 1399.8,
+   "etiquetas": {
+    "building": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/297163683",
+   "municipio": "El Arenal"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 293802471,
+   "nombre": "Cooperativa Vitivinívola Santísimo Cristo del Consuelo",
+   "tipo": "fabrica",
+   "lat": 39.981295,
+   "lon": -4.570107,
+   "superficie_m2": 1130.6,
+   "etiquetas": {
+    "building": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/293802471",
+   "municipio": "Los Cerralbos"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 607766572,
+   "nombre": "Punto Limpio",
+   "tipo": "poligono",
+   "lat": 39.964881,
+   "lon": -4.799089,
+   "superficie_m2": 1076.1,
+   "etiquetas": {
+    "addr:city": "Talavera de la Reina",
+    "addr:street": "Carretera de Madrid",
+    "landuse": "industrial",
+    "operator": "Ayuntamiento de Talavera de la Reina"
+   },
+   "url": "https://www.openstreetmap.org/way/607766572",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 244968702,
+   "nombre": "Materiales El Castrejón",
+   "tipo": "fabrica",
+   "lat": 39.626235,
+   "lon": -5.119802,
+   "superficie_m2": 1049.9,
+   "etiquetas": {
+    "building": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/244968702",
+   "municipio": "Aldeanueva de San Bartolomé"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 676276921,
+   "nombre": "Cooperativa San Isidro Labrador",
+   "tipo": "poligono",
+   "lat": 39.958368,
+   "lon": -4.701461,
+   "superficie_m2": 851.5,
+   "etiquetas": {
+    "addr:city": "La Pueblanueva",
+    "addr:street": "Ronda de las Eras",
+    "industrial": "distributor",
+    "landuse": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/676276921",
+   "municipio": "La Pueblanueva"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 402996570,
+   "nombre": "Cooperativa de Aceite San Sebastián",
+   "tipo": "fabrica",
+   "lat": 39.761255,
+   "lon": -4.946751,
+   "superficie_m2": 815.0,
+   "etiquetas": {
+    "addr:city": "Belvís de la Jara",
+    "addr:street": "Paseo los Olivareros",
+    "building": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/402996570",
+   "municipio": "Belvís de la Jara"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 248834935,
+   "nombre": "Antíguo embarcadero de ganado",
+   "tipo": "fabrica",
+   "lat": 40.174507,
+   "lon": -4.602381,
+   "superficie_m2": 744.9,
+   "etiquetas": {
+    "building": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/248834935",
+   "municipio": "Pelahustán"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 676784509,
+   "nombre": "Joaquín Garrido Frontelo",
+   "tipo": "fabrica",
+   "lat": 39.960325,
+   "lon": -4.839129,
+   "superficie_m2": 627.8,
+   "etiquetas": {
+    "building": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/676784509",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 654601337,
+   "nombre": "Fábrica de Cerámica Artística Moderna",
+   "tipo": "fabrica",
+   "lat": 39.954886,
+   "lon": -4.845569,
+   "superficie_m2": 571.3,
+   "etiquetas": {
+    "building": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/654601337",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 666527495,
+   "nombre": "Joaquín Garrido Frontelo",
+   "tipo": "fabrica",
+   "lat": 39.959052,
+   "lon": -4.839266,
+   "superficie_m2": 568.6,
+   "etiquetas": {
+    "building": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/666527495",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1068967520,
+   "nombre": "Casa de la Dehesilla",
+   "tipo": "fabrica",
+   "lat": 39.907476,
+   "lon": -5.161197,
+   "superficie_m2": 429.1,
+   "etiquetas": {
+    "building": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1068967520",
+   "municipio": "Oropesa"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 474076970,
+   "nombre": "Coop. del campo La Beltraneja",
+   "tipo": "fabrica",
+   "lat": 40.262695,
+   "lon": -5.014532,
+   "superficie_m2": 427.1,
+   "etiquetas": {
+    "addr:city": "Mombeltrán",
+    "addr:street": "Calle Mayor",
+    "building": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/474076970",
+   "municipio": "Mombeltrán"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1117934270,
+   "nombre": "Almazara",
+   "tipo": "fabrica",
+   "lat": 39.763161,
+   "lon": -4.715743,
+   "superficie_m2": 333.8,
+   "etiquetas": {
+    "building": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1117934270",
+   "municipio": "Santa Ana de Pusa"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1068967521,
+   "nombre": "Casa de la Dehesilla",
+   "tipo": "fabrica",
+   "lat": 39.907661,
+   "lon": -5.161229,
+   "superficie_m2": 283.9,
+   "etiquetas": {
+    "building": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/way/1068967521",
+   "municipio": "Oropesa"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 657410783,
+   "nombre": "Fábrica de Cerámica",
+   "tipo": "fabrica",
+   "lat": 39.962236,
+   "lon": -4.832625,
+   "superficie_m2": 240.8,
+   "etiquetas": {
+    "man_made": "works"
+   },
+   "url": "https://www.openstreetmap.org/way/657410783",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 1594084691,
+   "nombre": "Mini Central de la Eliza",
+   "tipo": "central",
+   "lat": 40.210537,
+   "lon": -4.937866,
+   "superficie_m2": 176.4,
+   "etiquetas": {
+    "landuse": "industrial",
+    "plant:source": "hydro",
+    "power": "plant"
+   },
+   "url": "https://www.openstreetmap.org/way/1594084691",
+   "municipio": "Lanzahíta"
+  },
+  {
+   "osm_tipo": "way",
+   "osm_id": 657410729,
+   "nombre": "Encuadernación Antonio Rivera",
+   "tipo": "fabrica",
+   "lat": 39.96162,
+   "lon": -4.832014,
+   "superficie_m2": 143.4,
+   "etiquetas": {
+    "man_made": "works"
+   },
+   "url": "https://www.openstreetmap.org/way/657410729",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "node",
+   "osm_id": 13112014272,
+   "nombre": "ALUM Perfiles de aluminio",
+   "tipo": "fabrica",
+   "lat": 39.962728,
+   "lon": -4.937663,
+   "superficie_m2": null,
+   "etiquetas": {
+    "man_made": "works"
+   },
+   "url": "https://www.openstreetmap.org/node/13112014272",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "node",
+   "osm_id": 13112014274,
+   "nombre": "Franpesa Cerámica",
+   "tipo": "fabrica",
+   "lat": 39.962721,
+   "lon": -4.937503,
+   "superficie_m2": null,
+   "etiquetas": {
+    "man_made": "works"
+   },
+   "url": "https://www.openstreetmap.org/node/13112014274",
+   "municipio": "Talavera de la Reina"
+  },
+  {
+   "osm_tipo": "node",
+   "osm_id": 10253807619,
+   "nombre": "Fábrica de Cerámica Santis",
+   "tipo": "fabrica",
+   "lat": 39.910555,
+   "lon": -5.171552,
+   "superficie_m2": null,
+   "etiquetas": {
+    "addr:city": "Oropesa",
+    "addr:street": "Camino de Peñitas",
+    "man_made": "works"
+   },
+   "url": "https://www.openstreetmap.org/node/10253807619",
+   "municipio": "Oropesa"
+  },
+  {
+   "osm_tipo": "node",
+   "osm_id": 3713904025,
+   "nombre": "Mármoles y Granitos Alfredo Herrero",
+   "tipo": "fabrica",
+   "lat": 39.812278,
+   "lon": -5.171392,
+   "superficie_m2": null,
+   "etiquetas": {
+    "building": "industrial"
+   },
+   "url": "https://www.openstreetmap.org/node/3713904025",
+   "municipio": "Alcolea de Tajo"
+  }
+ ]
+}

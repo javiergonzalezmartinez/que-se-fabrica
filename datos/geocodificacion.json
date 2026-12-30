@@ -1,0 +1,104 @@
+{
+ "schreiber-foods": {
+  "lat": 39.9626557,
+  "lon": -4.8140885,
+  "display": "Avenida de Madrid, El Parque, Las Moreras, Talavera de la Reina, Toledo, Castilla-La Mancha, 45600, España",
+  "tipo": "primary"
+ },
+ "casty": {
+  "lat": 39.9302033,
+  "lon": -4.8882459,
+  "display": "Calle Cabañuelas, Talavera La Nueva, Talavera de la Reina, Toledo, Castilla-La Mancha, 45694, España",
+  "tipo": "residential"
+ },
+ "proalsa": {
+  "lat": 39.9551326,
+  "lon": -4.9413953,
+  "display": "Calle Torres Quevedo, Polígono Industrial Torrehierro, Gamonal, Talavera de la Reina, Toledo, Castilla-La Mancha, 45613, España",
+  "tipo": "residential"
+ },
+ "lacalum": {
+  "lat": 39.9591837,
+  "lon": -4.9348722,
+  "display": "Calle Ingeniero Goicoechea, Polígono Industrial Torrehierro, Talavera de la Reina, Toledo, Castilla-La Mancha, 45614, España",
+  "tipo": "residential"
+ },
+ "forjas2000": {
+  "lat": 39.9561475,
+  "lon": -4.9371852,
+  "display": "Calle Gutemberg, Polígono Industrial Torrehierro, Gamonal, Talavera de la Reina, Toledo, Castilla-La Mancha, 45613, España",
+  "tipo": "residential"
+ },
+ "zpsf": {
+  "lat": 39.9598038,
+  "lon": -4.9331298,
+  "display": "Calle Juan de la Cierva, Polígono Industrial Torrehierro, El Casar de Talavera, Gamonal, Talavera de la Reina, Toledo, Castilla-La Mancha, 45613, España",
+  "tipo": "residential"
+ },
+ "reymat": {
+  "lat": 39.9579021,
+  "lon": -4.8166343,
+  "display": "Calle Carlos Barral, El Parque, Las Moreras, Talavera de la Reina, Toledo, Castilla-La Mancha, 45600, España",
+  "tipo": "residential"
+ },
+ "cajisa": {
+  "error": "sin resultados"
+ },
+ "manitou": {
+  "lat": 39.9577005,
+  "lon": -4.9317647,
+  "display": "Calle Edison, Polígono Industrial Torrehierro, El Casar de Talavera, Gamonal, Talavera de la Reina, Toledo, Castilla-La Mancha, 45613, España",
+  "tipo": "residential"
+ },
+ "uniproca": {
+  "error": "sin resultados"
+ },
+ "vitae-naturals": {
+  "lat": 39.9584244,
+  "lon": -4.9334114,
+  "display": "Polígono Industrial Torrehierro, Talavera de la Reina, Toledo, Castilla-La Mancha, España",
+  "tipo": "industrial"
+ },
+ "franpesa": {
+  "lat": 39.9584244,
+  "lon": -4.9334114,
+  "display": "Polígono Industrial Torrehierro, Talavera de la Reina, Toledo, Castilla-La Mancha, España",
+  "tipo": "industrial"
+ },
+ "acarosan": {
+  "lat": 39.9584244,
+  "lon": -4.9334114,
+  "display": "Polígono Industrial Torrehierro, Talavera de la Reina, Toledo, Castilla-La Mancha, España",
+  "tipo": "industrial"
+ },
+ "schutz": {
+  "lat": 39.9778207,
+  "lon": -4.7403738,
+  "display": "Polígono Sector 8, Sector 8 - P.I. Soto de Cazalegas, Cazalegas, Toledo, Castilla-La Mancha, 45683, España",
+  "tipo": "unclassified"
+ },
+ "comagra": {
+  "lat": 39.9108359,
+  "lon": -4.9304166,
+  "display": "Alberche, Calera y Chozas, Toledo, Castilla-La Mancha, 45695, España",
+  "tipo": "village"
+ },
+ "osborne": {
+  "lat": 39.8972648,
+  "lon": -4.5498073,
+  "display": "Malpica de Tajo, Toledo, Castilla-La Mancha, 45693, España",
+  "tipo": "administrative"
+ },
+ "aguadoy": {
+  "lat": 39.8814627,
+  "lon": -4.9786164,
+  "display": "Calera y Chozas, Toledo, Castilla-La Mancha, España",
+  "tipo": "administrative"
+ },
+ "piensos-robledo": {
+  "lat": 39.954347,
+  "lon": -4.8690298,
+  "display": "Polígono Industrial Tafasa, Patrocinio de San José, Talavera de la Reina, Toledo, Castilla-La Mancha, 45600, España",
+  "tipo": "industrial"
+ }
+}

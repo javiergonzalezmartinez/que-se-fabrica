@@ -1,0 +1,10 @@
+[out:json][timeout:120];
+(
+  nwr["man_made"="works"](39.60,-5.20,40.30,-4.45);
+  nwr["landuse"="industrial"]["name"](39.60,-5.20,40.30,-4.45);
+  nwr["building"="industrial"]["name"](39.60,-5.20,40.30,-4.45);
+  nwr["power"="plant"](39.60,-5.20,40.30,-4.45);
+  nwr["industrial"](39.60,-5.20,40.30,-4.45);
+  nwr["landuse"="quarry"]["name"](39.60,-5.20,40.30,-4.45);
+);
+out geom tags;

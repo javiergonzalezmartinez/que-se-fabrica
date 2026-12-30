@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qué se fabrica cerca de ti · Mapa industrial de la comarca de Talavera de la Reina</title>
+<meta name="description" content="Mapa interactivo de las industrias de la comarca de Talavera de la Reina: qué produce cada fábrica, cuánto emplea, dónde está y de qué fuente sale cada dato.">
+<meta name="author" content="Javier González Martínez">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="cabecera">
+  <div class="cabecera__texto">
+    <p class="etiqueta">Comarca de Talavera de la Reina · Toledo</p>
+    <h1>Qué se fabrica cerca de ti</h1>
+    <p class="entradilla">Un mapa de lo que se produce en la comarca: fábricas, talleres y centros de datos, con su producto, su empleo declarado y la fuente de cada dato. Sin inventar: lo que no está contrastado va marcado como tal.</p>
+  </div>
+  <dl class="cifras" id="cifras"></dl>
+</header>
+
+<main class="disposicion">
+  <section class="panel" aria-label="Buscador, filtros y listado">
+    <div class="panel__arriba">
+      <label class="buscador">
+        <span class="visualmente-oculto">Buscar por empresa, producto o municipio</span>
+        <input id="busqueda" type="search" placeholder="Buscar: yogur, cerámica, Cazalegas…" autocomplete="off">
+      </label>
+
+      <div class="filtros" id="filtros">
+        <div class="filtro">
+          <label for="municipio">Municipio</label>
+          <select id="municipio"></select>
+        </div>
+        <div class="filtro">
+          <label for="estado">Situación</label>
+          <select id="estado"></select>
+        </div>
+        <label class="interruptor">
+          <input type="checkbox" id="solo-empleo">
+          <span>Solo fichas con empleo publicado</span>
+        </label>
+        <label class="interruptor">
+          <input type="checkbox" id="ver-osm">
+          <span>Ver instalaciones sin contrastar (OpenStreetMap)</span>
+        </label>
+      </div>
+
+      <div class="sectores" id="sectores" role="group" aria-label="Filtrar por sector"></div>
+      <p class="resultado" id="resultado" aria-live="polite"></p>
+    </div>
+    <ul class="lista" id="lista"></ul>
+  </section>
+
+  <section class="mapa-caja" aria-label="Mapa de la comarca">
+    <div id="mapa"></div>
+    <div class="leyenda" id="leyenda"></div>
+    <button class="cerrar-ficha" id="cerrar-ficha" type="button" hidden>Cerrar ficha</button>
+    <aside class="ficha" id="ficha" hidden></aside>
+  </section>
+</main>
+
+<footer class="pie">
+  <p><strong>Cómo se hizo:</strong> fichas propias contrastadas con prensa y webs de empresa, más una capa de instalaciones tomada de OpenStreetMap (ODbL). El ámbito es la comarca de Talavera y su entorno industrial de hasta 30 km. Los datos de empleo son los publicados: no son un censo.</p>
+  <p><a href="METODOLOGIA.md">Metodología y fuentes</a> · <a href="https://github.com/javiergonzalezmartinez/que-se-fabrica">Código en GitHub</a> · Datos actualizados el <span id="fecha-datos">—</span> · MIT</p>
+</footer>
+
+<script src="datos.js"></script>
+<script src="filtros.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
